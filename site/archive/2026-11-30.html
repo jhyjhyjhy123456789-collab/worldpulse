@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>世界脉搏 · 2026-11-30</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0f1216;--panel:#171c23;--line:#262c36;--txt:#e8ecf2;--dim:#9aa4b2;
+--acc:#4da3ff;--hi:#ff5c5c;--mid:#ffa93c;--lo:#3ddc97;--chip:#1f2630}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 56px}
+header{padding:26px 0 18px}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);letter-spacing:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+h1{font-size:25px;margin:10px 0 4px;font-weight:650;letter-spacing:.5px}
+.date{color:var(--dim);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 10px}
+.kpi b{display:block;font-size:21px;font-weight:650;line-height:1.2}
+.kpi span{font-size:11px;color:var(--dim)}
+nav{position:sticky;top:0;z-index:9;background:rgba(15,18,22,.88);backdrop-filter:blur(10px);
+display:flex;gap:8px;overflow-x:auto;padding:9px 0;margin:0 -14px 18px;padding-left:14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:12.5px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:20px;padding:5px 12px;background:var(--panel)}
+h2{font-size:15px;margin:30px 0 12px;font-weight:600;color:var(--txt);
+display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:3px;height:14px;background:var(--acc);border-radius:2px}
+.lead{background:linear-gradient(165deg,#1b2635,#141a22);border:1px solid #2b3646;border-radius:14px;
+padding:14px 16px;margin-bottom:11px}
+.lead .t{font-size:15.5px;font-weight:600;margin-bottom:6px}
+.lead .s{font-size:12.5px;color:var(--dim)}
+.lead .q{font-size:13px;color:#c7d2e0;margin:8px 0 4px;padding-left:10px;border-left:2px solid #35506e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--chip);color:#b9c4d2;border:1px solid var(--line)}
+.chip.hi{background:rgba(255,92,92,.13);color:#ff8a8a;border-color:rgba(255,92,92,.32)}
+.chip.mid{background:rgba(255,169,60,.13);color:#ffc070;border-color:rgba(255,169,60,.3)}
+.chip.lo{background:rgba(61,220,151,.12);color:#7ff0bd;border-color:rgba(61,220,151,.28)}
+.chip.acc{background:rgba(77,163,255,.13);color:#8cc4ff;border-color:rgba(77,163,255,.3)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px}
+.card h3{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.45}
+.meta{font-size:12px;color:var(--dim);margin-bottom:2px}
+.quote{font-size:13px;color:#cfd8e4;margin:9px 0 0;padding:9px 11px;background:#12171d;
+border-radius:9px;border-left:2px solid #2f4a68}
+.quote em{color:#7f8b9b;font-style:normal;font-size:11.5px}
+.src{margin:10px 0 0;padding:0;list-style:none}
+.src li{padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.src li:first-child{border-top:0}
+.src a{color:#9ecbff;text-decoration:none;word-break:break-all}
+.src .m{color:var(--dim);font-size:11.5px}
+details{margin-top:9px}
+summary{cursor:pointer;font-size:12px;color:var(--acc);list-style:none}
+summary::-webkit-details-marker{display:none}
+details ul{margin:8px 0 0;padding-left:16px;color:var(--dim);font-size:12px}
+.region{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rc .n{font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.rc .v{font-size:12px;color:var(--dim);margin-top:5px}
+.bar{height:4px;border-radius:3px;background:#232a34;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--panel);
+border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;background:#141920}
+.ok{color:var(--lo)}.bad{color:var(--hi)}
+.note{font-size:12px;color:var(--dim);background:#12171d;border:1px dashed #2c3540;
+border-radius:12px;padding:12px 14px;margin-top:10px}
+.foot{margin-top:34px;font-size:11.5px;color:#78828f;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+a.plain{color:inherit;text-decoration:none}
+@media (max-width:420px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+</style>
+</head><body><div class="wrap">
+<header>
+  <div class="brand"><span class="dot"></span>WORLD PULSE · 每日态势简报</div>
+  <h1>2026-11-30 国际态势</h1>
+  <div class="date">生成于 2026-11-30 17:11 · 数据窗口过去 36 小时 · 全部内容可溯源</div>
+  <div class="date" style="color:#4da3ff">较昨日：无对比基线（首次运行或昨日未生成）</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>0</b><span>收录报道</span></div>
+  <div class="kpi"><b>0</b><span>识别事件</span></div>
+  <div class="kpi"><b>0</b><span>高关注度</span></div>
+  <div class="kpi"><b>0/46</b><span>信源可用</span></div>
+</div>
+<nav>
+  <a href="#lead">今日要点</a><a href="#watch">专项监测</a><a href="#regions">地区态势</a>
+  <a href="#topics">话题热度</a>
+  <a href="#events">事件全景</a><a href="#compare">媒体对照</a>
+  <a href="#audit">数据审计</a><a href="#method">方法与免责</a>
+</nav>
+
+<h2 id="lead">今日要点</h2>
+<div class="note">本次窗口内没有符合范围内的事件。</div>
+
+<h2 id="watch">专项监测</h2>
+<div class="note" style="margin-bottom:10px">对指定的公开募捐页面做独立监测，只记录项目进度与公开显示的捐款明细（新捐款按捐款 ID 判定），不含评论或推断。</div>
+<a href="fund.html" style="display:block;background:#161b22;border:1px solid #253040;border-radius:10px;padding:12px 14px;margin:8px 0;color:#58a6ff;text-decoration:none;font-size:14px">募捐页面监测 · 5 个境外项目 →<div style="color:#8b98a9;font-size:12px;margin-top:4px">项目进度、新增捐款、捐款人明细（公开信息，仅作事实记录）</div></a>
+
+<h2 id="regions">地区态势</h2>
+<div class="region"><div class="note">暂无数据</div></div>
+
+<h2 id="topics">话题热度</h2>
+<div class="note" style="margin-bottom:10px">按事件数与平均风险排序，反映当天国际报道的注意力分布，不代表事件重要性排序。</div>
+<div class="note">暂无</div>
+
+<h2 id="events">事件全景（0）</h2>
+<div class="note">暂无事件</div>
+
+<h2 id="compare">媒体对照</h2>
+<div class="note" style="margin-bottom:10px">同一事件下并列各家原文标题，不做翻译改写、不做倾向评判，由你自己判断差异。</div>
+<div class="note">今日没有出现被两家以上媒体同时报道的事件。</div>
+
+<h2 id="audit">数据审计</h2>
+<table><thead><tr><th>信源</th><th>状态</th><th>条数</th><th>耗时</th></tr></thead>
+<tbody><tr><td>新华网·国际</td><td class='bad'>ConnectionError: HTTPConnectionPool(host=&#x27;www.xinhuanet.com&#x27;, port=80): Max retries exc</td><td>0</td><td>2.4s</td></tr><tr><td>人民网·国际</td><td class='bad'>ConnectionError: HTTPConnectionPool(host=&#x27;www.people.com.cn&#x27;, port=80): Max retries exc</td><td>0</td><td>2.4s</td></tr><tr><td>中新网·国际</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;www.chinanews.com.cn&#x27;, port=443): Max retrie</td><td>0</td><td>2.4s</td></tr><tr><td>界面新闻</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;a.jiemian.com&#x27;, port=443): Max retries excee</td><td>0</td><td>2.4s</td></tr><tr><td>BBC 中文</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;feeds.bbci.co.uk&#x27;, port=443): Max retries ex</td><td>0</td><td>2.4s</td></tr><tr><td>BBC World</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;feeds.bbci.co.uk&#x27;, port=443): Max retries ex</td><td>0</td><td>6.5s</td></tr><tr><td>Al Jazeera</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.aljazeera.com&#x27;, port=443): Max retries e</td><td>0</td><td>6.5s</td></tr><tr><td>NPR World</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;feeds.npr.org&#x27;, port=443): Max retries excee</td><td>0</td><td>6.5s</td></tr><tr><td>Daily Trust · Nigeria</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;dailytrust.com&#x27;, port=443): Max retries exce</td><td>0</td><td>6.5s</td></tr><tr><td>HumAngle · Nigeria</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;humanglemedia.com&#x27;, port=443): Max retries e</td><td>0</td><td>6.5s</td></tr><tr><td>Dawn · Pakistan</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.dawn.com&#x27;, port=443): Max retries exceed</td><td>0</td><td>6.5s</td></tr><tr><td>Kabul Now · Afghanistan</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;kabulnow.com&#x27;, port=443): Max retries exceed</td><td>0</td><td>6.5s</td></tr><tr><td>Long War Journal</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.longwarjournal.org&#x27;, port=443): Max retr</td><td>0</td><td>6.5s</td></tr><tr><td>Premium Times · Nigeria</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.premiumtimesng.com&#x27;, port=443): Max retr</td><td>0</td><td>6.5s</td></tr><tr><td>Radio Dabanga · Sudan</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.dabangasudan.org&#x27;, port=443): Max retrie</td><td>0</td><td>6.5s</td></tr><tr><td>Rappler · Philippines</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.rappler.com&#x27;, port=443): Max retries exc</td><td>0</td><td>6.5s</td></tr><tr><td>UN News · Peace &amp; Security</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;news.un.org&#x27;, port=443): Max retries exceede</td><td>0</td><td>6.5s</td></tr><tr><td>CNN · World</td><td class='bad'>ProxyError: HTTPConnectionPool(host=&#x27;127.0.0.1&#x27;, port=7897): Max retries exceeded </td><td>0</td><td>6.5s</td></tr><tr><td>NYT · World</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;rss.nytimes.com&#x27;, port=443): Max retries exc</td><td>0</td><td>6.5s</td></tr><tr><td>Washington Post · World</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;feeds.washingtonpost.com&#x27;, port=443): Max re</td><td>0</td><td>6.5s</td></tr><tr><td>DW · English</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;rss.dw.com&#x27;, port=443): Max retries exceeded</td><td>0</td><td>6.5s</td></tr><tr><td>Sky News · World</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;feeds.skynews.com&#x27;, port=443): Max retries e</td><td>0</td><td>6.5s</td></tr><tr><td>Politico EU</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.politico.eu&#x27;, port=443): Max retries exc</td><td>0</td><td>6.5s</td></tr><tr><td>RFI · English</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.rfi.fr&#x27;, port=443): Max retries exceeded</td><td>0</td><td>6.5s</td></tr><tr><td>Straits Times · World</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.straitstimes.com&#x27;, port=443): Max retrie</td><td>0</td><td>6.5s</td></tr><tr><td>Japan Times</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.japantimes.co.jp&#x27;, port=443): Max retrie</td><td>0</td><td>6.5s</td></tr><tr><td>Korea Herald</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.koreaherald.com&#x27;, port=443): Max retries</td><td>0</td><td>6.5s</td></tr><tr><td>ABC Australia</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.abc.net.au&#x27;, port=443): Max retries exce</td><td>0</td><td>6.5s</td></tr><tr><td>The Hindu</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.thehindu.com&#x27;, port=443): Max retries ex</td><td>0</td><td>6.5s</td></tr><tr><td>Tehran Times</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.tehrantimes.com&#x27;, port=443): Max retries</td><td>0</td><td>6.5s</td></tr><tr><td>Middle East Eye</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.middleeasteye.net&#x27;, port=443): Max retri</td><td>0</td><td>6.5s</td></tr><tr><td>Anadolu · English</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.aa.com.tr&#x27;, port=443): Max retries excee</td><td>0</td><td>6.5s</td></tr><tr><td>Mada Masr · Egypt</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.madamasr.com&#x27;, port=443): Max retries ex</td><td>0</td><td>6.5s</td></tr><tr><td>The Africa Report</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.theafricareport.com&#x27;, port=443): Max ret</td><td>0</td><td>6.5s</td></tr><tr><td>African Arguments</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;africanarguments.org&#x27;, port=443): Max retrie</td><td>0</td><td>6.5s</td></tr><tr><td>Moscow Times</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.themoscowtimes.com&#x27;, port=443): Max retr</td><td>0</td><td>6.5s</td></tr><tr><td>TASS · English</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;tass.com&#x27;, port=443): Max retries exceeded w</td><td>0</td><td>6.5s</td></tr><tr><td>CBC · World</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.cbc.ca&#x27;, port=443): Max retries exceeded</td><td>0</td><td>6.5s</td></tr><tr><td>El País · English</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;feeds.elpais.com&#x27;, port=443): Max retries ex</td><td>0</td><td>6.5s</td></tr><tr><td>Global Voices</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;globalvoices.org&#x27;, port=443): Max retries ex</td><td>0</td><td>6.5s</td></tr><tr><td>CGTN · World</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;www.cgtn.com&#x27;, port=443): Max retries exceed</td><td>0</td><td>2.4s</td></tr><tr><td>新浪 · 国际</td><td class='bad'>ConnectionError: HTTPConnectionPool(host=&#x27;rss.sina.com.cn&#x27;, port=80): Max retries excee</td><td>0</td><td>2.4s</td></tr><tr><td>澎湃 · feedx</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;feedx.net&#x27;, port=443): Max retries exceeded </td><td>0</td><td>2.4s</td></tr><tr><td>明报 · 新闻</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;news.mingpao.com&#x27;, port=443): Max retries ex</td><td>0</td><td>2.4s</td></tr><tr><td>人民网 · 英文</td><td class='bad'>ProxyError: HTTPConnectionPool(host=&#x27;127.0.0.1&#x27;, port=7897): Max retries exceeded </td><td>0</td><td>6.5s</td></tr><tr><td>Global Times</td><td class='bad'>ProxyError: HTTPSConnectionPool(host=&#x27;www.globaltimes.cn&#x27;, port=443): Max retries </td><td>0</td><td>6.5s</td></tr></tbody></table>
+
+<h2 id="method">方法与免责</h2>
+<div class="note">
+<b>1. 内容怎么来的</b>：程序直接读取各媒体公开 RSS，只做「标题聚合 + 首段摘录」，不生成原文没有的说法，不做机器翻译，不做倾向改写。<br>
+<b>2. 风险指数是什么</b>：由「独立媒体数、话题严重度、标题伤亡/规模词、报道量、是否出现相反叙事、权威源数量」六项按固定公式相加得出，满分 100。它是<b>报道强度指标</b>，不是事实判断，也不是预测。<br>
+<b>3. 可信度怎么标</b>：只有一家媒体报道的事件标「未获多源印证」；Tier-1 指通讯社/公共广播等一级源，Tier-2 指主流市场化媒体。二者都可能是错的，请以原文为准。<br>
+<b>4. 覆盖边界</b>：本报告只覆盖国际公共事务（灾害、冲突、经济、气候、卫生、科技、事故、人道），不覆盖政治敏感议题；抓取失败的源会在上表列出，不隐藏缺口。<br>
+<b>5. 结论由谁下</b>：程序不下结论。任何判断请回到原始链接。<br>
+<b>6. 可信度分级</b>：三源以上（或含 Tier-1）为「三源以上印证」，双源为「双源报道」，单源为「单源待核实」。分级只数"有几家独立媒体说了"，不代表内容为真。
+</div>
+
+<div class="foot">
+世界脉搏 · 本机运行 · 报告为机器聚合产物<br>
+2026-11-30 生成 · 共 46 个信源 · 0 条报道 · 0 起事件
+</div>
+</div>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body></html>
