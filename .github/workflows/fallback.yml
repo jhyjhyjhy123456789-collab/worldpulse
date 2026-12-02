@@ -1,0 +1,70 @@
+name: 云端兜底采集
+
+# 本机在线时由本机负责采集、AI 研判与发布；本机离线（页面数据超过 5 小时未更新）
+# 或手动触发时，由这台云端机器接管采集与建站，保证页面不断更。
+# 云端没有本地大模型，因此兜底版本不含 AI 研判区块，面板标注「云端兜底」。
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 北京时间 02:37 / 05:37 / 08:37 / 11:37 / 14:37 / 17:37 / 20:37 / 23:37
+    # 比本机 :07 那一轮晚 30 分钟，本机正常时会自动跳过
+    - cron: "37 0,3,6,9,12,15,18,21 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: worldpulse-cloud
+  cancel-in-progress: false
+
+jobs:
+  fallback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 判断本机是否仍在更新
+        id: gate
+        run: |
+          set +e
+          python cloud_bootstrap.py
+          rc=$?
+          set -e
+          echo "exit=$rc"
+          if [ "$rc" = "78" ]; then
+            echo "run=skip" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=go" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 云端采集与建站
+        if: steps.gate.outputs.run == 'go'
+        run: |
+          cp config.cloud.json config.json
+          python pulse.py collect
+          python pulse.py build
+
+      - name: 提交并推送站点
+        if: steps.gate.outputs.run == 'go'
+        run: |
+          git config user.name "WorldPulse Cloud"
+          git config user.email "worldpulse@cloud"
+          git add site data/monitor.db
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "云端兜底更新 $(date -u -d '+8 hour' '+%Y-%m-%d %H:%M')"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi

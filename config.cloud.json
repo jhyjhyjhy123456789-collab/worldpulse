@@ -3,7 +3,7 @@
   "window_hours": 36,
   "max_items_per_source": 60,
   "proxy": "",
-  "runtime_label": "云端每日自动运行 · GitHub Actions",
+  "runtime_label": "云端兜底 · GitHub Actions（本机离线时接管，不含 AI 研判）",
   "public_url": "",
   "server": {
     "host": "0.0.0.0",
@@ -101,6 +101,96 @@
       "id": "npr_world",
       "name": "NPR World",
       "url": "https://feeds.npr.org/1004/rss.xml",
+      "tier": 2,
+      "lang": "en",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "dw_world",
+      "name": "DW · World",
+      "url": "https://rss.dw.com/rdf/rss-en-world",
+      "tier": 1,
+      "lang": "en",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "france24",
+      "name": "France 24 · World",
+      "url": "https://www.france24.com/en/rss",
+      "tier": 2,
+      "lang": "en",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "rfi_en",
+      "name": "RFI · English",
+      "url": "https://www.rfi.fr/en/rss",
+      "tier": 2,
+      "lang": "en",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "cbc_world",
+      "name": "CBC · World",
+      "url": "https://www.cbc.ca/webfeed/rss/rss-world",
+      "tier": 2,
+      "lang": "en",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "abc_au",
+      "name": "ABC Australia · World",
+      "url": "https://www.abc.net.au/news/feed/51120/rss.xml",
+      "tier": 2,
+      "lang": "en",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "japan_times",
+      "name": "The Japan Times",
+      "url": "https://www.japantimes.co.jp/feed/",
+      "tier": 2,
+      "lang": "en",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "korea_herald",
+      "name": "The Korea Herald",
+      "url": "https://www.koreaherald.com/rss/020000000000.xml",
+      "tier": 2,
+      "lang": "en",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "scmp",
+      "name": "South China Morning Post",
+      "url": "https://www.scmp.com/rss/91/feed",
+      "tier": 2,
+      "lang": "en",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "un_news",
+      "name": "UN News · 中文",
+      "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml",
+      "tier": 1,
+      "lang": "zh",
+      "use_proxy": false,
+      "enabled": true
+    },
+    {
+      "id": "globalvoices",
+      "name": "Global Voices",
+      "url": "https://globalvoices.org/feed/",
       "tier": 2,
       "lang": "en",
       "use_proxy": false,
