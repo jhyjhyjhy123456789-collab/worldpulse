@@ -80,15 +80,6 @@
       "enabled": true
     },
     {
-      "id": "guardian_world",
-      "name": "The Guardian · World",
-      "url": "https://www.theguardian.com/world/rss",
-      "tier": 2,
-      "lang": "en",
-      "use_proxy": false,
-      "enabled": true
-    },
-    {
       "id": "aljazeera",
       "name": "Al Jazeera",
       "url": "https://www.aljazeera.com/xml/rss/all.xml",
@@ -102,15 +93,6 @@
       "name": "NPR World",
       "url": "https://feeds.npr.org/1004/rss.xml",
       "tier": 2,
-      "lang": "en",
-      "use_proxy": false,
-      "enabled": true
-    },
-    {
-      "id": "dw_world",
-      "name": "DW · World",
-      "url": "https://rss.dw.com/rdf/rss-en-world",
-      "tier": 1,
       "lang": "en",
       "use_proxy": false,
       "enabled": true
@@ -155,15 +137,6 @@
       "id": "japan_times",
       "name": "The Japan Times",
       "url": "https://www.japantimes.co.jp/feed/",
-      "tier": 2,
-      "lang": "en",
-      "use_proxy": false,
-      "enabled": true
-    },
-    {
-      "id": "korea_herald",
-      "name": "The Korea Herald",
-      "url": "https://www.koreaherald.com/rss/020000000000.xml",
       "tier": 2,
       "lang": "en",
       "use_proxy": false,
