@@ -6,6 +6,11 @@ name: 云端兜底采集
 
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "忽略新鲜度检查，强制云端采集（测试用）"
+        type: boolean
+        default: false
   schedule:
     # 北京时间 02:37 / 05:37 / 08:37 / 11:37 / 14:37 / 17:37 / 20:37 / 23:37
     # 比本机 :07 那一轮晚 30 分钟，本机正常时会自动跳过
@@ -38,7 +43,11 @@ jobs:
         id: gate
         run: |
           set +e
-          python cloud_bootstrap.py
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python cloud_bootstrap.py --force
+          else
+            python cloud_bootstrap.py
+          fi
           rc=$?
           set -e
           echo "exit=$rc"
