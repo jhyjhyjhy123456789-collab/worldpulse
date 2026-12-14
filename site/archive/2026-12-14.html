@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>世界脉搏 · 2026-12-14</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0f1216;--panel:#171c23;--line:#262c36;--txt:#e8ecf2;--dim:#9aa4b2;
+--acc:#4da3ff;--hi:#ff5c5c;--mid:#ffa93c;--lo:#3ddc97;--chip:#1f2630}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 56px}
+header{padding:26px 0 18px}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);letter-spacing:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+h1{font-size:25px;margin:10px 0 4px;font-weight:650;letter-spacing:.5px}
+.date{color:var(--dim);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 10px}
+.kpi b{display:block;font-size:21px;font-weight:650;line-height:1.2}
+.kpi span{font-size:11px;color:var(--dim)}
+nav{position:sticky;top:0;z-index:9;background:rgba(15,18,22,.88);backdrop-filter:blur(10px);
+display:flex;gap:8px;overflow-x:auto;padding:9px 0;margin:0 -14px 18px;padding-left:14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:12.5px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:20px;padding:5px 12px;background:var(--panel)}
+h2{font-size:15px;margin:30px 0 12px;font-weight:600;color:var(--txt);
+display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:3px;height:14px;background:var(--acc);border-radius:2px}
+.lead{background:linear-gradient(165deg,#1b2635,#141a22);border:1px solid #2b3646;border-radius:14px;
+padding:14px 16px;margin-bottom:11px}
+.lead .t{font-size:15.5px;font-weight:600;margin-bottom:6px}
+.lead .s{font-size:12.5px;color:var(--dim)}
+.lead .q{font-size:13px;color:#c7d2e0;margin:8px 0 4px;padding-left:10px;border-left:2px solid #35506e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--chip);color:#b9c4d2;border:1px solid var(--line)}
+.chip.hi{background:rgba(255,92,92,.13);color:#ff8a8a;border-color:rgba(255,92,92,.32)}
+.chip.mid{background:rgba(255,169,60,.13);color:#ffc070;border-color:rgba(255,169,60,.3)}
+.chip.lo{background:rgba(61,220,151,.12);color:#7ff0bd;border-color:rgba(61,220,151,.28)}
+.chip.acc{background:rgba(77,163,255,.13);color:#8cc4ff;border-color:rgba(77,163,255,.3)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px}
+.card h3{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.45}
+.meta{font-size:12px;color:var(--dim);margin-bottom:2px}
+.quote{font-size:13px;color:#cfd8e4;margin:9px 0 0;padding:9px 11px;background:#12171d;
+border-radius:9px;border-left:2px solid #2f4a68}
+.quote em{color:#7f8b9b;font-style:normal;font-size:11.5px}
+.src{margin:10px 0 0;padding:0;list-style:none}
+.src li{padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.src li:first-child{border-top:0}
+.src a{color:#9ecbff;text-decoration:none;word-break:break-all}
+.src .m{color:var(--dim);font-size:11.5px}
+details{margin-top:9px}
+summary{cursor:pointer;font-size:12px;color:var(--acc);list-style:none}
+summary::-webkit-details-marker{display:none}
+details ul{margin:8px 0 0;padding-left:16px;color:var(--dim);font-size:12px}
+.region{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rc .n{font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.rc .v{font-size:12px;color:var(--dim);margin-top:5px}
+.bar{height:4px;border-radius:3px;background:#232a34;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--panel);
+border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;background:#141920}
+.ok{color:var(--lo)}.bad{color:var(--hi)}
+.note{font-size:12px;color:var(--dim);background:#12171d;border:1px dashed #2c3540;
+border-radius:12px;padding:12px 14px;margin-top:10px}
+.foot{margin-top:34px;font-size:11.5px;color:#78828f;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+a.plain{color:inherit;text-decoration:none}
+@media (max-width:420px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+</style>
+</head><body><div class="wrap">
+<header>
+  <div class="brand"><span class="dot"></span>WORLD PULSE · 每日态势简报</div>
+  <h1>2026-12-14 国际态势</h1>
+  <div class="date">生成于 2026-12-14 10:26 · 数据窗口过去 36 小时 · 全部内容可溯源</div>
+  <div class="date" style="color:#4da3ff">较昨日：无对比基线（首次运行或昨日未生成）</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>97</b><span>收录报道</span></div>
+  <div class="kpi"><b>22</b><span>识别事件</span></div>
+  <div class="kpi"><b>7</b><span>高关注度</span></div>
+  <div class="kpi"><b>39/46</b><span>信源可用</span></div>
+</div>
+<nav>
+  <a href="#lead">今日要点</a><a href="#watch">专项监测</a><a href="#regions">地区态势</a>
+  <a href="#topics">话题热度</a>
+  <a href="#events">事件全景</a><a href="#compare">媒体对照</a>
+  <a href="#audit">数据审计</a><a href="#method">方法与免责</a>
+</nav>
+
+<h2 id="lead">今日要点</h2>
+<div class="lead">
+  <div class="t">Hamas leader calls for full implementation of Gaza ceasefire to end Israeli attacks, rebuild enclave</div>
+  <div class="s">中东 · 武装冲突 ·
+    6 家媒体 · 10 条报道 · 风险指数 100</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">中东</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“Khalil al-Hayya urges implementation of all phases of agreement to ensure delivery of humanitarian aid, reconstruction of Gaza”<br><em>— Anadolu · English 原文摘录</em></div>
+</div><div class="lead">
+  <div class="t">Her father and brother were killed in Duterte&#x27;s drug war. She went to the ICC to see him face justice</div>
+  <div class="s">全球 · 武装冲突 ·
+    7 家媒体 · 15 条报道 · 风险指数 91</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">全球</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“Grace Garganta&#x27;s father and brother were killed in their family home in July 2016, amid the early weeks of former Philippine president Rodrigo Duterte&#x27;s countrywide war on drugs. Ten years later, she sees hope for justice with Duterte on trial at the International Criminal Court for crimes against humanity.”<br><em>— CBC · World 原文摘录</em></div>
+</div><div class="lead">
+  <div class="t">Trump says US &#x27;may go offensive&#x27; against Iran, &#x27;finish it all off&#x27;</div>
+  <div class="s">北美 · 武装冲突 ·
+    5 家媒体 · 8 条报道 · 风险指数 88</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">北美</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“Trump makes the remarks while meeting with Saudi Defense Minister Prince Khalid bin Salman on the sidelines of the G20 Leaders&#x27; Summit in Miami, Florida”<br><em>— Anadolu · English 原文摘录</em></div>
+</div>
+
+<h2 id="watch">专项监测</h2>
+<div class="note" style="margin-bottom:10px">对指定的公开募捐页面做独立监测，只记录项目进度与公开显示的捐款明细（新捐款按捐款 ID 判定），不含评论或推断。</div>
+<a href="fund.html" style="display:block;background:#161b22;border:1px solid #253040;border-radius:10px;padding:12px 14px;margin:8px 0;color:#58a6ff;text-decoration:none;font-size:14px">募捐页面监测 · 5 个境外项目 →<div style="color:#8b98a9;font-size:12px;margin-top:4px">项目进度、新增捐款、捐款人明细（公开信息，仅作事实记录）</div></a>
+
+<h2 id="regions">地区态势</h2>
+<div class="region"><div class="rc">
+  <div class="n"><span>亚太</span><span style="color:var(--lo);font-size:12px">3 起</span></div>
+  <div class="v">[Lee Kyong-hee] Preserving human cost of Korea’s unfinished war</div>
+  <div class="bar"><i style="width:29%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 29 · 最高 38</div>
+</div><div class="rc">
+  <div class="n"><span>中东</span><span style="color:var(--hi);font-size:12px">1 起</span></div>
+  <div class="v">Hamas leader calls for full implementation of Gaza ceasefire to end Israeli attacks, rebuild enclave</div>
+  <div class="bar"><i style="width:100%;background:var(--hi)"></i></div>
+  <div class="v">平均风险 100 · 最高 100</div>
+</div><div class="rc">
+  <div class="n"><span>欧洲</span><span style="color:var(--mid);font-size:12px">2 起</span></div>
+  <div class="v">Wisconsin mosque attack suspect reportedly cited report published by British lawmaker as inspiration</div>
+  <div class="bar"><i style="width:69%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 69 · 最高 85</div>
+</div><div class="rc">
+  <div class="n"><span>非洲</span><span style="color:var(--lo);font-size:12px">2 起</span></div>
+  <div class="v">Armed clashes disrupt MSF operations at Congo displacement camp</div>
+  <div class="bar"><i style="width:37%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 37 · 最高 51</div>
+</div><div class="rc">
+  <div class="n"><span>北美</span><span style="color:var(--mid);font-size:12px">3 起</span></div>
+  <div class="v">Trump says US &#x27;may go offensive&#x27; against Iran, &#x27;finish it all off&#x27;</div>
+  <div class="bar"><i style="width:60%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 60 · 最高 88</div>
+</div><div class="rc">
+  <div class="n"><span>拉美</span><span style="color:var(--lo);font-size:12px">3 起</span></div>
+  <div class="v">Trump downplays reports of Cuba attack planning as Havana bolsters defences</div>
+  <div class="bar"><i style="width:42%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 42 · 最高 67</div>
+</div><div class="rc">
+  <div class="n"><span>全球</span><span style="color:var(--mid);font-size:12px">8 起</span></div>
+  <div class="v">Her father and brother were killed in Duterte&#x27;s drug war. She went to the ICC to see him face justice</div>
+  <div class="bar"><i style="width:51%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 51 · 最高 91</div>
+</div></div>
+
+<h2 id="topics">话题热度</h2>
+<div class="note" style="margin-bottom:10px">按事件数与平均风险排序，反映当天国际报道的注意力分布，不代表事件重要性排序。</div>
+<table><thead><tr><th>话题</th><th>事件</th><th>报道</th><th>平均风险</th></tr></thead><tbody><tr><td>武装冲突</td><td>7</td><td>52</td><td class='bad'>74</td></tr><tr><td>外交关系</td><td>4</td><td>29</td><td class='ok'>54</td></tr><tr><td>气候能源</td><td>3</td><td>3</td><td class='ok'>24</td></tr><tr><td>自然灾害</td><td>2</td><td>4</td><td class='ok'>60</td></tr><tr><td>事故灾难</td><td>2</td><td>5</td><td class='ok'>45</td></tr><tr><td>人道状况</td><td>2</td><td>2</td><td class='ok'>25</td></tr><tr><td>经济金融</td><td>1</td><td>1</td><td class='ok'>26</td></tr><tr><td>公共卫生</td><td>1</td><td>1</td><td class='ok'>23</td></tr></tbody></table>
+
+<h2 id="events">事件全景（22）</h2>
+<article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 100</span>
+    <span class="chip">中东</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">6 源 / 10 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Hamas leader calls for full implementation of Gaza ceasefire to end Israeli attacks, rebuild enclave</h3>
+  <div class="quote">“Khalil al-Hayya urges implementation of all phases of agreement to ensure delivery of humanitarian aid, reconstruction of Gaza”<br><em>— Anadolu · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:6px">⚠ 不同媒体在升级/缓和倾向上表述不一，已并列呈现各方标题</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 6 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（6）</li><li>报道量 10 条（20）</li><li>不同媒体同时出现「升级」与「缓和」类表述（分歧 +10）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（10 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aa.com.tr/en/middle-east/hamas-leader-calls-for-full-implementation-of-gaza-ceasefire-to-end-israeli-attacks-rebuild-enclave/4157651" target="_blank" rel="noreferrer">Hamas leader calls for full implementation of Gaza ceasefire to end Israeli attacks, rebuild enclave</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 02:57</div></li><li><a href="https://www.abc.net.au/news/2026-12-14/aston-martin-f1-ends-deal-with-military-drone-company-ondas/107495656" target="_blank" rel="noreferrer">F1 team ends deal with military drone maker after staff walkout</a><div class="m">ABC Australia · Tier-1 · 2026-12-14 07:01</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/gaza-death-toll-rises-seven-after-israeli-attack-khan-younis-kills-least" target="_blank" rel="noreferrer">Gaza death toll rises to seven after Israeli attack on Khan Younis kills at least one Palestinian</a><div class="m">Middle East Eye · Tier-2 · 2026-12-14 02:56</div></li><li><a href="https://news.sky.com/story/netanyahu-proud-of-demonstrators-after-violent-clashes-in-tel-aviv-13623301" target="_blank" rel="noreferrer">Netanyahu &#x27;proud&#x27; of demonstrators after clashes in Tel Aviv, saying &#x27;we&#x27;ve only just begun&#x27;</a><div class="m">Sky News · World · Tier-2 · 2026-12-13 20:24</div></li><li><a href="https://news.sky.com/story/doctors-save-baby-in-gaza-by-c-section-after-mother-killed-in-israeli-airstrike-13623246" target="_blank" rel="noreferrer">Doctors save baby in Gaza by C-section after mother killed in Israeli airstrike</a><div class="m">Sky News · World · Tier-2 · 2026-12-13 10:13</div></li><li><a href="https://www.tehrantimes.com/photo/533135/Iran-receives-bodies-of-45-newly-discovered-martyrs-from-Iran-Iraq" target="_blank" rel="noreferrer">Iran receives bodies of 45 newly discovered martyrs from Iran-Iraq war</a><div class="m">Tehran Times · Tier-2 · 2026-12-14 02:08</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/israeli-drone-drops-explosive-devices-over-lebanons-tyre-district" target="_blank" rel="noreferrer">Israeli drone drops explosive devices over Lebanon’s Tyre district</a><div class="m">Middle East Eye · Tier-2 · 2026-12-14 03:05</div></li><li><a href="https://www.thehindu.com/news/international/hamas-says-new-israel-fms-empathy-a-bid-to-whitewash-gaza-war/article71811822.ece" target="_blank" rel="noreferrer">Hamas says new Israel FM&#x27;s empathy a bid to ‘whitewash’ Gaza war</a><div class="m">The Hindu · Tier-2 · 2026-12-14 03:59</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 91</span>
+    <span class="chip">全球</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">7 源 / 15 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Her father and brother were killed in Duterte&#x27;s drug war. She went to the ICC to see him face justice</h3>
+  <div class="quote">“Grace Garganta&#x27;s father and brother were killed in their family home in July 2016, amid the early weeks of former Philippine president Rodrigo Duterte&#x27;s countrywide war on drugs. Ten years later, she sees hope for justice with Duterte on trial at the International Criminal Court for crimes against humanity.”<br><em>— CBC · World 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 7 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（6）</li><li>报道量 15 条（20）</li><li>权威源（Tier-1）3 家（+10）</li></ul></details>
+  <details><summary>全部报道（15 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.cbc.ca/news/world/duterte-drug-war-victim-father-brother-killed-icc-trial-9.7456387?cmp=rss" target="_blank" rel="noreferrer">Her father and brother were killed in Duterte&#x27;s drug war. She went to the ICC to see him face justice</a><div class="m">CBC · World · Tier-1 · 2026-12-13 17:00</div></li><li><a href="https://www.cbc.ca/news/world/milwaukee-mosque-attack-charity-9.7459237?cmp=rss" target="_blank" rel="noreferrer">Day after &#x27;targeted attack,&#x27; Milwaukee mosque reopens with calls for strength, devotion</a><div class="m">CBC · World · Tier-1 · 2026-12-13 04:30</div></li><li><a href="https://tass.com/defense/2234197" target="_blank" rel="noreferrer">Russian forces hit three dry cargo ships carrying arms, supplies for Ukrainian troops</a><div class="m">TASS · English · Tier-1 · 2026-12-13 16:26</div></li><li><a href="https://www.aa.com.tr/en/middle-east/israeli-occupiers-wound-palestinian-child-in-attack-on-family-returning-from-visit/4157736" target="_blank" rel="noreferrer">Israeli occupiers wound Palestinian child in attack on family returning from visit</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 08:33</div></li><li><a href="https://tass.com/emergencies/2234333" target="_blank" rel="noreferrer">Fire breaks out at industrial enterprise in Voronezh after Ukrainian drone attack</a><div class="m">TASS · English · Tier-1 · 2026-12-14 04:54</div></li><li><a href="https://tass.com/defense/2234345" target="_blank" rel="noreferrer">Ukrainian forces attack DPR settlements 14 times over past day</a><div class="m">TASS · English · Tier-1 · 2026-12-14 07:57</div></li><li><a href="https://tass.com/emergencies/2234327" target="_blank" rel="noreferrer">Zaporozhye Region ombudsman’s car attacked by Ukrainian drone</a><div class="m">TASS · English · Tier-1 · 2026-12-14 04:10</div></li><li><a href="https://tass.com/defense/2234255" target="_blank" rel="noreferrer">Molniya-PVO interceptor drone undergoing final tests — Putin</a><div class="m">TASS · English · Tier-1 · 2026-12-13 19:13</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 88</span>
+    <span class="chip">北美</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">5 源 / 8 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Trump says US &#x27;may go offensive&#x27; against Iran, &#x27;finish it all off&#x27;</h3>
+  <div class="quote">“Trump makes the remarks while meeting with Saudi Defense Minister Prince Khalid bin Salman on the sidelines of the G20 Leaders&#x27; Summit in Miami, Florida”<br><em>— Anadolu · English 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 5 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 8 条（20）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（8 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aa.com.tr/en/americas/trump-says-us-may-go-offensive-against-iran-finish-it-all-off/4157751" target="_blank" rel="noreferrer">Trump says US &#x27;may go offensive&#x27; against Iran, &#x27;finish it all off&#x27;</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 10:01</div></li><li><a href="https://www.aa.com.tr/en/americas/iran-says-it-shot-down-us-military-drone-south-of-qeshm-island/4157689" target="_blank" rel="noreferrer">Iran says it shot down US military drone south of Qeshm Island</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 04:06</div></li><li><a href="https://tass.com/world/2234335" target="_blank" rel="noreferrer">Iran shoots down another US MQ-1 drone near Strait of Hormuz</a><div class="m">TASS · English · Tier-1 · 2026-12-14 05:05</div></li><li><a href="https://tass.com/world/2234301" target="_blank" rel="noreferrer">Libya supports mediatory efforts to end US-Iran conflict</a><div class="m">TASS · English · Tier-1 · 2026-12-14 00:34</div></li><li><a href="https://tass.com/world/2234313" target="_blank" rel="noreferrer">IRGC says they seized another US MMGM-170 drone</a><div class="m">TASS · English · Tier-1 · 2026-12-14 02:21</div></li><li><a href="https://www.tehrantimes.com/news/533127/IRGC-reports-downing-of-59th-US-drone-says-three-tankers-hit" target="_blank" rel="noreferrer">IRGC reports downing of 59th US drone, says three tankers hit mines in Strait of Hormuz</a><div class="m">Tehran Times · Tier-2 · 2026-12-14 01:37</div></li><li><a href="https://news.sky.com/story/family-of-chinese-chef-killed-in-subway-attack-arrive-in-us-trump-confirms-13623244" target="_blank" rel="noreferrer">Family of Chinese chef killed in subway attack arrive in US, Trump confirms</a><div class="m">Sky News · World · Tier-2 · 2026-12-13 08:59</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-it-captured-intact-us-drone-south-qeshm-island" target="_blank" rel="noreferrer">IRGC says it captured ‘intact’ US drone south of Qeshm Island</a><div class="m">Middle East Eye · Tier-2 · 2026-12-14 01:54</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 85</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">9 源 / 12 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Wisconsin mosque attack suspect reportedly cited report published by British lawmaker as inspiration</h3>
+  <div class="quote">“&#x27;Those who portray Muslims as a cultural, demographic or security threat must take responsibility for that rhetoric,&#x27; says Muslim Council of Britain”<br><em>— Anadolu · English 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 9 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 12 条（20）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（12 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aa.com.tr/en/americas/wisconsin-mosque-attack-suspect-reportedly-cited-report-published-by-british-lawmaker-as-inspiration/4157711" target="_blank" rel="noreferrer">Wisconsin mosque attack suspect reportedly cited report published by British lawmaker as inspiration</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 05:33</div></li><li><a href="https://tass.com/politics/2234199" target="_blank" rel="noreferrer">Russia sees no role for OSCE in resolving Ukraine conflict for now — envoy</a><div class="m">TASS · English · Tier-1 · 2026-12-13 15:35</div></li><li><a href="https://tass.com/world/2234277" target="_blank" rel="noreferrer">Merz may drag Germany into conflict with Russia in 2027 — politician</a><div class="m">TASS · English · Tier-1 · 2026-12-13 22:17</div></li><li><a href="https://tass.com/politics/2234223" target="_blank" rel="noreferrer">Russia ready to repel potential attack by Europe — Putin</a><div class="m">TASS · English · Tier-1 · 2026-12-13 19:01</div></li><li><a href="https://tass.com/defense/2234253" target="_blank" rel="noreferrer">Russia to further upgrade Sarmat missile system — Putin</a><div class="m">TASS · English · Tier-1 · 2026-12-13 19:10</div></li><li><a href="https://news.sky.com/story/uk-says-highly-likely-russia-will-intensify-war-in-ukraine-and-ramp-up-attacks-on-europe-13623561" target="_blank" rel="noreferrer">UK says &#x27;highly likely&#x27; Russia will intensify war in Ukraine and ramp up attacks on Europe</a><div class="m">Sky News · World · Tier-2 · 2026-12-14 06:20</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/swedens-war-islamism-shutting-down-muslim-schools-charities-and" target="_blank" rel="noreferrer">Sweden’s war on ‘Islamism’ is shutting down Muslim schools, charities and associations</a><div class="m">Middle East Eye · Tier-2 · 2026-12-14 01:26</div></li><li><a href="https://www.themoscowtimes.com/2026/12/13/putin-says-russia-has-put-sarmat-nuclear-missile-into-operational-service-tass-a812514" target="_blank" rel="noreferrer">Putin Says Russia Has Put Sarmat Nuclear Missile Into Operational Service - TASS</a><div class="m">Moscow Times · Tier-2 · 2026-12-13 17:19</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 83</span>
+    <span class="chip">全球</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">3 源 / 3 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Stefano Utoikamanu latest player to announce departure from Melbourne Storm</h3>
+  <div class="quote">“Stefano Utoikamanu will join the Sydney Roosters in 2028, the latest in a host of big-name exits from the NRL club at the end of 2027.”<br><em>— ABC Australia 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 3 家（覆盖度 30）</li><li>话题类型「自然灾害」（权重 25）</li><li>标题含伤亡/规模类表述（9）</li><li>报道量 3 条（9）</li><li>权威源（Tier-1）3 家（+10）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.abc.net.au/news/2026-12-14/stefano-utoikamanu-to-leave-melbourne-storm-at-end-of-2027/107496160" target="_blank" rel="noreferrer">Stefano Utoikamanu latest player to announce departure from Melbourne Storm</a><div class="m">ABC Australia · Tier-1 · 2026-12-14 09:04</div></li><li><a href="https://tass.com/emergencies/2234355" target="_blank" rel="noreferrer">At least 14 people killed in earthquake in northwestern China — Xinhua</a><div class="m">TASS · English · Tier-1 · 2026-12-14 09:42</div></li><li><a href="https://www.aa.com.tr/en/asia-pacific/14-killed-as-58-magnitude-earthquake-strikes-northwestern-china/4157749" target="_blank" rel="noreferrer">14 killed as 5.8 magnitude earthquake strikes northwestern China</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 09:59</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 70</span>
+    <span class="chip">全球</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">8 源 / 14 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Putin to address G20 summit online on economic issues on December 14</h3>
+  <div class="quote">“Kremlin Spokesman Dmitry Peskov attributed the choice of the topic to the fact that the &quot;G20 format itself is about economics, not politics&quot;”<br><em>— TASS · English 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 8 家（覆盖度 30）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 14 条（20）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（14 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://tass.com/politics/2234339" target="_blank" rel="noreferrer">Putin to address G20 summit online on economic issues on December 14</a><div class="m">TASS · English · Tier-1 · 2026-12-14 05:55</div></li><li><a href="https://tass.com/world/2234341" target="_blank" rel="noreferrer">G20 summit with participation of 34 countries opens in Miami</a><div class="m">TASS · English · Tier-1 · 2026-12-14 06:50</div></li><li><a href="https://tass.com/world/2234227" target="_blank" rel="noreferrer">Trump expects Putin to join G20 summit remotely</a><div class="m">TASS · English · Tier-1 · 2026-12-13 17:19</div></li><li><a href="https://tass.com/politics/2234353" target="_blank" rel="noreferrer">Peskov outlines agenda of upcoming G20 summit</a><div class="m">TASS · English · Tier-1 · 2026-12-14 09:34</div></li><li><a href="https://www.aa.com.tr/en/world/world-leaders-arrive-in-miami-for-21st-g20-summit-in-us/4157692" target="_blank" rel="noreferrer">World leaders arrive in Miami for G20 summit</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 04:10</div></li><li><a href="https://www.dawn.com/news/2050954/commerce-ministry-giz-sign-implementation-agreement-for-technical-cooperation-in-textile-industry" target="_blank" rel="noreferrer">Commerce ministry, GIZ sign implementation agreement for technical cooperation in textile industry</a><div class="m">Dawn · Pakistan · Tier-2 · 2026-12-13 17:29</div></li><li><a href="https://www.straitstimes.com/world/united-states/trump-will-host-new-israeli-pm-eisenkot-for-upcoming-talks-in-florida" target="_blank" rel="noreferrer">Trump will host new Israeli PM Eisenkot for upcoming talks in Florida</a><div class="m">Straits Times · World · Tier-2 · 2026-12-14 04:28</div></li><li><a href="https://www.thehindu.com/news/international/trump-will-host-new-israeli-pm-eisenkot-for-upcoming-talks-in-florida/article71811827.ece" target="_blank" rel="noreferrer">Trump will host new Israeli PM Eisenkot for upcoming talks in Florida</a><div class="m">The Hindu · Tier-2 · 2026-12-14 04:17</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 70</span>
+    <span class="chip">北美</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">6 源 / 11 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Turkish, Indonesian presidents meet on sidelines of G20 summit in US</h3>
+  <div class="quote">“Recep Tayyip Erdogan and Prabowo Subianto hold closed-door talks in Miami”<br><em>— Anadolu · English 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 6 家（覆盖度 30）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 11 条（20）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（11 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aa.com.tr/en/turkiye/turkish-indonesian-presidents-meet-on-sidelines-of-g20-summit-in-us/4157746" target="_blank" rel="noreferrer">Turkish, Indonesian presidents meet on sidelines of G20 summit in US</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 09:44</div></li><li><a href="https://www.aa.com.tr/en/americas/us-kazakhstan-discuss-economic-energy-ties-ahead-of-g20-summit/4157698" target="_blank" rel="noreferrer">US, Kazakhstan discuss economic, energy ties ahead of G20 summit</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 04:47</div></li><li><a href="https://www.aa.com.tr/en/world/turkish-president-erdogan-arrives-in-us-for-g20-summit/4157723" target="_blank" rel="noreferrer">Turkish President Erdogan arrives in US for G20 summit</a><div class="m">Anadolu · English · Tier-1 · 2026-12-14 06:23</div></li><li><a href="https://tass.com/politics/2234211" target="_blank" rel="noreferrer">Putin to join G20 summit remotely — Kremlin</a><div class="m">TASS · English · Tier-1 · 2026-12-13 17:43</div></li><li><a href="https://www.koreaherald.com/article/10968465" target="_blank" rel="noreferrer">Defense minister to visit US this week for talks with Hegseth, US Pacific commander</a><div class="m">Korea Herald · Tier-2 · 2026-12-14 10:41</div></li><li><a href="https://www.npr.org/2026/12/13/nx-s1-6072193/the-era-of-globalism-is-over-says-the-trump-administration-ahead-of-g20-summit" target="_blank" rel="noreferrer">The era of globalism is over, says the Trump administration ahead of G20 summit</a><div class="m">NPR World · Tier-2 · 2026-12-14 06:01</div></li><li><a href="https://www.thehindu.com/news/national/india-canada-announce-task-force-on-transnational-crime-annual-summit-meeting/article71810866.ece" target="_blank" rel="noreferrer">India, Canada announce task force on transnational crime, annual summit meeting</a><div class="m">The Hindu · Tier-2 · 2026-12-13 21:08</div></li><li><a href="https://www.koreaherald.com/article/10967936" target="_blank" rel="noreferrer">Lee heads to Miami as allies agree to revive nuclear cooperation talks</a><div class="m">Korea Herald · Tier-2 · 2026-12-13 17:07</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 67</span>
+    <span class="chip">拉美</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">4 源 / 4 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Trump downplays reports of Cuba attack planning as Havana bolsters defences</h3>
+  <div class="quote">“The U.S. President pointed to the country&#x27;s energy crisis amid a crippling de facto U.S. fuel embargo and said &quot;something will probably happen with Cuba over the not too distant future.&quot; He did not elaborate”<br><em>— The Hindu 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 4 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 4 条（12）</li></ul></details>
+  <details><summary>全部报道（4 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.thehindu.com/news/international/trump-downplays-reports-of-cuba-attack-planning-as-havana-bolsters-defences/article71810037.ece" target="_blank" rel="noreferrer">Trump downplays reports of Cuba attack planning as Havana bolsters defences</a><div class="m">The Hindu · Tier-2 · 2026-12-13 14:22</div></li><li><a href="https://www.straitstimes.com/world/united-states/trump-downplays-reports-of-cuba-attack-planning-as-havana-bolsters-defences" target="_blank" rel="noreferrer">Trump downplays reports of Cuba attack planning as Havana bolsters defences</a><div class="m">Straits Times · World · Tier-2 · 2026-12-13 12:54</div></li><li><a href="https://english.elpais.com/international/2026-12-13/a-20-year-war-on-drugs-continues-to-see-mexico-bleed.html" target="_blank" rel="noreferrer">A 20-year-war on drugs continues to see Mexico bleed</a><div class="m">El País · English · Tier-2 · 2026-12-13 12:00</div></li><li><a href="https://www.tehrantimes.com/news/533125/Cuba-Diversion-Can-t-Hide-Iran-War-Defeat" target="_blank" rel="noreferrer">Cuba Diversion Can’t Hide Iran War Defeat</a><div class="m">Tehran Times · Tier-2 · 2026-12-14 01:31</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 63</span>
+    <span class="chip">全球</span>
+    <span class="chip">事故灾难</span>
+    <span class="chip acc">4 源 / 4 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Bodies of crew members likely still inside small plane after crash off Ehime Prefecture</h3>
+  <div class="quote">“Honda Airways, which operated the aircraft, said it believes the bodies belong to the three crew members.”<br><em>— Japan Times 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 4 家（覆盖度 30）</li><li>话题类型「事故灾难」（权重 15）</li><li>标题含伤亡/规模类表述（6）</li><li>报道量 4 条（12）</li></ul></details>
+  <details><summary>全部报道（4 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.japantimes.co.jp/news/2026/12/14/japan/missing-plane-wing-ehime/" target="_blank" rel="noreferrer">Bodies of crew members likely still inside small plane after crash off Ehime Prefecture</a><div class="m">Japan Times · Tier-2 · 2026-12-14 08:48</div></li><li><a href="https://www.nytimes.com/2026/12/12/world/europe/serbia-explosion-belgrade-cause.html" target="_blank" rel="noreferrer">Serbian Authorities Are Not Ruling Out Sabotage as Possible Cause of Explosion</a><div class="m">NYT · World · Tier-2 · 2026-12-12 23:32</div></li><li><a href="https://www.washingtonpost.com/world/2026/12/13/death-toll-rises-serbia-explosives-factory-blast/" target="_blank" rel="noreferrer">Death toll from Serbia factory explosion rises to 13; more than 1,700 injured</a><div class="m">Washington Post · World · Tier-2 · 2026-12-13 23:45</div></li><li><a href="https://www.npr.org/2026/12/12/nx-s1-6076858/massive-explosion-rips-through-serbian-sky-early-saturday-morning" target="_blank" rel="noreferrer">Massive explosion rips through Serbian sky early Saturday morning</a><div class="m">NPR World · Tier-2 · 2026-12-13 07:15</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 54</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">3 源 / 3 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Europe pushes in vain for Zelensky to attend G20 summit — media</h3>
+  <div class="quote">“EU representatives are expected to question Zelensky’s absence and bring up the conflict in Ukraine at the summit, according to Bloomberg”<br><em>— TASS · English 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 3 家（覆盖度 30）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 3 条（9）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://tass.com/world/2234231" target="_blank" rel="noreferrer">Europe pushes in vain for Zelensky to attend G20 summit — media</a><div class="m">TASS · English · Tier-1 · 2026-12-13 17:18</div></li><li><a href="https://www.thehindu.com/news/international/zelenskyy-renews-invitation-for-trump-to-visit-ukraine-as-holiday-ceasefires-are-set/article71810009.ece" target="_blank" rel="noreferrer">Zelenskyy renews invitation for Trump to visit Ukraine as holiday ceasefires are set</a><div class="m">The Hindu · Tier-2 · 2026-12-13 14:24</div></li><li><a href="https://www.japantimes.co.jp/news/2026/12/14/world/politics/what-to-expect-g20-summit/" target="_blank" rel="noreferrer">What to expect from this week’s G20 summit</a><div class="m">Japan Times · Tier-2 · 2026-12-14 09:53</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 51</span>
+    <span class="chip">非洲</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Armed clashes disrupt MSF operations at Congo displacement camp</h3>
+  <div class="quote">“Dec 13 - Médecins Sans Frontières said on Sunday fighting between armed groups had reached its health post in Plaine Savo displacement camp in northeastern Democratic Republic of Congo, disrupting the charity&#x27;s work and preventing the evacuation of two patients who later died.”<br><em>— Straits Times · World 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 2 条（6）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.straitstimes.com/world/armed-clashes-disrupt-msf-operations-at-congo-displacement-camp" target="_blank" rel="noreferrer">Armed clashes disrupt MSF operations at Congo displacement camp</a><div class="m">Straits Times · World · Tier-2 · 2026-12-14 01:11</div></li><li><a href="https://www.premiumtimesng.com/regional/south-south-regional/932236-ex-senator-condemns-attack-on-adc-rally-in-rivers.html" target="_blank" rel="noreferrer">Ex-senator condemns attack on ADC rally in Rivers</a><div class="m">Premium Times · Nigeria · Tier-2 · 2026-12-14 05:05</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 38</span>
+    <span class="chip">亚太</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>[Lee Kyong-hee] Preserving human cost of Korea’s unfinished war</h3>
+  <div class="quote">“Wars are easier to start than to end, as the ongoing conflicts in Ukraine and the Middle East attest. Korea offers a poignant illustration of this axiom in post-World War II history. When North Korea’s founder Kim Il-sung invaded the South on June 25, 1950, he was confident of a swift victory, expecting to prevail before the major powers could intervene. On the other side of the battle lines, Gen.”<br><em>— Korea Herald 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.koreaherald.com/article/10967935" target="_blank" rel="noreferrer">[Lee Kyong-hee] Preserving human cost of Korea’s unfinished war</a><div class="m">Korea Herald · Tier-2 · 2026-12-14 05:30</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 38</span>
+    <span class="chip">拉美</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Learning to walk and to fall: Venezuela earthquake amputees get back on their feet</h3>
+  <div class="quote">“People who lost not only family members and homes but also limbs in the disaster are rebuilding their lives in La Guaira”<br><em>— El País · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「自然灾害」（权重 25）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://english.elpais.com/international/2026-12-13/learning-to-walk-and-to-fall-venezuela-earthquake-amputees-get-back-on-their-feet.html" target="_blank" rel="noreferrer">Learning to walk and to fall: Venezuela earthquake amputees get back on their feet</a><div class="m">El País · English · Tier-2 · 2026-12-13 12:00</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 28</span>
+    <span class="chip">全球</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Five oil tankers strike mines in Strait of Hormuz during day — IRGC</h3>
+  <div class="quote">“The Iranian military reiterated that the entire Strait of Hormuz is controlled by the IRGC Navy”<br><em>— TASS · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://tass.com/world/2234329" target="_blank" rel="noreferrer">Five oil tankers strike mines in Strait of Hormuz during day — IRGC</a><div class="m">TASS · English · Tier-1 · 2026-12-14 04:26</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 28</span>
+    <span class="chip">全球</span>
+    <span class="chip">人道状况</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>West ignores humanitarian law by supplying drones to Kiev — Kherson region governor</h3>
+  <div class="quote">“Vladimir Saldo condemned attacks of civilian facilities as &quot;terror against civilians&quot;”<br><em>— TASS · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「人道状况」（权重 10）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://tass.com/politics/2234273" target="_blank" rel="noreferrer">West ignores humanitarian law by supplying drones to Kiev — Kherson region governor</a><div class="m">TASS · English · Tier-1 · 2026-12-13 21:44</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 28</span>
+    <span class="chip">亚太</span>
+    <span class="chip">事故灾难</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Indonesia military helicopter crash kills six, injures another</h3>
+  <div class="quote">“An Indonesian military helicopter crashed on Java island on Sunday during an exercise, killing six people and injuring another, the army said. The helicopter was carrying seven military personnel when it crashed in a hilly area of Bandung, West Java, on Sunday afternoon. “Out of seven personnel in the helicopter, six have been declared dead … and one person sustained injuries and has been taken to”<br><em>— Dawn · Pakistan 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「事故灾难」（权重 15）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.dawn.com/news/2050968/indonesia-military-helicopter-crash-kills-six-injures-another" target="_blank" rel="noreferrer">Indonesia military helicopter crash kills six, injures another</a><div class="m">Dawn · Pakistan · Tier-2 · 2026-12-13 21:41</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 26</span>
+    <span class="chip">全球</span>
+    <span class="chip">经济金融</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>As inflation hits, country towns urge tourists to keep visiting</h3>
+  <div class="quote">“Operators in the regions rely on summer tourism, but financial strain is leading some customers to cut their holidays short.”<br><em>— ABC Australia 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「经济金融」（权重 8）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.abc.net.au/news/2026-12-14/financial-pressures-behind-tourism-decline/107480054" target="_blank" rel="noreferrer">As inflation hits, country towns urge tourists to keep visiting</a><div class="m">ABC Australia · Tier-1 · 2026-12-14 03:39</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">亚太</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Lee says both Trump, N. Korea&#x27;s Kim feel need for talks</h3>
+  <div class="quote">“US President Donald Trump and North Korean leader Kim Jong-un both feel the need to meet, although it is difficult to pinpoint when such talks could take place, South Korean President Lee Jae Myung said in a recent interview with a US news channel released Sunday. CNBC released the interview as Lee arrived in Miami to attend a Group of 20 summit, which will be held Monday and Tuesday. &quot;It is quite”<br><em>— Korea Herald 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.koreaherald.com/article/10968477" target="_blank" rel="noreferrer">Lee says both Trump, N. Korea&#x27;s Kim feel need for talks</a><div class="m">Korea Herald · Tier-2 · 2026-12-14 10:42</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">北美</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Seoul stocks open higher on Wall Street gains, falling oil prices</h3>
+  <div class="quote">“Seoul stocks opened higher Monday, rebounding from sharp losses in the previous session, as US tech shares recovered and oil prices fell amid hopes for easing tensions in the Middle East. After opening 1.95 percent higher, the benchmark Korea Composite Stock Price Index extended its gains, rising 106.97 points, or 2.11 percent, to 5,171.29, as of 9:15 a.m. The index plunged 5.36 percent Friday ami”<br><em>— Korea Herald 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.koreaherald.com/article/10968302" target="_blank" rel="noreferrer">Seoul stocks open higher on Wall Street gains, falling oil prices</a><div class="m">Korea Herald · Tier-2 · 2026-12-14 09:41</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">拉美</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>He Helped Topple Maduro. A Giant Oil Deal Was His Reward.</h3>
+  <div class="quote">“Alejandro Betancourt, a billionaire, made his wealth working with Venezuela’s government — and then conspired against it. Now his deal gives the U.S. access to Venezuela’s riches.”<br><em>— NYT · World 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.nytimes.com/2026/12/11/world/americas/venezuela-alejandro-betancourt-trump-oil.html" target="_blank" rel="noreferrer">He Helped Topple Maduro. A Giant Oil Deal Was His Reward.</a><div class="m">NYT · World · Tier-2 · 2026-12-14 04:16</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">非洲</span>
+    <span class="chip">人道状况</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Niger’s Mahamid Expulsions Reach Yobe As 4,784 Arrivals Raise Humanitarian Alarm</h3>
+  <div class="quote">“Families are sleeping in open spaces as arrivals spread across border communities, bringing an unresolved citizenship dispute into Nigeria ahead of the Republic of Niger’s Dec. 31 departure deadline. The post Niger’s Mahamid Expulsions Reach Yobe As 4,784 Arrivals Raise Humanitarian Alarm appeared first on HumAngle .”<br><em>— HumAngle · Nigeria 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「人道状况」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://humanglemedia.com/nigers-mahamid-expulsions-reach-yobe-as-4784-arrivals-raise-humanitarian-alarm/" target="_blank" rel="noreferrer">Niger’s Mahamid Expulsions Reach Yobe As 4,784 Arrivals Raise Humanitarian Alarm</a><div class="m">HumAngle · Nigeria · Tier-2 · 2026-12-14 02:59</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">全球</span>
+    <span class="chip">公共卫生</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Ebola still holds secrets 50 years on, as DRC&#x27;s worst outbreak continues</h3>
+  <div class="quote">“Fifty years after the Ebola virus was first identified, scientists still have no definitive answers on how it passes from animals to humans and how long people can remain infectious after recovery. But the outbreak of the little-known Bundibugyo strain in the Democratic Republic of Congo is shedding new light on how symptoms vary – and why tests, vaccines and treatments developed for one form of E”<br><em>— RFI · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「公共卫生」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.rfi.fr/en/africa/20261212-ebola-still-holds-secrets-50-years-on-as-dr-congo-battles-its-worst-outbreak" target="_blank" rel="noreferrer">Ebola still holds secrets 50 years on, as DRC&#x27;s worst outbreak continues</a><div class="m">RFI · English · Tier-2 · 2026-12-12 23:33</div></li></ul>
+  </details>
+</article>
+
+<h2 id="compare">媒体对照</h2>
+<div class="note" style="margin-bottom:10px">同一事件下并列各家原文标题，不做翻译改写、不做倾向评判，由你自己判断差异。</div>
+<article class="card">
+  <div class="meta">中东 · 6 家媒体同题报道</div>
+  <h3 style="font-size:14px">Hamas leader calls for full implementation of Gaza ceasefire to end Israeli attacks, rebuild enclave…</h3>
+  <ul class="src"><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/middle-east/hamas-leader-calls-for-full-implementation-of-gaza-ceasefire-to-end-israeli-attacks-rebuild-enclave/4157651" target="_blank" rel="noreferrer">Hamas leader calls for full implementation of Gaza ceasefire to end Israeli attacks, rebuild enclave</a></li><li><span class="m">ABC Australia（en）</span><br><a href="https://www.abc.net.au/news/2026-12-14/aston-martin-f1-ends-deal-with-military-drone-company-ondas/107495656" target="_blank" rel="noreferrer">F1 team ends deal with military drone maker after staff walkout</a></li><li><span class="m">Middle East Eye（en）</span><br><a href="https://www.middleeasteye.net/live-blog/live-blog-update/gaza-death-toll-rises-seven-after-israeli-attack-khan-younis-kills-least" target="_blank" rel="noreferrer">Gaza death toll rises to seven after Israeli attack on Khan Younis kills at least one Palestinian</a></li><li><span class="m">Sky News · World（en）</span><br><a href="https://news.sky.com/story/netanyahu-proud-of-demonstrators-after-violent-clashes-in-tel-aviv-13623301" target="_blank" rel="noreferrer">Netanyahu &#x27;proud&#x27; of demonstrators after clashes in Tel Aviv, saying &#x27;we&#x27;ve only just begun&#x27;</a></li><li><span class="m">Sky News · World（en）</span><br><a href="https://news.sky.com/story/doctors-save-baby-in-gaza-by-c-section-after-mother-killed-in-israeli-airstrike-13623246" target="_blank" rel="noreferrer">Doctors save baby in Gaza by C-section after mother killed in Israeli airstrike</a></li><li><span class="m">Tehran Times（en）</span><br><a href="https://www.tehrantimes.com/photo/533135/Iran-receives-bodies-of-45-newly-discovered-martyrs-from-Iran-Iraq" target="_blank" rel="noreferrer">Iran receives bodies of 45 newly discovered martyrs from Iran-Iraq war</a></li></ul>
+</article><article class="card">
+  <div class="meta">全球 · 7 家媒体同题报道</div>
+  <h3 style="font-size:14px">Her father and brother were killed in Duterte&#x27;s drug war. She went to the ICC to see him face justice…</h3>
+  <ul class="src"><li><span class="m">CBC · World（en）</span><br><a href="https://www.cbc.ca/news/world/duterte-drug-war-victim-father-brother-killed-icc-trial-9.7456387?cmp=rss" target="_blank" rel="noreferrer">Her father and brother were killed in Duterte&#x27;s drug war. She went to the ICC to see him face justice</a></li><li><span class="m">CBC · World（en）</span><br><a href="https://www.cbc.ca/news/world/milwaukee-mosque-attack-charity-9.7459237?cmp=rss" target="_blank" rel="noreferrer">Day after &#x27;targeted attack,&#x27; Milwaukee mosque reopens with calls for strength, devotion</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/defense/2234197" target="_blank" rel="noreferrer">Russian forces hit three dry cargo ships carrying arms, supplies for Ukrainian troops</a></li><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/middle-east/israeli-occupiers-wound-palestinian-child-in-attack-on-family-returning-from-visit/4157736" target="_blank" rel="noreferrer">Israeli occupiers wound Palestinian child in attack on family returning from visit</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/emergencies/2234333" target="_blank" rel="noreferrer">Fire breaks out at industrial enterprise in Voronezh after Ukrainian drone attack</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/defense/2234345" target="_blank" rel="noreferrer">Ukrainian forces attack DPR settlements 14 times over past day</a></li></ul>
+</article><article class="card">
+  <div class="meta">北美 · 5 家媒体同题报道</div>
+  <h3 style="font-size:14px">Trump says US &#x27;may go offensive&#x27; against Iran, &#x27;finish it all off&#x27;…</h3>
+  <ul class="src"><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/americas/trump-says-us-may-go-offensive-against-iran-finish-it-all-off/4157751" target="_blank" rel="noreferrer">Trump says US &#x27;may go offensive&#x27; against Iran, &#x27;finish it all off&#x27;</a></li><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/americas/iran-says-it-shot-down-us-military-drone-south-of-qeshm-island/4157689" target="_blank" rel="noreferrer">Iran says it shot down US military drone south of Qeshm Island</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/world/2234335" target="_blank" rel="noreferrer">Iran shoots down another US MQ-1 drone near Strait of Hormuz</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/world/2234301" target="_blank" rel="noreferrer">Libya supports mediatory efforts to end US-Iran conflict</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/world/2234313" target="_blank" rel="noreferrer">IRGC says they seized another US MMGM-170 drone</a></li><li><span class="m">Tehran Times（en）</span><br><a href="https://www.tehrantimes.com/news/533127/IRGC-reports-downing-of-59th-US-drone-says-three-tankers-hit" target="_blank" rel="noreferrer">IRGC reports downing of 59th US drone, says three tankers hit mines in Strait of Hormuz</a></li></ul>
+</article><article class="card">
+  <div class="meta">欧洲 · 9 家媒体同题报道</div>
+  <h3 style="font-size:14px">Wisconsin mosque attack suspect reportedly cited report published by British lawmaker as inspiration…</h3>
+  <ul class="src"><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/americas/wisconsin-mosque-attack-suspect-reportedly-cited-report-published-by-british-lawmaker-as-inspiration/4157711" target="_blank" rel="noreferrer">Wisconsin mosque attack suspect reportedly cited report published by British lawmaker as inspiration</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2234199" target="_blank" rel="noreferrer">Russia sees no role for OSCE in resolving Ukraine conflict for now — envoy</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/world/2234277" target="_blank" rel="noreferrer">Merz may drag Germany into conflict with Russia in 2027 — politician</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2234223" target="_blank" rel="noreferrer">Russia ready to repel potential attack by Europe — Putin</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/defense/2234253" target="_blank" rel="noreferrer">Russia to further upgrade Sarmat missile system — Putin</a></li><li><span class="m">Sky News · World（en）</span><br><a href="https://news.sky.com/story/uk-says-highly-likely-russia-will-intensify-war-in-ukraine-and-ramp-up-attacks-on-europe-13623561" target="_blank" rel="noreferrer">UK says &#x27;highly likely&#x27; Russia will intensify war in Ukraine and ramp up attacks on Europe</a></li></ul>
+</article><article class="card">
+  <div class="meta">全球 · 3 家媒体同题报道</div>
+  <h3 style="font-size:14px">Stefano Utoikamanu latest player to announce departure from Melbourne Storm…</h3>
+  <ul class="src"><li><span class="m">ABC Australia（en）</span><br><a href="https://www.abc.net.au/news/2026-12-14/stefano-utoikamanu-to-leave-melbourne-storm-at-end-of-2027/107496160" target="_blank" rel="noreferrer">Stefano Utoikamanu latest player to announce departure from Melbourne Storm</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/emergencies/2234355" target="_blank" rel="noreferrer">At least 14 people killed in earthquake in northwestern China — Xinhua</a></li><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/asia-pacific/14-killed-as-58-magnitude-earthquake-strikes-northwestern-china/4157749" target="_blank" rel="noreferrer">14 killed as 5.8 magnitude earthquake strikes northwestern China</a></li></ul>
+</article><article class="card">
+  <div class="meta">全球 · 8 家媒体同题报道</div>
+  <h3 style="font-size:14px">Putin to address G20 summit online on economic issues on December 14…</h3>
+  <ul class="src"><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2234339" target="_blank" rel="noreferrer">Putin to address G20 summit online on economic issues on December 14</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/world/2234341" target="_blank" rel="noreferrer">G20 summit with participation of 34 countries opens in Miami</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/world/2234227" target="_blank" rel="noreferrer">Trump expects Putin to join G20 summit remotely</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2234353" target="_blank" rel="noreferrer">Peskov outlines agenda of upcoming G20 summit</a></li><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/world/world-leaders-arrive-in-miami-for-21st-g20-summit-in-us/4157692" target="_blank" rel="noreferrer">World leaders arrive in Miami for G20 summit</a></li><li><span class="m">Dawn · Pakistan（en）</span><br><a href="https://www.dawn.com/news/2050954/commerce-ministry-giz-sign-implementation-agreement-for-technical-cooperation-in-textile-industry" target="_blank" rel="noreferrer">Commerce ministry, GIZ sign implementation agreement for technical cooperation in textile industry</a></li></ul>
+</article><article class="card">
+  <div class="meta">北美 · 6 家媒体同题报道</div>
+  <h3 style="font-size:14px">Turkish, Indonesian presidents meet on sidelines of G20 summit in US…</h3>
+  <ul class="src"><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/turkiye/turkish-indonesian-presidents-meet-on-sidelines-of-g20-summit-in-us/4157746" target="_blank" rel="noreferrer">Turkish, Indonesian presidents meet on sidelines of G20 summit in US</a></li><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/americas/us-kazakhstan-discuss-economic-energy-ties-ahead-of-g20-summit/4157698" target="_blank" rel="noreferrer">US, Kazakhstan discuss economic, energy ties ahead of G20 summit</a></li><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/world/turkish-president-erdogan-arrives-in-us-for-g20-summit/4157723" target="_blank" rel="noreferrer">Turkish President Erdogan arrives in US for G20 summit</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2234211" target="_blank" rel="noreferrer">Putin to join G20 summit remotely — Kremlin</a></li><li><span class="m">Korea Herald（en）</span><br><a href="https://www.koreaherald.com/article/10968465" target="_blank" rel="noreferrer">Defense minister to visit US this week for talks with Hegseth, US Pacific commander</a></li><li><span class="m">NPR World（en）</span><br><a href="https://www.npr.org/2026/12/13/nx-s1-6072193/the-era-of-globalism-is-over-says-the-trump-administration-ahead-of-g20-summit" target="_blank" rel="noreferrer">The era of globalism is over, says the Trump administration ahead of G20 summit</a></li></ul>
+</article><article class="card">
+  <div class="meta">拉美 · 4 家媒体同题报道</div>
+  <h3 style="font-size:14px">Trump downplays reports of Cuba attack planning as Havana bolsters defences…</h3>
+  <ul class="src"><li><span class="m">The Hindu（en）</span><br><a href="https://www.thehindu.com/news/international/trump-downplays-reports-of-cuba-attack-planning-as-havana-bolsters-defences/article71810037.ece" target="_blank" rel="noreferrer">Trump downplays reports of Cuba attack planning as Havana bolsters defences</a></li><li><span class="m">Straits Times · World（en）</span><br><a href="https://www.straitstimes.com/world/united-states/trump-downplays-reports-of-cuba-attack-planning-as-havana-bolsters-defences" target="_blank" rel="noreferrer">Trump downplays reports of Cuba attack planning as Havana bolsters defences</a></li><li><span class="m">El País · English（en）</span><br><a href="https://english.elpais.com/international/2026-12-13/a-20-year-war-on-drugs-continues-to-see-mexico-bleed.html" target="_blank" rel="noreferrer">A 20-year-war on drugs continues to see Mexico bleed</a></li><li><span class="m">Tehran Times（en）</span><br><a href="https://www.tehrantimes.com/news/533125/Cuba-Diversion-Can-t-Hide-Iran-War-Defeat" target="_blank" rel="noreferrer">Cuba Diversion Can’t Hide Iran War Defeat</a></li></ul>
+</article>
+
+<h2 id="audit">数据审计</h2>
+<table><thead><tr><th>信源</th><th>状态</th><th>条数</th><th>耗时</th></tr></thead>
+<tbody><tr><td>新华网·国际</td><td class='bad'>HTTP 502</td><td>0</td><td>8.4s</td></tr><tr><td>人民网·国际</td><td class='bad'>HTTP 502</td><td>0</td><td>9.4s</td></tr><tr><td>中新网·国际</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;远程主机强迫关闭了一个现有的连接。</td><td>0</td><td>8.8s</td></tr><tr><td>界面新闻</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;远程主机强迫关闭了一个现有的连接。</td><td>0</td><td>8.8s</td></tr><tr><td>BBC 中文</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;远程主机强迫关闭了一个现有的连接。</td><td>0</td><td>8.5s</td></tr><tr><td>BBC World</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;远程主机强迫关闭了一个现有的连接。</td><td>0</td><td>9.1s</td></tr><tr><td>Al Jazeera</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionResetError(10054, &#x27;远程主机强迫关闭了一个现有的连接。</td><td>0</td><td>7.3s</td></tr><tr><td>NPR World</td><td class='ok'>ok</td><td>10</td><td>9.2s</td></tr><tr><td>Daily Trust · Nigeria</td><td class='ok'>ok</td><td>14</td><td>0.7s</td></tr><tr><td>HumAngle · Nigeria</td><td class='ok'>ok</td><td>10</td><td>3.2s</td></tr><tr><td>Dawn · Pakistan</td><td class='ok'>ok</td><td>29</td><td>1.0s</td></tr><tr><td>Kabul Now · Afghanistan</td><td class='ok'>ok</td><td>12</td><td>1.7s</td></tr><tr><td>Long War Journal</td><td class='ok'>ok</td><td>30</td><td>0.8s</td></tr><tr><td>Premium Times · Nigeria</td><td class='ok'>ok</td><td>15</td><td>2.7s</td></tr><tr><td>Radio Dabanga · Sudan</td><td class='ok'>ok</td><td>12</td><td>2.3s</td></tr><tr><td>Rappler · Philippines</td><td class='ok'>ok</td><td>10</td><td>0.7s</td></tr><tr><td>UN News · Peace &amp; Security</td><td class='ok'>ok</td><td>30</td><td>0.7s</td></tr><tr><td>CNN · World</td><td class='ok'>ok</td><td>29</td><td>1.5s</td></tr><tr><td>NYT · World</td><td class='ok'>ok</td><td>56</td><td>1.9s</td></tr><tr><td>Washington Post · World</td><td class='ok'>ok</td><td>16</td><td>11.4s</td></tr><tr><td>DW · English</td><td class='ok'>ok</td><td>12</td><td>1.0s</td></tr><tr><td>Sky News · World</td><td class='ok'>ok</td><td>10</td><td>0.7s</td></tr><tr><td>Politico EU</td><td class='ok'>ok</td><td>10</td><td>1.0s</td></tr><tr><td>RFI · English</td><td class='ok'>ok</td><td>22</td><td>0.6s</td></tr><tr><td>Straits Times · World</td><td class='ok'>ok</td><td>50</td><td>0.8s</td></tr><tr><td>Japan Times</td><td class='ok'>ok</td><td>30</td><td>1.4s</td></tr><tr><td>Korea Herald</td><td class='ok'>ok</td><td>50</td><td>1.4s</td></tr><tr><td>ABC Australia</td><td class='ok'>ok</td><td>25</td><td>0.6s</td></tr><tr><td>The Hindu</td><td class='ok'>ok</td><td>60</td><td>0.6s</td></tr><tr><td>Tehran Times</td><td class='ok'>ok</td><td>30</td><td>1.5s</td></tr><tr><td>Middle East Eye</td><td class='ok'>ok</td><td>20</td><td>0.7s</td></tr><tr><td>Anadolu · English</td><td class='ok'>ok</td><td>30</td><td>7.6s</td></tr><tr><td>Mada Masr · Egypt</td><td class='ok'>ok</td><td>10</td><td>6.1s</td></tr><tr><td>The Africa Report</td><td class='ok'>ok</td><td>10</td><td>0.8s</td></tr><tr><td>African Arguments</td><td class='ok'>ok</td><td>10</td><td>1.0s</td></tr><tr><td>Moscow Times</td><td class='ok'>ok</td><td>50</td><td>0.6s</td></tr><tr><td>TASS · English</td><td class='ok'>ok</td><td>60</td><td>1.5s</td></tr><tr><td>CBC · World</td><td class='ok'>ok</td><td>20</td><td>0.8s</td></tr><tr><td>El País · English</td><td class='ok'>ok</td><td>58</td><td>1.5s</td></tr><tr><td>Global Voices</td><td class='ok'>ok</td><td>15</td><td>19.3s</td></tr><tr><td>CGTN · World</td><td class='ok'>ok</td><td>50</td><td>0.7s</td></tr><tr><td>新浪 · 国际</td><td class='ok'>ok</td><td>15</td><td>0.3s</td></tr><tr><td>澎湃 · feedx</td><td class='ok'>ok</td><td>20</td><td>1.3s</td></tr><tr><td>明报 · 新闻</td><td class='ok'>ok</td><td>12</td><td>0.6s</td></tr><tr><td>人民网 · 英文</td><td class='ok'>ok</td><td>35</td><td>0.4s</td></tr><tr><td>Global Times</td><td class='ok'>ok</td><td>50</td><td>0.6s</td></tr></tbody></table>
+
+<h2 id="method">方法与免责</h2>
+<div class="note">
+<b>1. 内容怎么来的</b>：程序直接读取各媒体公开 RSS，只做「标题聚合 + 首段摘录」，不生成原文没有的说法，不做机器翻译，不做倾向改写。<br>
+<b>2. 风险指数是什么</b>：由「独立媒体数、话题严重度、标题伤亡/规模词、报道量、是否出现相反叙事、权威源数量」六项按固定公式相加得出，满分 100。它是<b>报道强度指标</b>，不是事实判断，也不是预测。<br>
+<b>3. 可信度怎么标</b>：只有一家媒体报道的事件标「未获多源印证」；Tier-1 指通讯社/公共广播等一级源，Tier-2 指主流市场化媒体。二者都可能是错的，请以原文为准。<br>
+<b>4. 覆盖边界</b>：本报告只覆盖国际公共事务（灾害、冲突、经济、气候、卫生、科技、事故、人道），不覆盖政治敏感议题；抓取失败的源会在上表列出，不隐藏缺口。<br>
+<b>5. 结论由谁下</b>：程序不下结论。任何判断请回到原始链接。<br>
+<b>6. 可信度分级</b>：三源以上（或含 Tier-1）为「三源以上印证」，双源为「双源报道」，单源为「单源待核实」。分级只数"有几家独立媒体说了"，不代表内容为真。
+</div>
+
+<div class="foot">
+世界脉搏 · 本机运行 · 报告为机器聚合产物<br>
+2026-12-14 生成 · 共 46 个信源 · 97 条报道 · 22 起事件
+</div>
+</div>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body></html>
