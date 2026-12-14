@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>世界脉搏 · 2026-12-13</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0f1216;--panel:#171c23;--line:#262c36;--txt:#e8ecf2;--dim:#9aa4b2;
+--acc:#4da3ff;--hi:#ff5c5c;--mid:#ffa93c;--lo:#3ddc97;--chip:#1f2630}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 56px}
+header{padding:26px 0 18px}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);letter-spacing:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+h1{font-size:25px;margin:10px 0 4px;font-weight:650;letter-spacing:.5px}
+.date{color:var(--dim);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 10px}
+.kpi b{display:block;font-size:21px;font-weight:650;line-height:1.2}
+.kpi span{font-size:11px;color:var(--dim)}
+nav{position:sticky;top:0;z-index:9;background:rgba(15,18,22,.88);backdrop-filter:blur(10px);
+display:flex;gap:8px;overflow-x:auto;padding:9px 0;margin:0 -14px 18px;padding-left:14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:12.5px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:20px;padding:5px 12px;background:var(--panel)}
+h2{font-size:15px;margin:30px 0 12px;font-weight:600;color:var(--txt);
+display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:3px;height:14px;background:var(--acc);border-radius:2px}
+.lead{background:linear-gradient(165deg,#1b2635,#141a22);border:1px solid #2b3646;border-radius:14px;
+padding:14px 16px;margin-bottom:11px}
+.lead .t{font-size:15.5px;font-weight:600;margin-bottom:6px}
+.lead .s{font-size:12.5px;color:var(--dim)}
+.lead .q{font-size:13px;color:#c7d2e0;margin:8px 0 4px;padding-left:10px;border-left:2px solid #35506e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--chip);color:#b9c4d2;border:1px solid var(--line)}
+.chip.hi{background:rgba(255,92,92,.13);color:#ff8a8a;border-color:rgba(255,92,92,.32)}
+.chip.mid{background:rgba(255,169,60,.13);color:#ffc070;border-color:rgba(255,169,60,.3)}
+.chip.lo{background:rgba(61,220,151,.12);color:#7ff0bd;border-color:rgba(61,220,151,.28)}
+.chip.acc{background:rgba(77,163,255,.13);color:#8cc4ff;border-color:rgba(77,163,255,.3)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px}
+.card h3{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.45}
+.meta{font-size:12px;color:var(--dim);margin-bottom:2px}
+.quote{font-size:13px;color:#cfd8e4;margin:9px 0 0;padding:9px 11px;background:#12171d;
+border-radius:9px;border-left:2px solid #2f4a68}
+.quote em{color:#7f8b9b;font-style:normal;font-size:11.5px}
+.src{margin:10px 0 0;padding:0;list-style:none}
+.src li{padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.src li:first-child{border-top:0}
+.src a{color:#9ecbff;text-decoration:none;word-break:break-all}
+.src .m{color:var(--dim);font-size:11.5px}
+details{margin-top:9px}
+summary{cursor:pointer;font-size:12px;color:var(--acc);list-style:none}
+summary::-webkit-details-marker{display:none}
+details ul{margin:8px 0 0;padding-left:16px;color:var(--dim);font-size:12px}
+.region{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rc .n{font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.rc .v{font-size:12px;color:var(--dim);margin-top:5px}
+.bar{height:4px;border-radius:3px;background:#232a34;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--panel);
+border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;background:#141920}
+.ok{color:var(--lo)}.bad{color:var(--hi)}
+.note{font-size:12px;color:var(--dim);background:#12171d;border:1px dashed #2c3540;
+border-radius:12px;padding:12px 14px;margin-top:10px}
+.foot{margin-top:34px;font-size:11.5px;color:#78828f;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+a.plain{color:inherit;text-decoration:none}
+@media (max-width:420px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+</style>
+</head><body><div class="wrap">
+<header>
+  <div class="brand"><span class="dot"></span>WORLD PULSE · 每日态势简报</div>
+  <h1>2026-12-13 国际态势</h1>
+  <div class="date">生成于 2026-12-13 22:38 · 数据窗口过去 36 小时 · 全部内容可溯源</div>
+  <div class="date" style="color:#4da3ff">较昨日：事件 ▼ 5 · 报道 13（昨日 2026-12-12 为 28 起 / 100 条）</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>87</b><span>收录报道</span></div>
+  <div class="kpi"><b>23</b><span>识别事件</span></div>
+  <div class="kpi"><b>4</b><span>高关注度</span></div>
+  <div class="kpi"><b>17/17</b><span>信源可用</span></div>
+</div>
+<nav>
+  <a href="#lead">今日要点</a><a href="#watch">专项监测</a><a href="#regions">地区态势</a>
+  <a href="#topics">话题热度</a>
+  <a href="#events">事件全景</a><a href="#compare">媒体对照</a>
+  <a href="#audit">数据审计</a><a href="#method">方法与免责</a>
+</nav>
+
+<h2 id="lead">今日要点</h2>
+<div class="lead">
+  <div class="t">以军空袭加沙地带多地造成3死多伤</div>
+  <div class="s">中东 · 武装冲突 ·
+    4 家媒体 · 10 条报道 · 风险指数 96</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">中东</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“当地时间13日晚，据巴勒斯坦方面消息，以军战机当晚向加沙地带南部汗尤尼斯以北发射两枚导弹，造成1名巴勒斯坦人死亡、另有数人受伤。”<br><em>— 中新网·国际 原文摘录</em></div>
+</div><div class="lead">
+  <div class="t">普京宣布：最新“萨尔马特”导弹已投入战斗值班</div>
+  <div class="s">欧洲 · 武装冲突 ·
+    5 家媒体 · 7 条报道 · 风险指数 90</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“中新网12月13日电 综合俄罗斯卫星通讯社13日报道，俄罗斯总统普京表示，俄罗斯武装力量和国防工业企业完成任务，已将最新“萨尔马特”导弹投入战斗值班。”<br><em>— 中新网·国际 原文摘录</em></div>
+</div><div class="lead">
+  <div class="t">拓展临近空间应用，国产新型太阳能无人机亮相航展</div>
+  <div class="s">全球 · 武装冲突 ·
+    5 家媒体 · 17 条报道 · 风险指数 87</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">全球</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“为期七天的第十六届中国航展今天（13日）进入最后一天，今天也是本届航展第三个公众开放日。在本届中国航展上，我国自主研制的大型临近空间太阳能无人机亮相，无需携带燃油，仅依靠太阳能，就能实现月度级连续飞行，可以为通信保障、对地观测等提供新的技术手段。”<br><em>— 界面新闻 原文摘录</em></div>
+</div>
+
+<h2 id="watch">专项监测</h2>
+<div class="note" style="margin-bottom:10px">对指定的公开募捐页面做独立监测，只记录项目进度与公开显示的捐款明细（新捐款按捐款 ID 判定），不含评论或推断。</div>
+<a href="fund.html" style="display:block;background:#161b22;border:1px solid #253040;border-radius:10px;padding:12px 14px;margin:8px 0;color:#58a6ff;text-decoration:none;font-size:14px">募捐页面监测 · 5 个境外项目 →<div style="color:#8b98a9;font-size:12px;margin-top:4px">项目进度、新增捐款、捐款人明细（公开信息，仅作事实记录）</div></a>
+
+<h2 id="regions">地区态势</h2>
+<div class="region"><div class="rc">
+  <div class="n"><span>亚太</span><span style="color:var(--lo);font-size:12px">4 起</span></div>
+  <div class="v">Philippines’ long Christmas scaled back as war and drought push up prices</div>
+  <div class="bar"><i style="width:42%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 42 · 最高 54 · 较昨日 +0</div>
+</div><div class="rc">
+  <div class="n"><span>中东</span><span style="color:var(--mid);font-size:12px">2 起</span></div>
+  <div class="v">以军空袭加沙地带多地造成3死多伤</div>
+  <div class="bar"><i style="width:59%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 59 · 最高 96 · 较昨日 +0</div>
+</div><div class="rc">
+  <div class="n"><span>欧洲</span><span style="color:var(--mid);font-size:12px">2 起</span></div>
+  <div class="v">普京宣布：最新“萨尔马特”导弹已投入战斗值班</div>
+  <div class="bar"><i style="width:56%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 56 · 最高 90 · 较昨日 -3</div>
+</div><div class="rc">
+  <div class="n"><span>非洲</span><span style="color:var(--mid);font-size:12px">1 起</span></div>
+  <div class="v">尼日利亚前副总统车队遭武装人员袭击，致2人死亡</div>
+  <div class="bar"><i style="width:57%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 57 · 最高 57 · 较昨日 -2</div>
+</div><div class="rc">
+  <div class="n"><span>北美</span><span style="color:var(--lo);font-size:12px">6 起</span></div>
+  <div class="v">【专题报道 | 前方视野】人工智能介入核武器决策：人类能否守住核战争的最后防线？</div>
+  <div class="bar"><i style="width:34%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 34 · 最高 59 · 较昨日 +2</div>
+</div><div class="rc">
+  <div class="n"><span>拉美</span><span style="color:var(--lo);font-size:12px">1 起</span></div>
+  <div class="v">哥伦比亚东北部发生无人机袭击事件，致6名军人死亡</div>
+  <div class="bar"><i style="width:41%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 41 · 最高 41 · 较昨日 +0</div>
+</div><div class="rc">
+  <div class="n"><span>全球</span><span style="color:var(--mid);font-size:12px">7 起</span></div>
+  <div class="v">拓展临近空间应用，国产新型太阳能无人机亮相航展</div>
+  <div class="bar"><i style="width:52%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 52 · 最高 87 · 较昨日 -1</div>
+</div></div>
+
+<h2 id="topics">话题热度</h2>
+<div class="note" style="margin-bottom:10px">按事件数与平均风险排序，反映当天国际报道的注意力分布，不代表事件重要性排序。</div>
+<table><thead><tr><th>话题</th><th>事件</th><th>报道</th><th>平均风险</th></tr></thead><tbody><tr><td>武装冲突</td><td>7</td><td>43</td><td class='ok'>69</td></tr><tr><td>外交关系</td><td>4</td><td>13</td><td class='ok'>40</td></tr><tr><td>公共卫生</td><td>3</td><td>3</td><td class='ok'>24</td></tr><tr><td>事故灾难</td><td>2</td><td>13</td><td class='ok'>61</td></tr><tr><td>自然灾害</td><td>2</td><td>5</td><td class='ok'>45</td></tr><tr><td>气候能源</td><td>2</td><td>5</td><td class='ok'>32</td></tr><tr><td>经济金融</td><td>2</td><td>4</td><td class='ok'>29</td></tr><tr><td>科技产业</td><td>1</td><td>1</td><td class='ok'>19</td></tr></tbody></table>
+
+<h2 id="events">事件全景（23）</h2>
+<article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 96</span>
+    <span class="chip">中东</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">4 源 / 10 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>以军空袭加沙地带多地造成3死多伤</h3>
+  <div class="quote">“当地时间13日晚，据巴勒斯坦方面消息，以军战机当晚向加沙地带南部汗尤尼斯以北发射两枚导弹，造成1名巴勒斯坦人死亡、另有数人受伤。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:6px">⚠ 不同媒体在升级/缓和倾向上表述不一，已并列呈现各方标题</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 4 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（6）</li><li>报道量 10 条（20）</li><li>不同媒体同时出现「升级」与「缓和」类表述（分歧 +10）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（10 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-14/10748049.shtml" target="_blank" rel="noreferrer">以军空袭加沙地带多地造成3死多伤</a><div class="m">中新网·国际 · Tier-1 · 2026-12-13 22:07</div></li><li><a href="https://www.jiemian.com/article/15441674.html" target="_blank" rel="noreferrer">以色列外长称将履行加沙停火计划</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 12:17</div></li><li><a href="https://www.france24.com/en/middle-east/20261212-new-houthi-strikes-in-saudi-arabia-following-attack-in-yemen" target="_blank" rel="noreferrer">Houthis claim new strikes in Saudi Arabia following deadly attack in Yemen</a><div class="m">France 24 · World · Tier-2 · 2026-12-12 21:59</div></li><li><a href="https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza?traffic_source=rss" target="_blank" rel="noreferrer">Iran war live: Araghchi arrives in Libya; Houthi drone downed near Riyadh</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 00:00</div></li><li><a href="https://www.aljazeera.com/news/2026/12/12/four-killed-in-drone-attack-on-coastguard-hq-in-yemens-aden-authorities?traffic_source=rss" target="_blank" rel="noreferrer">Four killed in drone attack on coastguard HQ in Yemen’s Aden: Authorities</a><div class="m">Al Jazeera · Tier-2 · 2026-12-12 16:27</div></li><li><a href="https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza?traffic_source=rss" target="_blank" rel="noreferrer">Iran war live: Tehran says air defences rebuilt; fighting rages in Yemen</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 00:00</div></li><li><a href="https://www.aljazeera.com/news/2026/12/13/houthi-drone-downed-near-riyadh-as-fighting-in-yemens-taiz-intensifies?traffic_source=rss" target="_blank" rel="noreferrer">Houthi drone downed near Riyadh as fighting in Yemen’s Taiz intensifies</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 13:54</div></li><li><a href="https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza?traffic_source=rss" target="_blank" rel="noreferrer">Iran war live: Tehran says air defences rebuilt; Israel kills 9 in Gaza</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 00:00</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 90</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">5 源 / 7 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>普京宣布：最新“萨尔马特”导弹已投入战斗值班</h3>
+  <div class="quote">“中新网12月13日电 综合俄罗斯卫星通讯社13日报道，俄罗斯总统普京表示，俄罗斯武装力量和国防工业企业完成任务，已将最新“萨尔马特”导弹投入战斗值班。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:6px">⚠ 不同媒体在升级/缓和倾向上表述不一，已并列呈现各方标题</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 5 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 7 条（20）</li><li>不同媒体同时出现「升级」与「缓和」类表述（分歧 +10）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（7 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-13/10747908.shtml" target="_blank" rel="noreferrer">普京宣布：最新“萨尔马特”导弹已投入战斗值班</a><div class="m">中新网·国际 · Tier-1 · 2026-12-13 10:17</div></li><li><a href="https://www.jiemian.com/article/15441468.html" target="_blank" rel="noreferrer">普京称“萨尔马特”导弹系统已投入战斗值班</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 08:45</div></li><li><a href="https://www.france24.com/en/europe/20261212-trump-urges-zelensky-to-go-to-moscow-for-talks-claims-putin-will-stop-escalating-ukraine-war" target="_blank" rel="noreferrer">Trump claims Putin &#x27;will stop&#x27; escalating Ukraine war, urges Zelensky to go to Moscow for talks</a><div class="m">France 24 · World · Tier-2 · 2026-12-12 20:45</div></li><li><a href="https://www.npr.org/2026/12/13/nx-s1-6070533/explosions-and-bombs-in-rome-stoke-fear-of-criminal-turf-war-in-italys-capital" target="_blank" rel="noreferrer">Explosions and bombs in Rome stoke fear of criminal turf war in Italy&#x27;s capital</a><div class="m">NPR World · Tier-2 · 2026-12-13 22:01</div></li><li><a href="https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold?traffic_source=rss" target="_blank" rel="noreferrer">Russia, Ukraine agree holiday ceasefire: Will it hold?</a><div class="m">Al Jazeera · Tier-2 · 2026-12-12 12:14</div></li><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/12/12-12-clip-trump-zelenskyy-ukraine-war-peace-deal?traffic_source=rss" target="_blank" rel="noreferrer">Trump urges Zelenskyy to make deal to end Ukraine war</a><div class="m">Al Jazeera · Tier-2 · 2026-12-12 21:35</div></li><li><a href="https://www.aljazeera.com/video/inside-story/2026/12/13/are-altered-allegiances-affecting-the-ukraine-war?traffic_source=rss" target="_blank" rel="noreferrer">Are altered allegiances affecting the Ukraine war?</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 19:50</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 87</span>
+    <span class="chip">全球</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">5 源 / 17 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>拓展临近空间应用，国产新型太阳能无人机亮相航展</h3>
+  <div class="quote">“为期七天的第十六届中国航展今天（13日）进入最后一天，今天也是本届航展第三个公众开放日。在本届中国航展上，我国自主研制的大型临近空间太阳能无人机亮相，无需携带燃油，仅依靠太阳能，就能实现月度级连续飞行，可以为通信保障、对地观测等提供新的技术手段。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 5 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（12）</li><li>报道量 17 条（20）</li></ul></details>
+  <details><summary>全部报道（17 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15441082.html" target="_blank" rel="noreferrer">拓展临近空间应用，国产新型太阳能无人机亮相航展</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 03:22</div></li><li><a href="https://www.cbc.ca/news/world/duterte-drug-war-victim-father-brother-killed-icc-trial-9.7456387?cmp=rss" target="_blank" rel="noreferrer">Her father and brother were killed in Duterte&#x27;s drug war. She went to the ICC to see him face justice</a><div class="m">CBC · World · Tier-2 · 2026-12-13 09:00</div></li><li><a href="https://www.scmp.com/news/china/military/article/3377885/how-will-chinas-navy-balance-sichuans-role-drone-carrier-and-amphibious-landing-ship" target="_blank" rel="noreferrer">How will China’s navy balance Sichuan’s role as drone carrier and amphibious landing ship?</a><div class="m">South China Morning Post · Tier-2 · 2026-12-13 14:00</div></li><li><a href="https://www.cbc.ca/news/world/milwaukee-mosque-attack-charity-9.7459237?cmp=rss" target="_blank" rel="noreferrer">Day after &#x27;targeted attack,&#x27; Milwaukee mosque reopens with calls for strength, devotion</a><div class="m">CBC · World · Tier-2 · 2026-12-12 20:30</div></li><li><a href="https://www.scmp.com/news/us/article/3377856/global-rallies-honour-chinese-chef-jacky-liang-killed-new-york-subway-attack" target="_blank" rel="noreferrer">Global rallies honour Chinese chef Jacky Liang killed in New York subway attack</a><div class="m">South China Morning Post · Tier-2 · 2026-12-13 00:54</div></li><li><a href="https://www.abc.net.au/news/2026-12-13/marks-spencer-hack-downed-services-for-weeks/107483874" target="_blank" rel="noreferrer">What happened when a cyber attack took major UK retailer offline for weeks?</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 03:02</div></li><li><a href="https://www.scmp.com/news/china/military/article/3377848/chinas-giant-ch-9-combat-drone-unveiled-full-arsenal-zhuhai-air-show" target="_blank" rel="noreferrer">China’s giant CH-9 combat drone unveiled in full arsenal at Zhuhai air show</a><div class="m">South China Morning Post · Tier-2 · 2026-12-12 14:25</div></li><li><a href="https://www.aljazeera.com/news/2026/12/12/why-have-they-cut-aid-hungry-yemenis-struggle-to-feed-families-amid-war?traffic_source=rss" target="_blank" rel="noreferrer">‘Why have they cut aid?’ Hungry Yemenis struggle to feed families amid war</a><div class="m">Al Jazeera · Tier-2 · 2026-12-12 11:57</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 76</span>
+    <span class="chip">全球</span>
+    <span class="chip">事故灾难</span>
+    <span class="chip acc">6 源 / 11 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>塞内加尔首都一居民楼坍塌，初步统计已有11人死亡</h3>
+  <div class="quote">“The country&#x27;s Seismological Survey says it recorded more than 10 detonations within a 15-minute time span in the area.”<br><em>— BBC World 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 6 家（覆盖度 30）</li><li>话题类型「事故灾难」（权重 15）</li><li>标题含伤亡/规模类表述（6）</li><li>报道量 11 条（20）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（11 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15441165.html" target="_blank" rel="noreferrer">塞内加尔首都一居民楼坍塌，初步统计已有11人死亡</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 05:02</div></li><li><a href="https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Serbia explosion survivors describe waking to screams and blasts rocking homes</a><div class="m">BBC World · Tier-1 · 2026-12-12 19:36</div></li><li><a href="https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Serbia explosion survivor describes waking to screams as blasts rocked homes</a><div class="m">BBC World · Tier-1 · 2026-12-12 15:35</div></li><li><a href="https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Serbia explosion death toll rises to 14 as thousands still displaced</a><div class="m">BBC World · Tier-1 · 2026-12-13 20:59</div></li><li><a href="https://www.abc.net.au/news/2026-12-13/appeal-after-escooter-hit-run-crash/107493814" target="_blank" rel="noreferrer">Police seek e-scooter rider after hit-and-run crash injures pedestrian</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 00:41</div></li><li><a href="https://www.abc.net.au/news/2026-12-13/man-charged-over-serious-crash-in-morley-that-injured-woman/107494028" target="_blank" rel="noreferrer">Woman, 26, in critical condition after crash, accused man faces court</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 02:27</div></li><li><a href="https://www.abc.net.au/news/2026-12-13/man-charged-over-serious-crash-in-morley-that-injured-woman/107494028" target="_blank" rel="noreferrer">Man charged over crash that left woman, 26, with critical injuries</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 02:27</div></li><li><a href="https://www.abc.net.au/news/2026-12-13/what-we-know-serbia-prva-iskra-explosion-why-it-matters/107493994" target="_blank" rel="noreferrer">Serbian government not ruling out sabotage after deadly explosion</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 03:11</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 60</span>
+    <span class="chip">全球</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">6 源 / 7 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>习近平离京赴迈阿密出席二十国集团领导人第二十一次峰会</h3>
+  <div class="quote">“Belgium’s government has collapsed after Prime Minister Bart De Wever submitted his resignation to the King on Saturday, according to the Royal Palace. The move follows weeks of disagreements within the five-party coalition, particularly over the national budget, amid a prolonged political crisis. It remains unclear whether the resignation will lead to snap elections or the formation of a new gove”<br><em>— France 24 · World 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 6 家（覆盖度 30）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 7 条（20）</li></ul></details>
+  <details><summary>全部报道（7 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15441060.html" target="_blank" rel="noreferrer">习近平离京赴迈阿密出席二十国集团领导人第二十一次峰会</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 02:30</div></li><li><a href="https://www.france24.com/en/belgian-government-collapses-king-accepts-pm-s-resignation-after-budget-talks-fail" target="_blank" rel="noreferrer">Belgian government collapses: King accepts PM&#x27;s resignation after budget talks fail</a><div class="m">France 24 · World · Tier-2 · 2026-12-12 17:38</div></li><li><a href="https://www.scmp.com/news/us/article/3377869/xi-leaves-miami-g20-summit-while-trump-says-putin-will-join-zoom" target="_blank" rel="noreferrer">Xi leaves for Miami G20 summit, while Trump says Putin will join via Zoom</a><div class="m">South China Morning Post · Tier-2 · 2026-12-13 04:49</div></li><li><a href="https://www.japantimes.co.jp/news/2026/12/13/world/politics/trump-g20-zelenskyy-peace-deal/" target="_blank" rel="noreferrer">Trump, on eve of G20 summit, urges Zelenskyy to agree to peace deal</a><div class="m">The Japan Times · Tier-2 · 2026-12-13 01:40</div></li><li><a href="https://www.rfi.fr/en/international/20261212-belgium-government-collapses-pm-resigns-after-budget-talks-fail" target="_blank" rel="noreferrer">Belgium government collapses, PM resigns after budget talks fail</a><div class="m">RFI · English · Tier-2 · 2026-12-12 15:40</div></li><li><a href="https://www.france24.com/en/europe/20261212-belgium-government-collapses-pm-resigns-after-budget-talks-fail" target="_blank" rel="noreferrer">Belgium government collapses, PM resigns after budget talks fail</a><div class="m">France 24 · World · Tier-2 · 2026-12-12 15:04</div></li><li><a href="https://www.aljazeera.com/economy/2026/12/13/trump-sets-a-back-to-basics-approach-for-g20-summit?traffic_source=rss" target="_blank" rel="noreferrer">Trump sets a ‘back to basics’ approach for G20 summit</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 10:23</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 59</span>
+    <span class="chip">北美</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>【专题报道 | 前方视野】人工智能介入核武器决策：人类能否守住核战争的最后防线？</h3>
+  <div class="quote">“据报道，2026年春季，美国与伊朗发生军事冲突期间，一名美国情报分析人员使用人工智能聊天机器人处理六份信号情报。人工智能随后给出了一个令人震惊的结论：一艘船正在通过霍尔木兹海峡，船上载有与伊朗核武器计划有关的部件。这一错误情报险些导致美国军方采取行动。当错误最终被发现时，美方的军事飞机已经升空。”<br><em>— UN News · 中文 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 2 条（6）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://news.un.org/feed/view/zh/story/2026/12/1143351" target="_blank" rel="noreferrer">【专题报道 | 前方视野】人工智能介入核武器决策：人类能否守住核战争的最后防线？</a><div class="m">UN News · 中文 · Tier-1 · 2026-12-12 12:00</div></li><li><a href="https://www.abc.net.au/news/2026-12-13/us-rallies-honour-immigrant-jie-cai-liang-nyc-subway-attack/107494450" target="_blank" rel="noreferrer">US rallies honour Chinese chef killed in NYC subway attack</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 09:26</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 57</span>
+    <span class="chip">北美</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">3 源 / 4 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>美媒：特朗普称普京将线上参加G20峰会</h3>
+  <div class="quote">“中新网12月13日电 据美国彭博社报道，美国总统特朗普当地时间12日表示，俄罗斯总统普京将以线上方式参加即将在美国举行的二十国集团(G20)峰会。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 3 家（覆盖度 30）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 4 条（12）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（4 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-13/10747784.shtml" target="_blank" rel="noreferrer">美媒：特朗普称普京将线上参加G20峰会</a><div class="m">中新网·国际 · Tier-1 · 2026-12-13 05:28</div></li><li><a href="https://www.jiemian.com/article/15441339.html" target="_blank" rel="noreferrer">美墨或在G20峰会期间难达成贸易协议</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 07:29</div></li><li><a href="https://www.jiemian.com/article/15441102.html" target="_blank" rel="noreferrer">加拿大与印度宣布完成贸易协定谈判</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 03:53</div></li><li><a href="https://www.npr.org/2026/12/13/nx-s1-6072193/the-era-of-globalism-is-over-says-the-trump-administration-ahead-of-g20-summit" target="_blank" rel="noreferrer">The era of globalism is over, says the Trump administration ahead of G20 summit</a><div class="m">NPR World · Tier-2 · 2026-12-13 22:01</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 57</span>
+    <span class="chip">非洲</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">2 源 / 3 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>尼日利亚前副总统车队遭武装人员袭击，致2人死亡</h3>
+  <div class="quote">“尼日利亚反对党非洲民主大会党当地时间12月13日发表声明说，尼日利亚前副总统阿提库·阿布巴卡尔的车队12日在南部河流州遭到武装人员袭击，造成两名反对党支持者死亡。民主大会党在声明中说，袭击者在车队行进途中发动袭击，导致现场发生混乱。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 3 条（9）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15441586.html" target="_blank" rel="noreferrer">尼日利亚前副总统车队遭武装人员袭击，致2人死亡</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 10:47</div></li><li><a href="https://www.aljazeera.com/economy/2026/12/13/how-war-is-reshaping-business-trade-and-the-economy-in-sudan?traffic_source=rss" target="_blank" rel="noreferrer">How war is reshaping business, trade and the economy in Sudan</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 12:37</div></li><li><a href="https://www.aljazeera.com/gallery/2026/12/13/photos-drought-and-war-leave-darfur-struggling-for-survival?traffic_source=rss" target="_blank" rel="noreferrer">Photos: Drought and war leave Darfur struggling for survival</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 09:22</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 54</span>
+    <span class="chip">亚太</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">2 源 / 3 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Philippines’ long Christmas scaled back as war and drought push up prices</h3>
+  <div class="quote">“Renso Bajala, a 23-year-old worker in Manila’s business process outsourcing industry, is worried about this year’s Christmas celebrations for his family of nine. The family still plans to hold Noche Buena, the traditional Filipino Christmas Eve dinner, but on a much smaller scale because of rising costs. “Our plan is simple: to hold a simple Noche Buena and gather with our loved ones. It does not”<br><em>— South China Morning Post 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 3 条（9）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.scmp.com/week-asia/lifestyle-culture/article/3377788/philippines-long-christmas-scaled-back-war-and-drought-push-prices" target="_blank" rel="noreferrer">Philippines’ long Christmas scaled back as war and drought push up prices</a><div class="m">South China Morning Post · Tier-2 · 2026-12-13 08:00</div></li><li><a href="https://www.abc.net.au/news/2026-12-14/bondi-beach-anniversary-one-year-live-coverage/107495084" target="_blank" rel="noreferrer">Live: Australia marks one-year anniversary of Bondi Beach terror attack</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 17:56</div></li><li><a href="https://www.abc.net.au/news/2026-12-14/nsw-bondi-terror-attack-one-year-anniversary-community-reflects/107475960" target="_blank" rel="noreferrer">People at Bondi during terror attack say the trauma is still &#x27;raw&#x27;</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 19:19</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 47</span>
+    <span class="chip">全球</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">1 源 / 4 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>山东济宁市邹城市发生3.3级地震，震源深度12千米</h3>
+  <div class="quote">“中国地震台网正式测定：12月13日22时17分在山东济宁市邹城市（北纬35.41度，东经117.18度）发生3.3级地震，震源深度12千米。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「自然灾害」（权重 25）</li><li>报道量 4 条（12）</li></ul></details>
+  <details><summary>全部报道（4 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15441768.html" target="_blank" rel="noreferrer">山东济宁市邹城市发生3.3级地震，震源深度12千米</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 14:26</div></li><li><a href="https://www.jiemian.com/article/15441281.html" target="_blank" rel="noreferrer">河北唐山市路北区发生2.2级地震，震源深度13千米</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 06:50</div></li><li><a href="https://www.jiemian.com/article/15441430.html" target="_blank" rel="noreferrer">密码学研究者王更：AI带来的冲击像“海啸”</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 08:27</div></li><li><a href="https://www.jiemian.com/article/15441767.html" target="_blank" rel="noreferrer">山东济宁市邹城市附近发生3.3级左右地震</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 14:19</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 46</span>
+    <span class="chip">亚太</span>
+    <span class="chip">事故灾难</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>菲律宾一居民区发生大规模火灾</h3>
+  <div class="quote">“中新网马尼拉12月13日电 据菲律宾媒体报道，菲律宾大马尼拉地区马拉邦市一居民区12日下午发生大规模火灾，火势迅速蔓延，消防部门将应急响应级别提升至“阿尔法级”。目前暂无人员伤亡报告。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「事故灾难」（权重 15）</li><li>报道量 2 条（6）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-13/10747691.shtml" target="_blank" rel="noreferrer">菲律宾一居民区发生大规模火灾</a><div class="m">中新网·国际 · Tier-1 · 2026-12-13 02:42</div></li><li><a href="https://www.aljazeera.com/news/2026/12/13/indonesia-military-helicopter-crash-kills-six-soldiers-injures-another?traffic_source=rss" target="_blank" rel="noreferrer">Indonesia military helicopter crash kills six soldiers, injures another</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 22:00</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 43</span>
+    <span class="chip">亚太</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>菲律宾坎拉翁火山连续发生两次喷发</h3>
+  <div class="quote">“中新网马尼拉12月13日电 菲律宾火山地震研究所13日表示，坎拉翁火山当天凌晨连续发生两次中等强度爆发式喷发，前后历时17分钟。西内格罗斯省两地出现火山灰飘落。目前，该火山维持2级警戒。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「自然灾害」（权重 25）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-13/10747937.shtml" target="_blank" rel="noreferrer">菲律宾坎拉翁火山连续发生两次喷发</a><div class="m">中新网·国际 · Tier-1 · 2026-12-13 12:01</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 41</span>
+    <span class="chip">拉美</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>哥伦比亚东北部发生无人机袭击事件，致6名军人死亡</h3>
+  <div class="quote">“当地时间12月13日凌晨，哥伦比亚军方通过社交媒体证实，该国东北部北桑坦德省阿布雷戈市发生一起无人机袭击事件，造成6名军人死亡、4名军人受伤。军方表示，遇袭军人当时正在执行保护当地居民安全的军事任务，伤员已被送医救治。军方谴责此次袭击严重侵犯人权、违反国际人道主义法。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15441742.html" target="_blank" rel="noreferrer">哥伦比亚东北部发生无人机袭击事件，致6名军人死亡</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 13:46</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 39</span>
+    <span class="chip">全球</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">2 源 / 3 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>博迈科：签订12亿-17亿元液化天然气工厂模块建造合同</h3>
+  <div class="quote">“博迈科12月13日公告，公司与JGC Fluor BCLNGII Joint Venture签署了液化天然气工厂模块建造合同。主要工作范围涵盖液化天然气工厂模块的设计、材料采购、建造、调试等。合同金额约为12-17亿元人民币，由固定价格部分和基于当前预估工作量计算的可变价格部分组成。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 3 条（9）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15441371.html" target="_blank" rel="noreferrer">博迈科：签订12亿-17亿元液化天然气工厂模块建造合同</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 07:44</div></li><li><a href="https://www.jiemian.com/article/15441431.html" target="_blank" rel="noreferrer">中广核浙江三澳核电项目2号机组首次并网发电</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 08:31</div></li><li><a href="https://www.scmp.com/news/china/science/article/3377835/chinas-first-dynasty-rose-climate-shock-toppled-ancient-civilisations" target="_blank" rel="noreferrer">China’s first dynasty rose from a climate shock that toppled ancient civilisations</a><div class="m">South China Morning Post · Tier-2 · 2026-12-12 12:00</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 37</span>
+    <span class="chip">全球</span>
+    <span class="chip">经济金融</span>
+    <span class="chip acc">2 源 / 3 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>财政部：明年要实施更加积极有效的财政政策，保持适当的财政赤字、债务规模和财政支出强度</h3>
+  <div class="quote">“债券交易再划红线。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「经济金融」（权重 8）</li><li>报道量 3 条（9）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15440807.html" target="_blank" rel="noreferrer">财政部：明年要实施更加积极有效的财政政策，保持适当的财政赤字、债务规模和财政支出强度</a><div class="m">界面新闻 · Tier-2 · 2026-12-12 13:33</div></li><li><a href="https://www.jiemian.com/article/15441636.html" target="_blank" rel="noreferrer">每周债市看点|年内熊猫债发行规模创新高，美联储宣布加息25个基点</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 11:55</div></li><li><a href="https://www.abc.net.au/news/2026-12-14/financial-pressures-behind-tourism-decline/107480054" target="_blank" rel="noreferrer">As inflation hits, country towns urge tourists to keep visiting</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 19:39</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 28</span>
+    <span class="chip">亚太</span>
+    <span class="chip">公共卫生</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>2026年泰国登革热病例累计逾4万例 年末疫情防控压力持续</h3>
+  <div class="quote">“中新社曼谷12月12日电 (梁峻祥 李映民)泰国公共卫生部疾病控制厅12日发布数据显示，2026年1月1日至12月9日，泰国累计报告登革热病例41515例，死亡56例。尽管泰国多地已进入旱季，登革热疫情仍需持续警惕，近期全国平均每周新增病例约1300例。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「公共卫生」（权重 10）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-13/10747646.shtml" target="_blank" rel="noreferrer">2026年泰国登革热病例累计逾4万例 年末疫情防控压力持续</a><div class="m">中新网·国际 · Tier-1 · 2026-12-12 16:39</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 26</span>
+    <span class="chip">北美</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">1 源 / 2 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Chinese refiner says oil demand has peaked: What it means for Gulf, others</h3>
+  <div class="quote">“Oil producers from the Gulf region to Latin America have relied on Chinese demand for two decades. What happens now?”<br><em>— Al Jazeera 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 2 条（6）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aljazeera.com/news/2026/12/13/chinese-refiner-says-oil-demand-has-peaked-what-it-means-for-gulf-others?traffic_source=rss" target="_blank" rel="noreferrer">Chinese refiner says oil demand has peaked: What it means for Gulf, others</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 10:42</div></li><li><a href="https://www.aljazeera.com/economy/2026/12/13/irans-authorities-defiant-as-us-eyes-squeezed-chinese-oil-exports?traffic_source=rss" target="_blank" rel="noreferrer">Iran’s authorities defiant as US eyes squeezed Chinese oil exports</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 15:41</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">中东</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Iran’s FM makes historic Libya visit in push for African ties</h3>
+  <div class="quote">“Iran’s Foreign Minister Abbas Araghchi is visiting Libya and Niger as Tehran seeks new markets amid a US naval blockade.”<br><em>— Al Jazeera 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/13/irans-fm-makes-historic-libya-visit-in-push-for-african-ties?traffic_source=rss" target="_blank" rel="noreferrer">Iran’s FM makes historic Libya visit in push for African ties</a><div class="m">Al Jazeera · Tier-2 · 2026-12-13 16:41</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>预算谈判僵局难破，比利时首相再度请辞</h3>
+  <div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15441299.html" target="_blank" rel="noreferrer">预算谈判僵局难破，比利时首相再度请辞</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 06:55</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">北美</span>
+    <span class="chip">公共卫生</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>US bird flu vaccine to be trialled in SA sea lions</h3>
+  <div class="quote">“It is hoped a bird flu vaccine developed by a US company for cattle will see positive results in Australia&#x27;s endemic endangered sea lions.”<br><em>— ABC Australia · World 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「公共卫生」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.abc.net.au/news/2026-12-13/us-bird-flu-vaccine-to-be-trialled-in-sa-sea-lions/107494100" target="_blank" rel="noreferrer">US bird flu vaccine to be trialled in SA sea lions</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-13 03:27</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">全球</span>
+    <span class="chip">公共卫生</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Ebola still holds secrets 50 years on, as DRC&#x27;s worst outbreak continues</h3>
+  <div class="quote">“Fifty years after the Ebola virus was first identified, scientists still have no definitive answers on how it passes from animals to humans and how long people can remain infectious after recovery. But the outbreak of the little-known Bundibugyo strain in the Democratic Republic of Congo is shedding new light on how symptoms vary – and why tests, vaccines and treatments developed for one form of E”<br><em>— RFI · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「公共卫生」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.rfi.fr/en/africa/20261212-ebola-still-holds-secrets-50-years-on-as-dr-congo-battles-its-worst-outbreak" target="_blank" rel="noreferrer">Ebola still holds secrets 50 years on, as DRC&#x27;s worst outbreak continues</a><div class="m">RFI · English · Tier-2 · 2026-12-12 15:33</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 21</span>
+    <span class="chip">北美</span>
+    <span class="chip">经济金融</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Canada seals India trade deal after China outreach, as Trump tariff threat looms</h3>
+  <div class="quote">“Canada and India have announced a major trade deal as both countries seek closer economic ties while trade negotiations with the United States under Donald Trump remain tense and unresolved. The timing is significant, with Prime Ministers Mark Carney and Narendra Modi heading to the G20 summit in Florida, where US Vice-President J.D. Vance has already declared that “the era of globalism is over”.”<br><em>— South China Morning Post 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「经济金融」（权重 8）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.scmp.com/news/world/article/3377858/canada-seals-india-trade-deal-after-china-outreach-trump-tariff-threat-looms" target="_blank" rel="noreferrer">Canada seals India trade deal after China outreach, as Trump tariff threat looms</a><div class="m">South China Morning Post · Tier-2 · 2026-12-13 01:53</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 19</span>
+    <span class="chip">北美</span>
+    <span class="chip">科技产业</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>三星电子据悉考虑投资无晶圆厂芯片公司Rebellions</h3>
+  <div class="quote">“12月13日，据报道，三星电子正考虑向韩国未上市的无晶圆厂芯片公司Rebellions投资约3000亿韩元（约2.259亿美元）。消息人士称，三星电子正寻求通过其美国子公司进行投资，但包括投资结构在内的细节尚未最终确定。此次投资预计将使Rebellions的估值升至约5万亿韩元。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「科技产业」（权重 6）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15441376.html" target="_blank" rel="noreferrer">三星电子据悉考虑投资无晶圆厂芯片公司Rebellions</a><div class="m">界面新闻 · Tier-2 · 2026-12-13 07:53</div></li></ul>
+  </details>
+</article>
+
+<h2 id="compare">媒体对照</h2>
+<div class="note" style="margin-bottom:10px">同一事件下并列各家原文标题，不做翻译改写、不做倾向评判，由你自己判断差异。</div>
+<article class="card">
+  <div class="meta">中东 · 4 家媒体同题报道</div>
+  <h3 style="font-size:14px">以军空袭加沙地带多地造成3死多伤…</h3>
+  <ul class="src"><li><span class="m">中新网·国际（zh）</span><br><a href="https://www.chinanews.com.cn/gj/2026/12-14/10748049.shtml" target="_blank" rel="noreferrer">以军空袭加沙地带多地造成3死多伤</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15441674.html" target="_blank" rel="noreferrer">以色列外长称将履行加沙停火计划</a></li><li><span class="m">France 24 · World（en）</span><br><a href="https://www.france24.com/en/middle-east/20261212-new-houthi-strikes-in-saudi-arabia-following-attack-in-yemen" target="_blank" rel="noreferrer">Houthis claim new strikes in Saudi Arabia following deadly attack in Yemen</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza?traffic_source=rss" target="_blank" rel="noreferrer">Iran war live: Araghchi arrives in Libya; Houthi drone downed near Riyadh</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/news/2026/12/12/four-killed-in-drone-attack-on-coastguard-hq-in-yemens-aden-authorities?traffic_source=rss" target="_blank" rel="noreferrer">Four killed in drone attack on coastguard HQ in Yemen’s Aden: Authorities</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/news/liveblog/2026/12/13/iran-war-live-tehran-says-air-defences-rebuilt-israel-kills-9-in-gaza?traffic_source=rss" target="_blank" rel="noreferrer">Iran war live: Tehran says air defences rebuilt; fighting rages in Yemen</a></li></ul>
+</article><article class="card">
+  <div class="meta">欧洲 · 5 家媒体同题报道</div>
+  <h3 style="font-size:14px">普京宣布：最新“萨尔马特”导弹已投入战斗值班…</h3>
+  <ul class="src"><li><span class="m">中新网·国际（zh）</span><br><a href="https://www.chinanews.com.cn/gj/2026/12-13/10747908.shtml" target="_blank" rel="noreferrer">普京宣布：最新“萨尔马特”导弹已投入战斗值班</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15441468.html" target="_blank" rel="noreferrer">普京称“萨尔马特”导弹系统已投入战斗值班</a></li><li><span class="m">France 24 · World（en）</span><br><a href="https://www.france24.com/en/europe/20261212-trump-urges-zelensky-to-go-to-moscow-for-talks-claims-putin-will-stop-escalating-ukraine-war" target="_blank" rel="noreferrer">Trump claims Putin &#x27;will stop&#x27; escalating Ukraine war, urges Zelensky to go to Moscow for talks</a></li><li><span class="m">NPR World（en）</span><br><a href="https://www.npr.org/2026/12/13/nx-s1-6070533/explosions-and-bombs-in-rome-stoke-fear-of-criminal-turf-war-in-italys-capital" target="_blank" rel="noreferrer">Explosions and bombs in Rome stoke fear of criminal turf war in Italy&#x27;s capital</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold?traffic_source=rss" target="_blank" rel="noreferrer">Russia, Ukraine agree holiday ceasefire: Will it hold?</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/video/newsfeed/2026/12/12/12-12-clip-trump-zelenskyy-ukraine-war-peace-deal?traffic_source=rss" target="_blank" rel="noreferrer">Trump urges Zelenskyy to make deal to end Ukraine war</a></li></ul>
+</article><article class="card">
+  <div class="meta">全球 · 5 家媒体同题报道</div>
+  <h3 style="font-size:14px">拓展临近空间应用，国产新型太阳能无人机亮相航展…</h3>
+  <ul class="src"><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15441082.html" target="_blank" rel="noreferrer">拓展临近空间应用，国产新型太阳能无人机亮相航展</a></li><li><span class="m">CBC · World（en）</span><br><a href="https://www.cbc.ca/news/world/duterte-drug-war-victim-father-brother-killed-icc-trial-9.7456387?cmp=rss" target="_blank" rel="noreferrer">Her father and brother were killed in Duterte&#x27;s drug war. She went to the ICC to see him face justice</a></li><li><span class="m">South China Morning Post（en）</span><br><a href="https://www.scmp.com/news/china/military/article/3377885/how-will-chinas-navy-balance-sichuans-role-drone-carrier-and-amphibious-landing-ship" target="_blank" rel="noreferrer">How will China’s navy balance Sichuan’s role as drone carrier and amphibious landing ship?</a></li><li><span class="m">CBC · World（en）</span><br><a href="https://www.cbc.ca/news/world/milwaukee-mosque-attack-charity-9.7459237?cmp=rss" target="_blank" rel="noreferrer">Day after &#x27;targeted attack,&#x27; Milwaukee mosque reopens with calls for strength, devotion</a></li><li><span class="m">South China Morning Post（en）</span><br><a href="https://www.scmp.com/news/us/article/3377856/global-rallies-honour-chinese-chef-jacky-liang-killed-new-york-subway-attack" target="_blank" rel="noreferrer">Global rallies honour Chinese chef Jacky Liang killed in New York subway attack</a></li><li><span class="m">ABC Australia · World（en）</span><br><a href="https://www.abc.net.au/news/2026-12-13/marks-spencer-hack-downed-services-for-weeks/107483874" target="_blank" rel="noreferrer">What happened when a cyber attack took major UK retailer offline for weeks?</a></li></ul>
+</article><article class="card">
+  <div class="meta">全球 · 6 家媒体同题报道</div>
+  <h3 style="font-size:14px">塞内加尔首都一居民楼坍塌，初步统计已有11人死亡…</h3>
+  <ul class="src"><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15441165.html" target="_blank" rel="noreferrer">塞内加尔首都一居民楼坍塌，初步统计已有11人死亡</a></li><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Serbia explosion survivors describe waking to screams and blasts rocking homes</a></li><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Serbia explosion survivor describes waking to screams as blasts rocked homes</a></li><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Serbia explosion death toll rises to 14 as thousands still displaced</a></li><li><span class="m">ABC Australia · World（en）</span><br><a href="https://www.abc.net.au/news/2026-12-13/appeal-after-escooter-hit-run-crash/107493814" target="_blank" rel="noreferrer">Police seek e-scooter rider after hit-and-run crash injures pedestrian</a></li><li><span class="m">ABC Australia · World（en）</span><br><a href="https://www.abc.net.au/news/2026-12-13/man-charged-over-serious-crash-in-morley-that-injured-woman/107494028" target="_blank" rel="noreferrer">Woman, 26, in critical condition after crash, accused man faces court</a></li></ul>
+</article><article class="card">
+  <div class="meta">全球 · 6 家媒体同题报道</div>
+  <h3 style="font-size:14px">习近平离京赴迈阿密出席二十国集团领导人第二十一次峰会…</h3>
+  <ul class="src"><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15441060.html" target="_blank" rel="noreferrer">习近平离京赴迈阿密出席二十国集团领导人第二十一次峰会</a></li><li><span class="m">France 24 · World（en）</span><br><a href="https://www.france24.com/en/belgian-government-collapses-king-accepts-pm-s-resignation-after-budget-talks-fail" target="_blank" rel="noreferrer">Belgian government collapses: King accepts PM&#x27;s resignation after budget talks fail</a></li><li><span class="m">South China Morning Post（en）</span><br><a href="https://www.scmp.com/news/us/article/3377869/xi-leaves-miami-g20-summit-while-trump-says-putin-will-join-zoom" target="_blank" rel="noreferrer">Xi leaves for Miami G20 summit, while Trump says Putin will join via Zoom</a></li><li><span class="m">The Japan Times（en）</span><br><a href="https://www.japantimes.co.jp/news/2026/12/13/world/politics/trump-g20-zelenskyy-peace-deal/" target="_blank" rel="noreferrer">Trump, on eve of G20 summit, urges Zelenskyy to agree to peace deal</a></li><li><span class="m">RFI · English（en）</span><br><a href="https://www.rfi.fr/en/international/20261212-belgium-government-collapses-pm-resigns-after-budget-talks-fail" target="_blank" rel="noreferrer">Belgium government collapses, PM resigns after budget talks fail</a></li><li><span class="m">France 24 · World（en）</span><br><a href="https://www.france24.com/en/europe/20261212-belgium-government-collapses-pm-resigns-after-budget-talks-fail" target="_blank" rel="noreferrer">Belgium government collapses, PM resigns after budget talks fail</a></li></ul>
+</article><article class="card">
+  <div class="meta">北美 · 2 家媒体同题报道</div>
+  <h3 style="font-size:14px">【专题报道 | 前方视野】人工智能介入核武器决策：人类能否守住核战争的最后防线？…</h3>
+  <ul class="src"><li><span class="m">UN News · 中文（zh）</span><br><a href="https://news.un.org/feed/view/zh/story/2026/12/1143351" target="_blank" rel="noreferrer">【专题报道 | 前方视野】人工智能介入核武器决策：人类能否守住核战争的最后防线？</a></li><li><span class="m">ABC Australia · World（en）</span><br><a href="https://www.abc.net.au/news/2026-12-13/us-rallies-honour-immigrant-jie-cai-liang-nyc-subway-attack/107494450" target="_blank" rel="noreferrer">US rallies honour Chinese chef killed in NYC subway attack</a></li></ul>
+</article><article class="card">
+  <div class="meta">北美 · 3 家媒体同题报道</div>
+  <h3 style="font-size:14px">美媒：特朗普称普京将线上参加G20峰会…</h3>
+  <ul class="src"><li><span class="m">中新网·国际（zh）</span><br><a href="https://www.chinanews.com.cn/gj/2026/12-13/10747784.shtml" target="_blank" rel="noreferrer">美媒：特朗普称普京将线上参加G20峰会</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15441339.html" target="_blank" rel="noreferrer">美墨或在G20峰会期间难达成贸易协议</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15441102.html" target="_blank" rel="noreferrer">加拿大与印度宣布完成贸易协定谈判</a></li><li><span class="m">NPR World（en）</span><br><a href="https://www.npr.org/2026/12/13/nx-s1-6072193/the-era-of-globalism-is-over-says-the-trump-administration-ahead-of-g20-summit" target="_blank" rel="noreferrer">The era of globalism is over, says the Trump administration ahead of G20 summit</a></li></ul>
+</article><article class="card">
+  <div class="meta">非洲 · 2 家媒体同题报道</div>
+  <h3 style="font-size:14px">尼日利亚前副总统车队遭武装人员袭击，致2人死亡…</h3>
+  <ul class="src"><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15441586.html" target="_blank" rel="noreferrer">尼日利亚前副总统车队遭武装人员袭击，致2人死亡</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/economy/2026/12/13/how-war-is-reshaping-business-trade-and-the-economy-in-sudan?traffic_source=rss" target="_blank" rel="noreferrer">How war is reshaping business, trade and the economy in Sudan</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/gallery/2026/12/13/photos-drought-and-war-leave-darfur-struggling-for-survival?traffic_source=rss" target="_blank" rel="noreferrer">Photos: Drought and war leave Darfur struggling for survival</a></li></ul>
+</article>
+
+<h2 id="audit">数据审计</h2>
+<table><thead><tr><th>信源</th><th>状态</th><th>条数</th><th>耗时</th></tr></thead>
+<tbody><tr><td>新华网·国际</td><td class='ok'>ok</td><td>60</td><td>2.6s</td></tr><tr><td>人民网·国际</td><td class='ok'>ok</td><td>60</td><td>1.5s</td></tr><tr><td>中新网·国际</td><td class='ok'>ok</td><td>30</td><td>1.1s</td></tr><tr><td>界面新闻</td><td class='ok'>ok</td><td>30</td><td>1.4s</td></tr><tr><td>BBC 中文</td><td class='ok'>ok</td><td>38</td><td>0.3s</td></tr><tr><td>纽约时报中文网</td><td class='ok'>ok</td><td>20</td><td>0.1s</td></tr><tr><td>BBC World</td><td class='ok'>ok</td><td>29</td><td>0.1s</td></tr><tr><td>Al Jazeera</td><td class='ok'>ok</td><td>25</td><td>0.1s</td></tr><tr><td>NPR World</td><td class='ok'>ok</td><td>10</td><td>0.3s</td></tr><tr><td>France 24 · World</td><td class='ok'>ok</td><td>24</td><td>0.1s</td></tr><tr><td>RFI · English</td><td class='ok'>ok</td><td>22</td><td>0.2s</td></tr><tr><td>CBC · World</td><td class='ok'>ok</td><td>20</td><td>0.1s</td></tr><tr><td>ABC Australia · World</td><td class='ok'>ok</td><td>25</td><td>0.2s</td></tr><tr><td>The Japan Times</td><td class='ok'>ok</td><td>30</td><td>0.4s</td></tr><tr><td>South China Morning Post</td><td class='ok'>ok</td><td>50</td><td>0.7s</td></tr><tr><td>UN News · 中文</td><td class='ok'>ok</td><td>30</td><td>0.1s</td></tr><tr><td>Global Voices</td><td class='ok'>ok</td><td>15</td><td>0.7s</td></tr></tbody></table>
+
+<h2 id="method">方法与免责</h2>
+<div class="note">
+<b>1. 内容怎么来的</b>：程序直接读取各媒体公开 RSS，只做「标题聚合 + 首段摘录」，不生成原文没有的说法，不做机器翻译，不做倾向改写。<br>
+<b>2. 风险指数是什么</b>：由「独立媒体数、话题严重度、标题伤亡/规模词、报道量、是否出现相反叙事、权威源数量」六项按固定公式相加得出，满分 100。它是<b>报道强度指标</b>，不是事实判断，也不是预测。<br>
+<b>3. 可信度怎么标</b>：只有一家媒体报道的事件标「未获多源印证」；Tier-1 指通讯社/公共广播等一级源，Tier-2 指主流市场化媒体。二者都可能是错的，请以原文为准。<br>
+<b>4. 覆盖边界</b>：本报告只覆盖国际公共事务（灾害、冲突、经济、气候、卫生、科技、事故、人道），不覆盖政治敏感议题；抓取失败的源会在上表列出，不隐藏缺口。<br>
+<b>5. 结论由谁下</b>：程序不下结论。任何判断请回到原始链接。<br>
+<b>6. 可信度分级</b>：三源以上（或含 Tier-1）为「三源以上印证」，双源为「双源报道」，单源为「单源待核实」。分级只数"有几家独立媒体说了"，不代表内容为真。
+</div>
+
+<div class="foot">
+世界脉搏 · 云端兜底 · GitHub Actions（本机离线时接管，不含 AI 研判） · 报告为机器聚合产物<br>
+2026-12-13 生成 · 共 17 个信源 · 87 条报道 · 23 起事件
+</div>
+</div>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body></html>
