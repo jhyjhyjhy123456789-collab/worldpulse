@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>世界脉搏 · 2026-12-25</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0f1216;--panel:#171c23;--line:#262c36;--txt:#e8ecf2;--dim:#9aa4b2;
+--acc:#4da3ff;--hi:#ff5c5c;--mid:#ffa93c;--lo:#3ddc97;--chip:#1f2630}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 56px}
+header{padding:26px 0 18px}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);letter-spacing:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+h1{font-size:25px;margin:10px 0 4px;font-weight:650;letter-spacing:.5px}
+.date{color:var(--dim);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 10px}
+.kpi b{display:block;font-size:21px;font-weight:650;line-height:1.2}
+.kpi span{font-size:11px;color:var(--dim)}
+nav{position:sticky;top:0;z-index:9;background:rgba(15,18,22,.88);backdrop-filter:blur(10px);
+display:flex;gap:8px;overflow-x:auto;padding:9px 0;margin:0 -14px 18px;padding-left:14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:12.5px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:20px;padding:5px 12px;background:var(--panel)}
+h2{font-size:15px;margin:30px 0 12px;font-weight:600;color:var(--txt);
+display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:3px;height:14px;background:var(--acc);border-radius:2px}
+.lead{background:linear-gradient(165deg,#1b2635,#141a22);border:1px solid #2b3646;border-radius:14px;
+padding:14px 16px;margin-bottom:11px}
+.lead .t{font-size:15.5px;font-weight:600;margin-bottom:6px}
+.lead .s{font-size:12.5px;color:var(--dim)}
+.lead .q{font-size:13px;color:#c7d2e0;margin:8px 0 4px;padding-left:10px;border-left:2px solid #35506e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--chip);color:#b9c4d2;border:1px solid var(--line)}
+.chip.hi{background:rgba(255,92,92,.13);color:#ff8a8a;border-color:rgba(255,92,92,.32)}
+.chip.mid{background:rgba(255,169,60,.13);color:#ffc070;border-color:rgba(255,169,60,.3)}
+.chip.lo{background:rgba(61,220,151,.12);color:#7ff0bd;border-color:rgba(61,220,151,.28)}
+.chip.acc{background:rgba(77,163,255,.13);color:#8cc4ff;border-color:rgba(77,163,255,.3)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px}
+.card h3{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.45}
+.meta{font-size:12px;color:var(--dim);margin-bottom:2px}
+.quote{font-size:13px;color:#cfd8e4;margin:9px 0 0;padding:9px 11px;background:#12171d;
+border-radius:9px;border-left:2px solid #2f4a68}
+.quote em{color:#7f8b9b;font-style:normal;font-size:11.5px}
+.src{margin:10px 0 0;padding:0;list-style:none}
+.src li{padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.src li:first-child{border-top:0}
+.src a{color:#9ecbff;text-decoration:none;word-break:break-all}
+.src .m{color:var(--dim);font-size:11.5px}
+details{margin-top:9px}
+summary{cursor:pointer;font-size:12px;color:var(--acc);list-style:none}
+summary::-webkit-details-marker{display:none}
+details ul{margin:8px 0 0;padding-left:16px;color:var(--dim);font-size:12px}
+.region{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rc .n{font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.rc .v{font-size:12px;color:var(--dim);margin-top:5px}
+.bar{height:4px;border-radius:3px;background:#232a34;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--panel);
+border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;background:#141920}
+.ok{color:var(--lo)}.bad{color:var(--hi)}
+.note{font-size:12px;color:var(--dim);background:#12171d;border:1px dashed #2c3540;
+border-radius:12px;padding:12px 14px;margin-top:10px}
+.foot{margin-top:34px;font-size:11.5px;color:#78828f;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+a.plain{color:inherit;text-decoration:none}
+@media (max-width:420px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+</style>
+</head><body><div class="wrap">
+<header>
+  <div class="brand"><span class="dot"></span>WORLD PULSE · 每日态势简报</div>
+  <h1>2026-12-25 国际态势</h1>
+  <div class="date">生成于 2026-12-25 09:41 · 数据窗口过去 36 小时 · 全部内容可溯源</div>
+  <div class="date" style="color:#4da3ff">较昨日：事件 ▼ 4 · 报道 38（昨日 2026-12-24 为 30 起 / 145 条）</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>107</b><span>收录报道</span></div>
+  <div class="kpi"><b>26</b><span>识别事件</span></div>
+  <div class="kpi"><b>3</b><span>高关注度</span></div>
+  <div class="kpi"><b>0/46</b><span>信源可用</span></div>
+</div>
+<nav>
+  <a href="#lead">今日要点</a><a href="#watch">专项监测</a><a href="#regions">地区态势</a>
+  <a href="#topics">话题热度</a>
+  <a href="#events">事件全景</a><a href="#compare">媒体对照</a>
+  <a href="#audit">数据审计</a><a href="#method">方法与免责</a>
+</nav>
+
+<h2 id="lead">今日要点</h2>
+<div class="lead">
+  <div class="t">天奥电子：公司有相关产品配套无人机，部分新需求正在研发中</div>
+  <div class="s">全球 · 武装冲突 ·
+    9 家媒体 · 12 条报道 · 风险指数 98</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">全球</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“State Duma Deputy Leonid Ivlev emphasized that without support from Western European countries, the Ukrainian armed forces’ would be completely paralyzed due to a shortage of manpower, weaponry, equipment, and supplies”<br><em>— TASS · English 原文摘录</em></div>
+</div><div class="lead">
+  <div class="t">俄罗斯国防部宣布：24日至26日在特别军事行动全线临时停火</div>
+  <div class="s">欧洲 · 武装冲突 ·
+    13 家媒体 · 27 条报道 · 风险指数 85</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“中新网12月24日电 综合俄媒24日报道，俄罗斯国防部发布消息称，自莫斯科时间24日零时至26日零时，俄军在特别军事行动的整条交火线上实施临时停火。”<br><em>— 中新网·国际 原文摘录</em></div>
+</div><div class="lead">
+  <div class="t">Saudi-led coalition intercepts Houthi ballistic missile targeting eastern Saudi Arabia</div>
+  <div class="s">中东 · 武装冲突 ·
+    6 家媒体 · 11 条报道 · 风险指数 85</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">中东</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“Debris from interception causes no injuries, spokesperson says”<br><em>— Anadolu · English 原文摘录</em></div>
+</div>
+
+<h2 id="watch">专项监测</h2>
+<div class="note" style="margin-bottom:10px">对指定的公开募捐页面做独立监测，只记录项目进度与公开显示的捐款明细（新捐款按捐款 ID 判定），不含评论或推断。</div>
+<a href="fund.html" style="display:block;background:#161b22;border:1px solid #253040;border-radius:10px;padding:12px 14px;margin:8px 0;color:#58a6ff;text-decoration:none;font-size:14px">募捐页面监测 · 5 个境外项目 →<div style="color:#8b98a9;font-size:12px;margin-top:4px">项目进度、新增捐款、捐款人明细（公开信息，仅作事实记录）</div></a>
+
+<h2 id="regions">地区态势</h2>
+<div class="region"><div class="rc">
+  <div class="n"><span>亚太</span><span style="color:var(--lo);font-size:12px">2 起</span></div>
+  <div class="v">朝鲜发布备忘录 揭批日本加速转向战争国家罪行</div>
+  <div class="bar"><i style="width:39%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 39 · 最高 59 · 较昨日 -2</div>
+</div><div class="rc">
+  <div class="n"><span>南亚</span><span style="color:var(--mid);font-size:12px">3 起</span></div>
+  <div class="v">阿富汗称对巴基斯坦发动报复性空袭</div>
+  <div class="bar"><i style="width:45%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 45 · 最高 69 · 较昨日 +0</div>
+</div><div class="rc">
+  <div class="n"><span>中东</span><span style="color:var(--mid);font-size:12px">3 起</span></div>
+  <div class="v">Saudi-led coalition intercepts Houthi ballistic missile targeting eastern Saudi Arabia</div>
+  <div class="bar"><i style="width:59%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 59 · 最高 85 · 较昨日 +0</div>
+</div><div class="rc">
+  <div class="n"><span>欧洲</span><span style="color:var(--mid);font-size:12px">4 起</span></div>
+  <div class="v">俄罗斯国防部宣布：24日至26日在特别军事行动全线临时停火</div>
+  <div class="bar"><i style="width:48%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 48 · 最高 85 · 较昨日 +0</div>
+</div><div class="rc">
+  <div class="n"><span>非洲</span><span style="color:var(--lo);font-size:12px">2 起</span></div>
+  <div class="v">UN mission urges Libyan parties to implement ‘4+4’ agreement, end political deadlock</div>
+  <div class="bar"><i style="width:28%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 28 · 最高 28 · 较昨日 -1</div>
+</div><div class="rc">
+  <div class="n"><span>北美</span><span style="color:var(--lo);font-size:12px">3 起</span></div>
+  <div class="v">Canada says Russian drone strike damaged diplomatic accommodation in Kyiv</div>
+  <div class="bar"><i style="width:41%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 41 · 最高 51 · 较昨日 -1</div>
+</div><div class="rc">
+  <div class="n"><span>拉美</span><span style="color:var(--mid);font-size:12px">2 起</span></div>
+  <div class="v">Peru landslide death toll jumps as rescue efforts continue</div>
+  <div class="bar"><i style="width:50%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 50 · 最高 62 · 较昨日 +0</div>
+</div><div class="rc">
+  <div class="n"><span>全球</span><span style="color:var(--mid);font-size:12px">7 起</span></div>
+  <div class="v">天奥电子：公司有相关产品配套无人机，部分新需求正在研发中</div>
+  <div class="bar"><i style="width:48%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 48 · 最高 98 · 较昨日 +0</div>
+</div></div>
+
+<h2 id="topics">话题热度</h2>
+<div class="note" style="margin-bottom:10px">按事件数与平均风险排序，反映当天国际报道的注意力分布，不代表事件重要性排序。</div>
+<table><thead><tr><th>话题</th><th>事件</th><th>报道</th><th>平均风险</th></tr></thead><tbody><tr><td>武装冲突</td><td>7</td><td>59</td><td class='ok'>69</td></tr><tr><td>外交关系</td><td>6</td><td>10</td><td class='ok'>30</td></tr><tr><td>气候能源</td><td>4</td><td>9</td><td class='ok'>40</td></tr><tr><td>自然灾害</td><td>3</td><td>4</td><td class='ok'>48</td></tr><tr><td>科技产业</td><td>3</td><td>18</td><td class='ok'>41</td></tr><tr><td>事故灾难</td><td>1</td><td>3</td><td class='ok'>39</td></tr><tr><td>经济金融</td><td>1</td><td>3</td><td class='ok'>37</td></tr><tr><td>人道状况</td><td>1</td><td>1</td><td class='ok'>28</td></tr></tbody></table>
+
+<h2 id="events">事件全景（26）</h2>
+<article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 98</span>
+    <span class="chip">全球</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">9 源 / 12 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>天奥电子：公司有相关产品配套无人机，部分新需求正在研发中</h3>
+  <div class="quote">“State Duma Deputy Leonid Ivlev emphasized that without support from Western European countries, the Ukrainian armed forces’ would be completely paralyzed due to a shortage of manpower, weaponry, equipment, and supplies”<br><em>— TASS · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:6px">⚠ 不同媒体在升级/缓和倾向上表述不一，已并列呈现各方标题</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 9 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 12 条（20）</li><li>不同媒体同时出现「升级」与「缓和」类表述（分歧 +10）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（12 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15482579.html" target="_blank" rel="noreferrer">天奥电子：公司有相关产品配套无人机，部分新需求正在研发中</a><div class="m">界面新闻 · Tier-2 · 2026-12-24 08:56</div></li><li><a href="https://tass.com/politics/2240335" target="_blank" rel="noreferrer">Ukrainian forces’ offensive potential exhausted due to losses — Russian lawmaker</a><div class="m">TASS · English · Tier-1 · 2026-12-24 10:41</div></li><li><a href="https://tass.com/emergencies/2240267" target="_blank" rel="noreferrer">Kiev troops conduct series of coordinated drone attacks on Energodar — mayor</a><div class="m">TASS · English · Tier-1 · 2026-12-24 02:52</div></li><li><a href="https://tass.com/emergencies/2240281" target="_blank" rel="noreferrer">Utility worker injured in Ukrainian drone attack on Energodar — mayor</a><div class="m">TASS · English · Tier-1 · 2026-12-24 03:28</div></li><li><a href="https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Deadly strike on Kyiv damages homes and school ahead of ceasefire</a><div class="m">BBC World · Tier-1 · 2026-12-23 22:08</div></li><li><a href="https://tass.com/politics/2240311" target="_blank" rel="noreferrer">Ceasefire announced by Putin for Christmas takes effect</a><div class="m">TASS · English · Tier-1 · 2026-12-24 05:10</div></li><li><a href="https://www.dawn.com/news/2053275/suspected-quadcopter-attack-kills-two-children-in-kps-hassan-khel-subdivision" target="_blank" rel="noreferrer">Suspected quadcopter attack kills two children in KP’s Hassan Khel subdivision</a><div class="m">Dawn · Pakistan · Tier-2 · 2026-12-24 00:14</div></li><li><a href="https://www.rfi.fr/en/france/20261223-french-police-investigate-cyber-attack-on-database-of-journalists-details" target="_blank" rel="noreferrer">French police investigate cyber attack on database of journalists&#x27; details</a><div class="m">RFI · English · Tier-2 · 2026-12-23 21:50</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 85</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">13 源 / 27 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>俄罗斯国防部宣布：24日至26日在特别军事行动全线临时停火</h3>
+  <div class="quote">“中新网12月24日电 综合俄媒24日报道，俄罗斯国防部发布消息称，自莫斯科时间24日零时至26日零时，俄军在特别军事行动的整条交火线上实施临时停火。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 13 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 27 条（20）</li><li>权威源（Tier-1）5 家（+10）</li></ul></details>
+  <details><summary>全部报道（27 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-24/10753893.shtml" target="_blank" rel="noreferrer">俄罗斯国防部宣布：24日至26日在特别军事行动全线临时停火</a><div class="m">中新网·国际 · Tier-1 · 2026-12-24 09:04</div></li><li><a href="https://tass.com/society/2240191" target="_blank" rel="noreferrer">Ukrainian missile targeting northwest Russia probably flew through NATO territory — expert</a><div class="m">TASS · English · Tier-1 · 2026-12-24 00:30</div></li><li><a href="https://tass.com/politics/2240349" target="_blank" rel="noreferrer">Ukrainian overnight attack on south Russia’s Rostov Region kills one, injures six</a><div class="m">TASS · English · Tier-1 · 2026-12-24 13:22</div></li><li><a href="https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches</a><div class="m">BBC World · Tier-1 · 2026-12-24 02:43</div></li><li><a href="https://tass.com/politics/2240085" target="_blank" rel="noreferrer">IN BRIEF: Kremlin briefing covers ceasefire prospects, dialogue with Europe</a><div class="m">TASS · English · Tier-1 · 2026-12-23 22:06</div></li><li><a href="https://www.cbc.ca/news/world/christmas-ceasefire-russia-ukraine-9.7473887?cmp=rss" target="_blank" rel="noreferrer">Christmas ceasefire start time passes after day of deadly Russian bombing</a><div class="m">CBC · World · Tier-1 · 2026-12-24 07:49</div></li><li><a href="https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Two-day Christmas ceasefire between Ukraine and Russia appears to hold</a><div class="m">BBC World · Tier-1 · 2026-12-24 13:21</div></li><li><a href="https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Musk&#x27;s SpaceX says it restricted Starlink in Ukraine over drone use</a><div class="m">BBC World · Tier-1 · 2026-12-24 07:54</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 85</span>
+    <span class="chip">中东</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">6 源 / 11 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Saudi-led coalition intercepts Houthi ballistic missile targeting eastern Saudi Arabia</h3>
+  <div class="quote">“Debris from interception causes no injuries, spokesperson says”<br><em>— Anadolu · English 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 6 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 11 条（20）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（11 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-houthi-ballistic-missile-targeting-eastern-saudi-arabia/4169286" target="_blank" rel="noreferrer">Saudi-led coalition intercepts Houthi ballistic missile targeting eastern Saudi Arabia</a><div class="m">Anadolu · English · Tier-1 · 2026-12-24 10:12</div></li><li><a href="https://www.aa.com.tr/en/middle-east/hind-rajab-foundation-seeks-probe-into-israeli-soldier-over-war-crimes-in-lebanon/4169166" target="_blank" rel="noreferrer">Hind Rajab Foundation seeks probe into Israeli soldier over war crimes in Lebanon</a><div class="m">Anadolu · English · Tier-1 · 2026-12-24 04:01</div></li><li><a href="https://tass.com/politics/2240255" target="_blank" rel="noreferrer">Lavrov, Arab ministers see no progress in implementing Gaza ceasefire agreements</a><div class="m">TASS · English · Tier-1 · 2026-12-24 02:24</div></li><li><a href="https://www.dawn.com/news/2053254/mom-im-hungry-war-displaces-families-in-yemens-taiz-as-blockade-worsens-suffering" target="_blank" rel="noreferrer">‘Mom, I’m hungry’: War displaces families in Yemen’s Taiz as blockade worsens suffering</a><div class="m">Dawn · Pakistan · Tier-2 · 2026-12-23 23:10</div></li><li><a href="https://www.straitstimes.com/world/middle-east/saudi-led-coalition-intercepts-houthi-missile-as-group-claims-attacks-on-kingdom" target="_blank" rel="noreferrer">Saudi-led coalition intercepts Houthi missile as group claims attacks on kingdom</a><div class="m">Straits Times · World · Tier-2 · 2026-12-24 10:47</div></li><li><a href="https://www.straitstimes.com/world/middle-east/iranian-consul-says-iraq-drone-attack-victims-targeted-for-their-nationality" target="_blank" rel="noreferrer">Iranian consul says Iraq drone attack victims targeted for their nationality</a><div class="m">Straits Times · World · Tier-2 · 2026-12-24 05:08</div></li><li><a href="https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz?traffic_source=rss" target="_blank" rel="noreferrer">Iran war live: Saudi Arabia downs Houthi missile, drones as fighting rages</a><div class="m">Al Jazeera · Tier-2 · 2026-12-24 08:00</div></li><li><a href="https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss" target="_blank" rel="noreferrer">Drone attacks target three oil tankers near Basra, Iraq halts oil exports</a><div class="m">Al Jazeera · Tier-2 · 2026-12-24 03:50</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 69</span>
+    <span class="chip">南亚</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">3 源 / 3 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>阿富汗称对巴基斯坦发动报复性空袭</h3>
+  <div class="quote">“中新社北京12月24日电 综合消息：阿富汗军方当地时间23日晚对巴基斯坦开伯尔—普什图省北瓦济里斯坦地区发动报复性空袭，摧毁一处联合情报设施。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 3 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 3 条（9）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-24/10754014.shtml" target="_blank" rel="noreferrer">阿富汗称对巴基斯坦发动报复性空袭</a><div class="m">中新网·国际 · Tier-1 · 2026-12-24 13:16</div></li><li><a href="https://kabulnow.com/2026/12/unama-confirms-eight-civilian-deaths-in-paktika-airstrike-as-international-and-former-afghan-officials-condemn-attack/" target="_blank" rel="noreferrer">UNAMA Confirms Eight Civilian Deaths in Paktika Airstrike as International and Former Afghan Officials Condemn Attack</a><div class="m">Kabul Now · Afghanistan · Tier-2 · 2026-12-24 00:13</div></li><li><a href="https://www.dawn.com/news/2053412/mideast-war-has-slowed-economic-recovery-imf" target="_blank" rel="noreferrer">Mideast war has slowed economic recovery: IMF</a><div class="m">Dawn · Pakistan · Tier-2 · 2026-12-24 10:22</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 62</span>
+    <span class="chip">中东</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">4 源 / 4 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Iran says 4 more oil tankers caught fire after striking sea mines near Strait of Hormuz</h3>
+  <div class="quote">“Army says over last 2 days 11 vessels caught fire after hitting mines in waters east of strait”<br><em>— Anadolu · English 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 4 家（覆盖度 30）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 4 条（12）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（4 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aa.com.tr/en/middle-east/iran-says-4-more-oil-tankers-caught-fire-after-striking-sea-mines-near-strait-of-hormuz/4169319" target="_blank" rel="noreferrer">Iran says 4 more oil tankers caught fire after striking sea mines near Strait of Hormuz</a><div class="m">Anadolu · English · Tier-1 · 2026-12-24 14:02</div></li><li><a href="https://tass.com/world/2240325" target="_blank" rel="noreferrer">Iraq says attacks on tankers near Basra have not affected oil exports</a><div class="m">TASS · English · Tier-1 · 2026-12-24 07:41</div></li><li><a href="https://www.middleeasteye.net/live-blog/live-blog-update/iraqs-oil-exports-continue-despite-tanker-attacks-oil-ministry-says" target="_blank" rel="noreferrer">Iraq&#x27;s oil exports continue despite tanker attacks, oil ministry says</a><div class="m">Middle East Eye · Tier-2 · 2026-12-24 04:47</div></li><li><a href="https://www.thehindu.com/news/international/two-oil-tankers-attacked-off-iraqs-basra-port/article71849976.ece" target="_blank" rel="noreferrer">Two oil tankers attacked off Iraq&#x27;s Basra port</a><div class="m">The Hindu · Tier-2 · 2026-12-23 23:53</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 62</span>
+    <span class="chip">拉美</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Peru landslide death toll jumps as rescue efforts continue</h3>
+  <div class="quote">“Heavy rains linked to El Niño caused a landslide that destroyed homes, wiped out kilometres of a highway and buried vehicles under mud and rock.”<br><em>— BBC World 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「自然灾害」（权重 25）</li><li>标题含伤亡/规模类表述（6）</li><li>报道量 2 条（6）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Peru landslide death toll jumps as rescue efforts continue</a><div class="m">BBC World · Tier-1 · 2026-12-24 11:38</div></li><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/23/aje-onl-nf_dozens-dead-in-second-landslide-to-hit-peru-231226?traffic_source=rss" target="_blank" rel="noreferrer">Dozens dead in second landslide to hit Peru in a week</a><div class="m">Al Jazeera · Tier-2 · 2026-12-24 03:48</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 59</span>
+    <span class="chip">亚太</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">2 源 / 3 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>朝鲜发布备忘录 揭批日本加速转向战争国家罪行</h3>
+  <div class="quote">“中新网12月24日电 据朝中社24日报道，朝鲜外务省日前发布备忘录，揭露日本自战败以来借国际形势变化不断将军事安全政策向攻击型转变、逐步摆脱战败国政治军事束缚、加速转向战争国家的罪行，以及日本新军国主义的危险性。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 3 条（9）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-24/10754044.shtml" target="_blank" rel="noreferrer">朝鲜发布备忘录 揭批日本加速转向战争国家罪行</a><div class="m">中新网·国际 · Tier-1 · 2026-12-24 13:38</div></li><li><a href="https://www.chinanews.com.cn/gj/2026/12-24/10753901.shtml" target="_blank" rel="noreferrer">新加坡警方开枪击毙危险驾驶巴士司机</a><div class="m">中新网·国际 · Tier-1 · 2026-12-24 10:59</div></li><li><a href="https://www.nytimes.com/2026/12/23/world/asia/kazuo-odachi-dead.html" target="_blank" rel="noreferrer">Kazuo Odachi, Kamikaze Pilot Who Survived World War II, Dies at 99</a><div class="m">NYT · World · Tier-2 · 2026-12-24 00:31</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 56</span>
+    <span class="chip">全球</span>
+    <span class="chip">科技产业</span>
+    <span class="chip acc">3 源 / 14 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>科创芯片设计ETF富国(589400)跟踪指数上证科创板芯片设计主题指数上涨2.23%，科创芯片设计ETF富国(589400)跟踪指数已处近1年估值低位</h3>
+  <div class="quote">“截至2026年12月24日10:50，科创芯片设计ETF富国(589400)跟踪指数上证科创板芯片设计主题指数上涨2.23%，科创芯片设计ETF富国(589400)跟踪指数已处近1年估值低位。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 3 家（覆盖度 30）</li><li>话题类型「科技产业」（权重 6）</li><li>报道量 14 条（20）</li></ul></details>
+  <details><summary>全部报道（14 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15483591.html" target="_blank" rel="noreferrer">科创芯片设计ETF富国(589400)跟踪指数上证科创板芯片设计主题指数上涨2.23%，科创芯片设计ETF富国(589400)跟踪指数已处近1年估值低位</a><div class="m">界面新闻 · Tier-2 · 2026-12-24 10:56</div></li><li><a href="https://www.jiemian.com/article/15483475.html" target="_blank" rel="noreferrer">科创人工智能ETF富国(589380)跟踪指数上证科创板人工智能指数上涨1.97%，科创人工智能ETF富国(589380)跟踪指数已处近1年估值低位</a><div class="m">界面新闻 · Tier-2 · 2026-12-24 10:55</div></li><li><a href="https://www.jiemian.com/article/15483440.html" target="_blank" rel="noreferrer">国内AI商业化与国产算力训练双双突破，南方基金旗下科创人工智能ETF南方(589230)标的指数盘中涨近2%</a><div class="m">界面新闻 · Tier-2 · 2026-12-24 10:56</div></li><li><a href="https://www.jiemian.com/article/15483603.html" target="_blank" rel="noreferrer">AI人工智能ETF平安(512930)标的指数涨超1.4%，宇树机器人落地汽配产线，人形机器人概念强势拉升</a><div class="m">界面新闻 · Tier-2 · 2026-12-24 10:55</div></li><li><a href="https://www.jiemian.com/article/15481913.html" target="_blank" rel="noreferrer">科技早报 | SpaceX预计明年采购约2500亿美元英伟达芯片；三季度联想华为国内PC出货量双位数下滑</a><div class="m">界面新闻 · Tier-2 · 2026-12-24 08:05</div></li><li><a href="https://www.jiemian.com/article/15483358.html" target="_blank" rel="noreferrer">半导体设备类ETF七连跌，资金却持续流入，在博弈什么？MATCH法案影响一览</a><div class="m">界面新闻 · Tier-2 · 2026-12-24 10:56</div></li><li><a href="https://www.jiemian.com/article/15483484.html" target="_blank" rel="noreferrer">科创人工智能ETF兴业(589450)跟踪指数已处近1年估值低位</a><div class="m">界面新闻 · Tier-2 · 2026-12-24 10:55</div></li><li><a href="https://www.jiemian.com/article/15483570.html" target="_blank" rel="noreferrer">卫星ETF富国(563230)近6个月累计净流入2.43亿元</a><div class="m">界面新闻 · Tier-2 · 2026-12-24 10:54</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 51</span>
+    <span class="chip">北美</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Canada says Russian drone strike damaged diplomatic accommodation in Kyiv</h3>
+  <div class="quote">“OTTAWA, Dec 23 - A drone strike launched by Russia on Tuesday damaged a building housing Canadian diplomatic accommodation in Ukraine&#x27;s capital Kyiv, Canada&#x27;s foreign ministry said on Wednesday.”<br><em>— Straits Times · World 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 2 条（6）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.straitstimes.com/world/europe/canada-says-russian-drone-strike-damaged-diplomatic-accommodation-in-kyiv" target="_blank" rel="noreferrer">Canada says Russian drone strike damaged diplomatic accommodation in Kyiv</a><div class="m">Straits Times · World · Tier-2 · 2026-12-24 01:08</div></li><li><a href="https://africanarguments.org/2026/12/canadas-uae-deal-and-its-complicity-in-sudans-war/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=canadas-uae-deal-and-its-complicity-in-sudans-war" target="_blank" rel="noreferrer">Canada’s UAE Deal and Its Complicity in Sudan’s War</a><div class="m">African Arguments · Tier-2 · 2026-12-24 00:38</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 50</span>
+    <span class="chip">北美</span>
+    <span class="chip">科技产业</span>
+    <span class="chip acc">3 源 / 3 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>美收紧芯片出口管制得不偿失</h3>
+  <div class="quote">“美东时间12月21日，美国国会审议通过《2026年出口管制现代化法案》。该法案整合了此前提出的多项芯片出口管制提案，涵盖先进芯片出口审批、芯片流向核验、半导体制造设备出口管制等方面，被业界普遍认为是近年来美国针对人工智能(AI)芯片出口管制最全面的一次收紧。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 3 家（覆盖度 30）</li><li>话题类型「科技产业」（权重 6）</li><li>报道量 3 条（9）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-24/10753916.shtml" target="_blank" rel="noreferrer">美收紧芯片出口管制得不偿失</a><div class="m">中新网·国际 · Tier-1 · 2026-12-24 09:49</div></li><li><a href="https://www.straitstimes.com/world/europe/built-to-deter-china-will-europes-trade-weapon-be-turned-on-washington-over-chip-exports" target="_blank" rel="noreferrer">Built to deter China, will Europe’s trade weapon be turned on Washington over chip exports?</a><div class="m">Straits Times · World · Tier-2 · 2026-12-23 22:00</div></li><li><a href="https://www.dawn.com/news/2053447/us-china-agree-to-extend-trade-truce-for-six-months-despite-chip-tensions" target="_blank" rel="noreferrer">US, China agree to extend trade truce for six months despite chip tensions</a><div class="m">Dawn · Pakistan · Tier-2 · 2026-12-24 13:53</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 44</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">2 源 / 3 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Russian MFA comments on Ukraine talks, holiday ceasefires, nuclear deterrence</h3>
+  <div class="quote">“Russian Deputy Foreign Minister Sergey Ryabkov noted that traditional nuclear deterrence is currently faltering worldwide”<br><em>— TASS · English 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 3 条（9）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://tass.com/politics/2240101" target="_blank" rel="noreferrer">Russian MFA comments on Ukraine talks, holiday ceasefires, nuclear deterrence</a><div class="m">TASS · English · Tier-1 · 2026-12-23 22:36</div></li><li><a href="https://tass.com/politics/2240081" target="_blank" rel="noreferrer">First Russia-Arab summit remains on agenda — Lavrov</a><div class="m">TASS · English · Tier-1 · 2026-12-23 21:59</div></li><li><a href="https://www.themoscowtimes.com/2026/12/23/kremlin-says-europe-can-hardly-mediate-ukraine-talks-a812606" target="_blank" rel="noreferrer">Kremlin Says Europe Can ‘Hardly’ Mediate Ukraine Talks</a><div class="m">Moscow Times · Tier-2 · 2026-12-23 23:06</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 44</span>
+    <span class="chip">南亚</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Nepal flood death toll crosses 4,500 as hundreds missing declared dead</h3>
+  <div class="quote">“At least 541 people, ‌including 38 foreigners, are among those who have been declared dead after ‌completing due legal processes”<br><em>— The Hindu 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「自然灾害」（权重 25）</li><li>标题含伤亡/规模类表述（6）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.thehindu.com/news/international/nepal-flood-death-toll-crosses-4500-as-hundreds-missing-declared-dead/article71851516.ece" target="_blank" rel="noreferrer">Nepal flood death toll crosses 4,500 as hundreds missing declared dead</a><div class="m">The Hindu · Tier-2 · 2026-12-24 12:54</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 39</span>
+    <span class="chip">全球</span>
+    <span class="chip">事故灾难</span>
+    <span class="chip acc">1 源 / 3 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Tony Modra&#x27;s wife reflects on &#x27;emotional&#x27; year as AFL legend recovers from crash</h3>
+  <div class="quote">“Tony Modra&#x27;s wife says she is not sure how he survived his horrific crash earlier this year but is grateful for the &quot;overwhelming&quot; support the family received from the community.”<br><em>— ABC Australia 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「事故灾难」（权重 15）</li><li>报道量 3 条（9）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.abc.net.au/news/2026-12-24/tony-modra-family-reflect-on-recovery-since-truck-crash/107534296" target="_blank" rel="noreferrer">Tony Modra&#x27;s wife reflects on &#x27;emotional&#x27; year as AFL legend recovers from crash</a><div class="m">ABC Australia · Tier-1 · 2026-12-24 09:21</div></li><li><a href="https://www.abc.net.au/news/2026-12-24/riverland-taxi-driver-microslept-months-before-fatal-2023-crash-/107532536" target="_blank" rel="noreferrer">Taxi driver had microsleep at wheel months before fatal crash, inquest hears</a><div class="m">ABC Australia · Tier-1 · 2026-12-24 12:34</div></li><li><a href="https://www.abc.net.au/news/2026-12-24/man-dies-palmerston-crash-near-gateway-shopping-centre-rollover/107534224" target="_blank" rel="noreferrer">NT Police investigating circumstances surrounding fatal Christmas Eve crash</a><div class="m">ABC Australia · Tier-1 · 2026-12-24 07:13</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 38</span>
+    <span class="chip">拉美</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Cuba’s limited military still likely to resist in the event of a U.S. invasion</h3>
+  <div class="quote">“While the force may be diminished, in a nation barely able to keep its lights on, that doesn&#x27;t mean conquest would be easy.”<br><em>— Japan Times 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.japantimes.co.jp/news/2026/12/24/world/society/trump-invade-cuba-military/" target="_blank" rel="noreferrer">Cuba’s limited military still likely to resist in the event of a U.S. invasion</a><div class="m">Japan Times · Tier-2 · 2026-12-24 11:11</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 38</span>
+    <span class="chip">全球</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Landslide kills two near Skardu as snowfall disrupts traffic to China</h3>
+  <div class="quote">“GILGIT: Two people were killed when a landslide hit a truck on Baltistan road near Skardu as intermittent snowfall on the fourth consecutive day on Wednesday brought life in the region to a standstill in upper areas of Gilgit-Baltistan. The traffic between Pakistan and China also remained suspended as Khunjerab and Gojal sections of Karakoram Highway (KKH) received heavy snow. The upper areas of A”<br><em>— Dawn · Pakistan 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「自然灾害」（权重 25）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.dawn.com/news/2053309/landslide-kills-two-near-skardu-as-snowfall-disrupts-traffic-to-china" target="_blank" rel="noreferrer">Landslide kills two near Skardu as snowfall disrupts traffic to China</a><div class="m">Dawn · Pakistan · Tier-2 · 2026-12-24 10:24</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 37</span>
+    <span class="chip">全球</span>
+    <span class="chip">经济金融</span>
+    <span class="chip acc">2 源 / 3 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Gen Z’s sex recession: ‘We’re so exhausted that by Friday, all we want to do is masturbate and sleep’</h3>
+  <div class="quote">“The frequency of sexual encounters is plummeting, especially among young people. It’s not that they’re less interested in sex, but that they’re no longer having it with other people. Porn, smartphones, financial insecurity, the pandemic, heteropessimism, changing relationships, mental health and declining alcohol consumption are all part of the explanation”<br><em>— El País · English 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「经济金融」（权重 8）</li><li>报道量 3 条（9）</li></ul></details>
+  <details><summary>全部报道（3 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://english.elpais.com/health/2026-12-23/gen-zs-sex-recession-were-so-exhausted-that-by-friday-all-we-want-to-do-is-masturbate-and-sleep.html" target="_blank" rel="noreferrer">Gen Z’s sex recession: ‘We’re so exhausted that by Friday, all we want to do is masturbate and sleep’</a><div class="m">El País · English · Tier-2 · 2026-12-24 03:28</div></li><li><a href="https://www.koreaherald.com/article/10979511" target="_blank" rel="noreferrer">Cabinet passes motion to promulgate bill extending corporate debt restructuring act</a><div class="m">Korea Herald · Tier-2 · 2026-12-24 10:58</div></li><li><a href="https://www.koreaherald.com/article/10979715" target="_blank" rel="noreferrer">Debt delinquency among self-employed hits highest ever in 2025</a><div class="m">Korea Herald · Tier-2 · 2026-12-24 13:21</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 36</span>
+    <span class="chip">全球</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Daewoo E&amp;C expands renewable energy business through Boryeong partnership</h3>
+  <div class="quote">“Daewoo Engineering &amp; Construction is expanding business opportunities in hydrogen fuel cells and other new energy sectors. The company said Thursday it signed a memorandum of understanding on Monday with Boryeong City Government and the Korea Hydrogen and Fuel Cell Industry Association to develop renewable energy projects and support the local economy. The three parties will identify potential sit”<br><em>— Korea Herald 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 2 条（6）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.koreaherald.com/article/10979537" target="_blank" rel="noreferrer">Daewoo E&amp;C expands renewable energy business through Boryeong partnership</a><div class="m">Korea Herald · Tier-2 · 2026-12-24 11:07</div></li><li><a href="https://www.straitstimes.com/world/paraguay-deploys-soldiers-to-tackle-climate-catastrophe-after-deadly-storms" target="_blank" rel="noreferrer">Paraguay declares ‘climate catastrophe’ over El Nino-linked floods</a><div class="m">Straits Times · World · Tier-2 · 2026-12-23 23:01</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 36</span>
+    <span class="chip">全球</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Amid talks of her return, a look back at Sheikh Hasina’s first homecoming in 1981</h3>
+  <div class="quote">“When Sheikh Hasina returned to Dhaka on May 17, 1981, after six years in exile, she took charge of a faction-ridden Awami League; within days, a mutiny had killed President Rahman, paving the way for Ershad, whose rule ended in 1990 under a movement she led jointly with Khaleda Zia”<br><em>— The Hindu 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 2 条（6）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.thehindu.com/news/international/amid-talks-of-her-return-a-look-back-at-hasinas-first-homecoming-in-1981/article71849996.ece" target="_blank" rel="noreferrer">Amid talks of her return, a look back at Sheikh Hasina’s first homecoming in 1981</a><div class="m">The Hindu · Tier-2 · 2026-12-24 08:54</div></li><li><a href="https://www.japantimes.co.jp/business/2026/12/24/companies/toyota-nissan-tieup-talks/" target="_blank" rel="noreferrer">Toyota and Nissan set to begin hybrid system supply talks</a><div class="m">Japan Times · Tier-2 · 2026-12-24 09:58</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 36</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>IAEA head satisfied with diesel supplies at Ukraine&#x27;s Russian-held Zaporizhzhia nuclear plant</h3>
+  <div class="quote">“Dec 23 - The head of the UN&#x27;s nuclear watchdog said on Wednesday he was satisfied with the replenishment of diesel supplies at Ukraine&#x27;s Russian-held Zaporizhzhia nuclear power station to guard against the facility losing its external power links.”<br><em>— Straits Times · World 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 2 条（6）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.straitstimes.com/world/europe/iaea-head-satisfied-with-diesel-supplies-at-ukraines-russian-held-zaporizhzhia-nuclear-plant" target="_blank" rel="noreferrer">IAEA head satisfied with diesel supplies at Ukraine&#x27;s Russian-held Zaporizhzhia nuclear plant</a><div class="m">Straits Times · World · Tier-2 · 2026-12-24 07:38</div></li><li><a href="https://www.rfi.fr/en/environment/20261223-we-re-not-making-the-link-between-climate-change-and-social-unrest-in-europe" target="_blank" rel="noreferrer">&#x27;We&#x27;re not making the link between climate change and social unrest in Europe&#x27;</a><div class="m">RFI · English · Tier-2 · 2026-12-24 03:04</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 31</span>
+    <span class="chip">中东</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">1 源 / 2 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Italian foreign minister says he intends to visit Gaza to deliver aid</h3>
+  <div class="quote">“Antonio Tajani says Italy is working with World Food Program on additional humanitarian aid shipment planned for coming weeks”<br><em>— Anadolu · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 2 条（6）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aa.com.tr/en/europe/italian-foreign-minister-says-he-intends-to-visit-gaza-to-deliver-aid/4169281" target="_blank" rel="noreferrer">Italian foreign minister says he intends to visit Gaza to deliver aid</a><div class="m">Anadolu · English · Tier-1 · 2026-12-24 09:18</div></li><li><a href="https://www.aa.com.tr/en/asia-pacific/saudi-defense-minister-arrives-in-china-for-official-visit/4169289" target="_blank" rel="noreferrer">Saudi defense minister arrives in China for official visit</a><div class="m">Anadolu · English · Tier-1 · 2026-12-24 11:09</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 28</span>
+    <span class="chip">非洲</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>UN mission urges Libyan parties to implement ‘4+4’ agreement, end political deadlock</h3>
+  <div class="quote">“UNSMIL marks 75th anniversary of Libya’s independence with call for reunification of state institutions, credible national elections”<br><em>— Anadolu · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aa.com.tr/en/middle-east/un-mission-urges-libyan-parties-to-implement-4-4-agreement-end-political-deadlock/4169280" target="_blank" rel="noreferrer">UN mission urges Libyan parties to implement ‘4+4’ agreement, end political deadlock</a><div class="m">Anadolu · English · Tier-1 · 2026-12-24 09:14</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 28</span>
+    <span class="chip">非洲</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Libya reopens crude oil pipeline after 53-day shutdown</h3>
+  <div class="quote">“National Oil Corporation resumes operations along pipeline linking Hamada oil fields to Zawiya refinery”<br><em>— Anadolu · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aa.com.tr/en/europe/libya-reopens-crude-oil-pipeline-after-53-day-shutdown/4169258" target="_blank" rel="noreferrer">Libya reopens crude oil pipeline after 53-day shutdown</a><div class="m">Anadolu · English · Tier-1 · 2026-12-24 06:31</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 28</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">人道状况</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Russia hopes to send humanitarian aid convoy to Alyoshki before New Year — Kremlin</h3>
+  <div class="quote">“The issue has been raised on a number of occasions, Dmitry Peskov said”<br><em>— TASS · English 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「人道状况」（权重 10）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://tass.com/politics/2240231" target="_blank" rel="noreferrer">Russia hopes to send humanitarian aid convoy to Alyoshki before New Year — Kremlin</a><div class="m">TASS · English · Tier-1 · 2026-12-24 01:39</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">南亚</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Want to visit Pakistan as a foreign national? Here’s your guide to getting an e-visa</h3>
+  <div class="quote">“Planning a trip to Pakistan and wondering how to obtain a visa? Foreign nationals visiting the country can apply online through the government’s Pakistan Online Visa System. The official portal allows eligible travellers to complete the visa application process without having to visit a Pakistani embassy or consulate. The website provides information on various visa categories, eligibility criteri”<br><em>— Dawn · Pakistan 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.dawn.com/news/2052772/want-to-visit-pakistan-as-a-foreign-national-heres-your-guide-to-getting-an-e-visa" target="_blank" rel="noreferrer">Want to visit Pakistan as a foreign national? Here’s your guide to getting an e-visa</a><div class="m">Dawn · Pakistan · Tier-2 · 2026-12-24 13:48</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">北美</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Top diplomats of S. Korea, US reaffirm &#x27;firm&#x27; commitment to alliance in 1st phone talks</h3>
+  <div class="quote">“Foreign Minister Lim Woongsoon and US Secretary of State Marco Rubio on Thursday reaffirmed their &quot;firm&quot; commitment to the alliance during phone talks, with Lim set to visit Washington next month, the foreign ministry said. The countries&#x27; top diplomats also discussed follow-up measures to last week&#x27;s summit between President Lee Jae Myung and US President Donald Trump. Their call marked the first”<br><em>— Korea Herald 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.koreaherald.com/article/10979384" target="_blank" rel="noreferrer">Top diplomats of S. Korea, US reaffirm &#x27;firm&#x27; commitment to alliance in 1st phone talks</a><div class="m">Korea Herald · Tier-2 · 2026-12-24 09:55</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 19</span>
+    <span class="chip">亚太</span>
+    <span class="chip">科技产业</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Trump turns Korea’s chip boom into a bargaining chip</h3>
+  <div class="quote">“South Korean companies are ramping up US investments under last year’s landmark Joint Fact Sheet, which outlined bilateral commitments spanning trade, investment and defense. Yet the US-driven artificial intelligence boom is widening Korea’s trade surplus with Washington, giving President Donald Trump fresh ammunition to press Seoul for further concessions. At last week’s Korea-US summit, Trump li”<br><em>— Korea Herald 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「科技产业」（权重 6）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.koreaherald.com/article/10979501" target="_blank" rel="noreferrer">Trump turns Korea’s chip boom into a bargaining chip</a><div class="m">Korea Herald · Tier-2 · 2026-12-24 10:53</div></li></ul>
+  </details>
+</article>
+
+<h2 id="compare">媒体对照</h2>
+<div class="note" style="margin-bottom:10px">同一事件下并列各家原文标题，不做翻译改写、不做倾向评判，由你自己判断差异。</div>
+<article class="card">
+  <div class="meta">全球 · 9 家媒体同题报道</div>
+  <h3 style="font-size:14px">天奥电子：公司有相关产品配套无人机，部分新需求正在研发中…</h3>
+  <ul class="src"><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15482579.html" target="_blank" rel="noreferrer">天奥电子：公司有相关产品配套无人机，部分新需求正在研发中</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2240335" target="_blank" rel="noreferrer">Ukrainian forces’ offensive potential exhausted due to losses — Russian lawmaker</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/emergencies/2240267" target="_blank" rel="noreferrer">Kiev troops conduct series of coordinated drone attacks on Energodar — mayor</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/emergencies/2240281" target="_blank" rel="noreferrer">Utility worker injured in Ukrainian drone attack on Energodar — mayor</a></li><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Deadly strike on Kyiv damages homes and school ahead of ceasefire</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2240311" target="_blank" rel="noreferrer">Ceasefire announced by Putin for Christmas takes effect</a></li></ul>
+</article><article class="card">
+  <div class="meta">欧洲 · 13 家媒体同题报道</div>
+  <h3 style="font-size:14px">俄罗斯国防部宣布：24日至26日在特别军事行动全线临时停火…</h3>
+  <ul class="src"><li><span class="m">中新网·国际（zh）</span><br><a href="https://www.chinanews.com.cn/gj/2026/12-24/10753893.shtml" target="_blank" rel="noreferrer">俄罗斯国防部宣布：24日至26日在特别军事行动全线临时停火</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/society/2240191" target="_blank" rel="noreferrer">Ukrainian missile targeting northwest Russia probably flew through NATO territory — expert</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2240349" target="_blank" rel="noreferrer">Ukrainian overnight attack on south Russia’s Rostov Region kills one, injures six</a></li><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2240085" target="_blank" rel="noreferrer">IN BRIEF: Kremlin briefing covers ceasefire prospects, dialogue with Europe</a></li><li><span class="m">CBC · World（en）</span><br><a href="https://www.cbc.ca/news/world/christmas-ceasefire-russia-ukraine-9.7473887?cmp=rss" target="_blank" rel="noreferrer">Christmas ceasefire start time passes after day of deadly Russian bombing</a></li></ul>
+</article><article class="card">
+  <div class="meta">中东 · 6 家媒体同题报道</div>
+  <h3 style="font-size:14px">Saudi-led coalition intercepts Houthi ballistic missile targeting eastern Saudi Arabia…</h3>
+  <ul class="src"><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/middle-east/saudi-led-coalition-intercepts-houthi-ballistic-missile-targeting-eastern-saudi-arabia/4169286" target="_blank" rel="noreferrer">Saudi-led coalition intercepts Houthi ballistic missile targeting eastern Saudi Arabia</a></li><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/middle-east/hind-rajab-foundation-seeks-probe-into-israeli-soldier-over-war-crimes-in-lebanon/4169166" target="_blank" rel="noreferrer">Hind Rajab Foundation seeks probe into Israeli soldier over war crimes in Lebanon</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/politics/2240255" target="_blank" rel="noreferrer">Lavrov, Arab ministers see no progress in implementing Gaza ceasefire agreements</a></li><li><span class="m">Dawn · Pakistan（en）</span><br><a href="https://www.dawn.com/news/2053254/mom-im-hungry-war-displaces-families-in-yemens-taiz-as-blockade-worsens-suffering" target="_blank" rel="noreferrer">‘Mom, I’m hungry’: War displaces families in Yemen’s Taiz as blockade worsens suffering</a></li><li><span class="m">Straits Times · World（en）</span><br><a href="https://www.straitstimes.com/world/middle-east/saudi-led-coalition-intercepts-houthi-missile-as-group-claims-attacks-on-kingdom" target="_blank" rel="noreferrer">Saudi-led coalition intercepts Houthi missile as group claims attacks on kingdom</a></li><li><span class="m">Straits Times · World（en）</span><br><a href="https://www.straitstimes.com/world/middle-east/iranian-consul-says-iraq-drone-attack-victims-targeted-for-their-nationality" target="_blank" rel="noreferrer">Iranian consul says Iraq drone attack victims targeted for their nationality</a></li></ul>
+</article><article class="card">
+  <div class="meta">南亚 · 3 家媒体同题报道</div>
+  <h3 style="font-size:14px">阿富汗称对巴基斯坦发动报复性空袭…</h3>
+  <ul class="src"><li><span class="m">中新网·国际（zh）</span><br><a href="https://www.chinanews.com.cn/gj/2026/12-24/10754014.shtml" target="_blank" rel="noreferrer">阿富汗称对巴基斯坦发动报复性空袭</a></li><li><span class="m">Kabul Now · Afghanistan（en）</span><br><a href="https://kabulnow.com/2026/12/unama-confirms-eight-civilian-deaths-in-paktika-airstrike-as-international-and-former-afghan-officials-condemn-attack/" target="_blank" rel="noreferrer">UNAMA Confirms Eight Civilian Deaths in Paktika Airstrike as International and Former Afghan Officials Condemn Attack</a></li><li><span class="m">Dawn · Pakistan（en）</span><br><a href="https://www.dawn.com/news/2053412/mideast-war-has-slowed-economic-recovery-imf" target="_blank" rel="noreferrer">Mideast war has slowed economic recovery: IMF</a></li></ul>
+</article><article class="card">
+  <div class="meta">中东 · 4 家媒体同题报道</div>
+  <h3 style="font-size:14px">Iran says 4 more oil tankers caught fire after striking sea mines near Strait of Hormuz…</h3>
+  <ul class="src"><li><span class="m">Anadolu · English（en）</span><br><a href="https://www.aa.com.tr/en/middle-east/iran-says-4-more-oil-tankers-caught-fire-after-striking-sea-mines-near-strait-of-hormuz/4169319" target="_blank" rel="noreferrer">Iran says 4 more oil tankers caught fire after striking sea mines near Strait of Hormuz</a></li><li><span class="m">TASS · English（en）</span><br><a href="https://tass.com/world/2240325" target="_blank" rel="noreferrer">Iraq says attacks on tankers near Basra have not affected oil exports</a></li><li><span class="m">Middle East Eye（en）</span><br><a href="https://www.middleeasteye.net/live-blog/live-blog-update/iraqs-oil-exports-continue-despite-tanker-attacks-oil-ministry-says" target="_blank" rel="noreferrer">Iraq&#x27;s oil exports continue despite tanker attacks, oil ministry says</a></li><li><span class="m">The Hindu（en）</span><br><a href="https://www.thehindu.com/news/international/two-oil-tankers-attacked-off-iraqs-basra-port/article71849976.ece" target="_blank" rel="noreferrer">Two oil tankers attacked off Iraq&#x27;s Basra port</a></li></ul>
+</article><article class="card">
+  <div class="meta">拉美 · 2 家媒体同题报道</div>
+  <h3 style="font-size:14px">Peru landslide death toll jumps as rescue efforts continue…</h3>
+  <ul class="src"><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Peru landslide death toll jumps as rescue efforts continue</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/video/newsfeed/2026/12/23/aje-onl-nf_dozens-dead-in-second-landslide-to-hit-peru-231226?traffic_source=rss" target="_blank" rel="noreferrer">Dozens dead in second landslide to hit Peru in a week</a></li></ul>
+</article><article class="card">
+  <div class="meta">亚太 · 2 家媒体同题报道</div>
+  <h3 style="font-size:14px">朝鲜发布备忘录 揭批日本加速转向战争国家罪行…</h3>
+  <ul class="src"><li><span class="m">中新网·国际（zh）</span><br><a href="https://www.chinanews.com.cn/gj/2026/12-24/10754044.shtml" target="_blank" rel="noreferrer">朝鲜发布备忘录 揭批日本加速转向战争国家罪行</a></li><li><span class="m">中新网·国际（zh）</span><br><a href="https://www.chinanews.com.cn/gj/2026/12-24/10753901.shtml" target="_blank" rel="noreferrer">新加坡警方开枪击毙危险驾驶巴士司机</a></li><li><span class="m">NYT · World（en）</span><br><a href="https://www.nytimes.com/2026/12/23/world/asia/kazuo-odachi-dead.html" target="_blank" rel="noreferrer">Kazuo Odachi, Kamikaze Pilot Who Survived World War II, Dies at 99</a></li></ul>
+</article><article class="card">
+  <div class="meta">全球 · 3 家媒体同题报道</div>
+  <h3 style="font-size:14px">科创芯片设计ETF富国(589400)跟踪指数上证科创板芯片设计主题指数上涨2.23%，科创芯片设计ETF富国(589400)跟踪指数已处近1年估值低位…</h3>
+  <ul class="src"><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15483591.html" target="_blank" rel="noreferrer">科创芯片设计ETF富国(589400)跟踪指数上证科创板芯片设计主题指数上涨2.23%，科创芯片设计ETF富国(589400)跟踪指数已处近1年估值低位</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15483475.html" target="_blank" rel="noreferrer">科创人工智能ETF富国(589380)跟踪指数上证科创板人工智能指数上涨1.97%，科创人工智能ETF富国(589380)跟踪指数已处近1年估值低位</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15483440.html" target="_blank" rel="noreferrer">国内AI商业化与国产算力训练双双突破，南方基金旗下科创人工智能ETF南方(589230)标的指数盘中涨近2%</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15483603.html" target="_blank" rel="noreferrer">AI人工智能ETF平安(512930)标的指数涨超1.4%，宇树机器人落地汽配产线，人形机器人概念强势拉升</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15481913.html" target="_blank" rel="noreferrer">科技早报 | SpaceX预计明年采购约2500亿美元英伟达芯片；三季度联想华为国内PC出货量双位数下滑</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15483358.html" target="_blank" rel="noreferrer">半导体设备类ETF七连跌，资金却持续流入，在博弈什么？MATCH法案影响一览</a></li></ul>
+</article>
+
+<h2 id="audit">数据审计</h2>
+<table><thead><tr><th>信源</th><th>状态</th><th>条数</th><th>耗时</th></tr></thead>
+<tbody><tr><td>新华网·国际</td><td class='bad'>ConnectionError: HTTPConnectionPool(host=&#x27;www.xinhuanet.com&#x27;, port=80): Max retries exc</td><td>0</td><td>2.4s</td></tr><tr><td>人民网·国际</td><td class='bad'>ConnectionError: HTTPConnectionPool(host=&#x27;www.people.com.cn&#x27;, port=80): Max retries exc</td><td>0</td><td>2.4s</td></tr><tr><td>中新网·国际</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;www.chinanews.com.cn&#x27;, port=443): Max retrie</td><td>0</td><td>2.4s</td></tr><tr><td>界面新闻</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;a.jiemian.com&#x27;, port=443): Max retries excee</td><td>0</td><td>2.4s</td></tr><tr><td>BBC 中文</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;feeds.bbci.co.uk&#x27;, port=443): Max retries ex</td><td>0</td><td>2.4s</td></tr><tr><td>BBC World</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>Al Jazeera</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>NPR World</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>Daily Trust · Nigeria</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>HumAngle · Nigeria</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>Dawn · Pakistan</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>Kabul Now · Afghanistan</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>Long War Journal</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>Premium Times · Nigeria</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>Radio Dabanga · Sudan</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>Rappler · Philippines</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>UN News · Peace &amp; Security</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>2.8s</td></tr><tr><td>CNN · World</td><td class='bad'>HTTP 502</td><td>0</td><td>2.5s</td></tr><tr><td>NYT · World</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>Washington Post · World</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.1s</td></tr><tr><td>DW · English</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>Sky News · World</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>Politico EU</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.2s</td></tr><tr><td>RFI · English</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.1s</td></tr><tr><td>Straits Times · World</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>Japan Times</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>Korea Herald</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>ABC Australia</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.1s</td></tr><tr><td>The Hindu</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>Tehran Times</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>Middle East Eye</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.1s</td></tr><tr><td>Anadolu · English</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>Mada Masr · Egypt</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>The Africa Report</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>African Arguments</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>Moscow Times</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>TASS · English</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>CBC · World</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>El País · English</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.1s</td></tr><tr><td>Global Voices</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr><tr><td>CGTN · World</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;www.cgtn.com&#x27;, port=443): Max retries exceed</td><td>0</td><td>2.4s</td></tr><tr><td>新浪 · 国际</td><td class='bad'>ConnectionError: HTTPConnectionPool(host=&#x27;rss.sina.com.cn&#x27;, port=80): Max retries excee</td><td>0</td><td>2.4s</td></tr><tr><td>澎湃 · feedx</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;feedx.net&#x27;, port=443): Max retries exceeded </td><td>0</td><td>2.4s</td></tr><tr><td>明报 · 新闻</td><td class='bad'>ConnectionError: HTTPSConnectionPool(host=&#x27;news.mingpao.com&#x27;, port=443): Max retries ex</td><td>0</td><td>2.4s</td></tr><tr><td>人民网 · 英文</td><td class='bad'>HTTP 502</td><td>0</td><td>2.5s</td></tr><tr><td>Global Times</td><td class='bad'>ConnectionError: (&#x27;Connection aborted.&#x27;, ConnectionAbortedError(10053, &#x27;你的主机中的软件中止了一个已建</td><td>0</td><td>3.0s</td></tr></tbody></table>
+
+<h2 id="method">方法与免责</h2>
+<div class="note">
+<b>1. 内容怎么来的</b>：程序直接读取各媒体公开 RSS，只做「标题聚合 + 首段摘录」，不生成原文没有的说法，不做机器翻译，不做倾向改写。<br>
+<b>2. 风险指数是什么</b>：由「独立媒体数、话题严重度、标题伤亡/规模词、报道量、是否出现相反叙事、权威源数量」六项按固定公式相加得出，满分 100。它是<b>报道强度指标</b>，不是事实判断，也不是预测。<br>
+<b>3. 可信度怎么标</b>：只有一家媒体报道的事件标「未获多源印证」；Tier-1 指通讯社/公共广播等一级源，Tier-2 指主流市场化媒体。二者都可能是错的，请以原文为准。<br>
+<b>4. 覆盖边界</b>：本报告只覆盖国际公共事务（灾害、冲突、经济、气候、卫生、科技、事故、人道），不覆盖政治敏感议题；抓取失败的源会在上表列出，不隐藏缺口。<br>
+<b>5. 结论由谁下</b>：程序不下结论。任何判断请回到原始链接。<br>
+<b>6. 可信度分级</b>：三源以上（或含 Tier-1）为「三源以上印证」，双源为「双源报道」，单源为「单源待核实」。分级只数"有几家独立媒体说了"，不代表内容为真。
+</div>
+
+<div class="foot">
+世界脉搏 · 本机运行 · 报告为机器聚合产物<br>
+2026-12-25 生成 · 共 46 个信源 · 107 条报道 · 26 起事件
+</div>
+</div>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body></html>
