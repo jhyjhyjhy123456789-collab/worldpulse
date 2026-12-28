@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>世界脉搏 · 2026-12-27</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0f1216;--panel:#171c23;--line:#262c36;--txt:#e8ecf2;--dim:#9aa4b2;
+--acc:#4da3ff;--hi:#ff5c5c;--mid:#ffa93c;--lo:#3ddc97;--chip:#1f2630}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 56px}
+header{padding:26px 0 18px}
+.brand{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);letter-spacing:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+h1{font-size:25px;margin:10px 0 4px;font-weight:650;letter-spacing:.5px}
+.date{color:var(--dim);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 10px}
+.kpi b{display:block;font-size:21px;font-weight:650;line-height:1.2}
+.kpi span{font-size:11px;color:var(--dim)}
+nav{position:sticky;top:0;z-index:9;background:rgba(15,18,22,.88);backdrop-filter:blur(10px);
+display:flex;gap:8px;overflow-x:auto;padding:9px 0;margin:0 -14px 18px;padding-left:14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:12.5px;color:var(--dim);text-decoration:none;border:1px solid var(--line);
+border-radius:20px;padding:5px 12px;background:var(--panel)}
+h2{font-size:15px;margin:30px 0 12px;font-weight:600;color:var(--txt);
+display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:3px;height:14px;background:var(--acc);border-radius:2px}
+.lead{background:linear-gradient(165deg,#1b2635,#141a22);border:1px solid #2b3646;border-radius:14px;
+padding:14px 16px;margin-bottom:11px}
+.lead .t{font-size:15.5px;font-weight:600;margin-bottom:6px}
+.lead .s{font-size:12.5px;color:var(--dim)}
+.lead .q{font-size:13px;color:#c7d2e0;margin:8px 0 4px;padding-left:10px;border-left:2px solid #35506e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--chip);color:#b9c4d2;border:1px solid var(--line)}
+.chip.hi{background:rgba(255,92,92,.13);color:#ff8a8a;border-color:rgba(255,92,92,.32)}
+.chip.mid{background:rgba(255,169,60,.13);color:#ffc070;border-color:rgba(255,169,60,.3)}
+.chip.lo{background:rgba(61,220,151,.12);color:#7ff0bd;border-color:rgba(61,220,151,.28)}
+.chip.acc{background:rgba(77,163,255,.13);color:#8cc4ff;border-color:rgba(77,163,255,.3)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px}
+.card h3{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.45}
+.meta{font-size:12px;color:var(--dim);margin-bottom:2px}
+.quote{font-size:13px;color:#cfd8e4;margin:9px 0 0;padding:9px 11px;background:#12171d;
+border-radius:9px;border-left:2px solid #2f4a68}
+.quote em{color:#7f8b9b;font-style:normal;font-size:11.5px}
+.src{margin:10px 0 0;padding:0;list-style:none}
+.src li{padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.src li:first-child{border-top:0}
+.src a{color:#9ecbff;text-decoration:none;word-break:break-all}
+.src .m{color:var(--dim);font-size:11.5px}
+details{margin-top:9px}
+summary{cursor:pointer;font-size:12px;color:var(--acc);list-style:none}
+summary::-webkit-details-marker{display:none}
+details ul{margin:8px 0 0;padding-left:16px;color:var(--dim);font-size:12px}
+.region{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rc .n{font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.rc .v{font-size:12px;color:var(--dim);margin-top:5px}
+.bar{height:4px;border-radius:3px;background:#232a34;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--panel);
+border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;background:#141920}
+.ok{color:var(--lo)}.bad{color:var(--hi)}
+.note{font-size:12px;color:var(--dim);background:#12171d;border:1px dashed #2c3540;
+border-radius:12px;padding:12px 14px;margin-top:10px}
+.foot{margin-top:34px;font-size:11.5px;color:#78828f;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+a.plain{color:inherit;text-decoration:none}
+@media (max-width:420px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+</style>
+</head><body><div class="wrap">
+<header>
+  <div class="brand"><span class="dot"></span>WORLD PULSE · 每日态势简报</div>
+  <h1>2026-12-27 国际态势</h1>
+  <div class="date">生成于 2026-12-27 19:58 · 数据窗口过去 36 小时 · 全部内容可溯源</div>
+  <div class="date" style="color:#4da3ff">较昨日：事件 ▼ 5 · 报道 17（昨日 2026-12-26 为 24 起 / 80 条）</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>63</b><span>收录报道</span></div>
+  <div class="kpi"><b>19</b><span>识别事件</span></div>
+  <div class="kpi"><b>5</b><span>高关注度</span></div>
+  <div class="kpi"><b>17/17</b><span>信源可用</span></div>
+</div>
+<nav>
+  <a href="#lead">今日要点</a><a href="#watch">专项监测</a><a href="#regions">地区态势</a>
+  <a href="#topics">话题热度</a>
+  <a href="#events">事件全景</a><a href="#compare">媒体对照</a>
+  <a href="#audit">数据审计</a><a href="#method">方法与免责</a>
+</nav>
+
+<h2 id="lead">今日要点</h2>
+<div class="lead">
+  <div class="t">Finland accuses Russia of new airspace violation, days after shooting down suspected missile</div>
+  <div class="s">欧洲 · 武装冲突 ·
+    6 家媒体 · 8 条报道 · 风险指数 96</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“Finland&#x27;s defence minister said it took the &quot;suspected territorial violation&quot; seriously and an investigation has been launched.”<br><em>— BBC World 原文摘录</em></div>
+</div><div class="lead">
+  <div class="t">银企直连端口遭入侵，有企业出现百万元级损失</div>
+  <div class="s">全球 · 武装冲突 ·
+    7 家媒体 · 10 条报道 · 风险指数 93</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">全球</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“记者从多个渠道了解到，此前多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商。近期多家银行向客户发出风险提示，提及有企业出现百万级资金损失。”<br><em>— 界面新闻 原文摘录</em></div>
+</div><div class="lead">
+  <div class="t">沙特拦截胡塞武装巡航导弹 造成2死24伤</div>
+  <div class="s">中东 · 武装冲突 ·
+    8 家媒体 · 15 条报道 · 风险指数 91</div>
+  <div class="chips">
+    <span class="chip hi">关注度 高</span>
+    <span class="chip">中东</span>
+    <span class="chip">武装冲突</span>
+  </div><div class="q">“中新社北京12月27日电 综合消息：沙特阿拉伯民防部门当地时间26日晚通报称，一枚也门胡塞武装向该国首都利雅得发射的巡航导弹被拦截，该事件造成2人死亡、24人受伤。也门胡塞武装27日称，沙特对该国首都萨那发动空袭。”<br><em>— 中新网·国际 原文摘录</em></div>
+</div>
+
+<h2 id="watch">专项监测</h2>
+<div class="note" style="margin-bottom:10px">对指定的公开募捐页面做独立监测，只记录项目进度与公开显示的捐款明细（新捐款按捐款 ID 判定），不含评论或推断。</div>
+<a href="fund.html" style="display:block;background:#161b22;border:1px solid #253040;border-radius:10px;padding:12px 14px;margin:8px 0;color:#58a6ff;text-decoration:none;font-size:14px">募捐页面监测 · 5 个境外项目 →<div style="color:#8b98a9;font-size:12px;margin-top:4px">项目进度、新增捐款、捐款人明细（公开信息，仅作事实记录）</div></a>
+
+<h2 id="regions">地区态势</h2>
+<div class="region"><div class="rc">
+  <div class="n"><span>亚太</span><span style="color:var(--hi);font-size:12px">1 起</span></div>
+  <div class="v">菲律宾西达沃省附近海域发生5.5级地震</div>
+  <div class="bar"><i style="width:77%;background:var(--hi)"></i></div>
+  <div class="v">平均风险 77 · 最高 77 · 较昨日 -4</div>
+</div><div class="rc">
+  <div class="n"><span>南亚</span><span style="color:var(--lo);font-size:12px">1 起</span></div>
+  <div class="v">Helicopter crash in Nepal kills all four on board</div>
+  <div class="bar"><i style="width:41%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 41 · 最高 41</div>
+</div><div class="rc">
+  <div class="n"><span>中东</span><span style="color:var(--mid);font-size:12px">2 起</span></div>
+  <div class="v">沙特拦截胡塞武装巡航导弹 造成2死24伤</div>
+  <div class="bar"><i style="width:57%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 57 · 最高 91 · 较昨日 -1</div>
+</div><div class="rc">
+  <div class="n"><span>欧洲</span><span style="color:var(--hi);font-size:12px">1 起</span></div>
+  <div class="v">Finland accuses Russia of new airspace violation, days after shooting down suspected missile</div>
+  <div class="bar"><i style="width:96%;background:var(--hi)"></i></div>
+  <div class="v">平均风险 96 · 最高 96 · 较昨日 +0</div>
+</div><div class="rc">
+  <div class="n"><span>非洲</span><span style="color:var(--lo);font-size:12px">3 起</span></div>
+  <div class="v">Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’</div>
+  <div class="bar"><i style="width:41%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 41 · 最高 63 · 较昨日 +0</div>
+</div><div class="rc">
+  <div class="n"><span>北美</span><span style="color:var(--lo);font-size:12px">3 起</span></div>
+  <div class="v">US storm continues to disrupt holiday travel</div>
+  <div class="bar"><i style="width:35%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 35 · 最高 43 · 较昨日 -1</div>
+</div><div class="rc">
+  <div class="n"><span>拉美</span><span style="color:var(--lo);font-size:12px">4 起</span></div>
+  <div class="v">美前防长：对古巴动武或成全面战争</div>
+  <div class="bar"><i style="width:34%;background:var(--lo)"></i></div>
+  <div class="v">平均风险 34 · 最高 38 · 较昨日 +1</div>
+</div><div class="rc">
+  <div class="n"><span>全球</span><span style="color:var(--mid);font-size:12px">4 起</span></div>
+  <div class="v">银企直连端口遭入侵，有企业出现百万元级损失</div>
+  <div class="bar"><i style="width:55%;background:var(--mid)"></i></div>
+  <div class="v">平均风险 55 · 最高 93 · 较昨日 -1</div>
+</div></div>
+
+<h2 id="topics">话题热度</h2>
+<div class="note" style="margin-bottom:10px">按事件数与平均风险排序，反映当天国际报道的注意力分布，不代表事件重要性排序。</div>
+<table><thead><tr><th>话题</th><th>事件</th><th>报道</th><th>平均风险</th></tr></thead><tbody><tr><td>武装冲突</td><td>6</td><td>40</td><td class='ok'>69</td></tr><tr><td>自然灾害</td><td>4</td><td>11</td><td class='ok'>57</td></tr><tr><td>事故灾难</td><td>2</td><td>3</td><td class='ok'>38</td></tr><tr><td>人道状况</td><td>2</td><td>2</td><td class='ok'>24</td></tr><tr><td>公共卫生</td><td>1</td><td>2</td><td class='ok'>39</td></tr><tr><td>经济金融</td><td>1</td><td>2</td><td class='ok'>34</td></tr><tr><td>科技产业</td><td>1</td><td>1</td><td class='ok'>24</td></tr><tr><td>气候能源</td><td>1</td><td>1</td><td class='ok'>23</td></tr><tr><td>外交关系</td><td>1</td><td>1</td><td class='ok'>23</td></tr></tbody></table>
+
+<h2 id="events">事件全景（19）</h2>
+<article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 96</span>
+    <span class="chip">欧洲</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">6 源 / 8 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>Finland accuses Russia of new airspace violation, days after shooting down suspected missile</h3>
+  <div class="quote">“Finland&#x27;s defence minister said it took the &quot;suspected territorial violation&quot; seriously and an investigation has been launched.”<br><em>— BBC World 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:6px">⚠ 不同媒体在升级/缓和倾向上表述不一，已并列呈现各方标题</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 6 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（6）</li><li>报道量 8 条（20）</li><li>不同媒体同时出现「升级」与「缓和」类表述（分歧 +10）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（8 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Finland accuses Russia of new airspace violation, days after shooting down suspected missile</a><div class="m">BBC World · Tier-1 · 2026-12-26 16:48</div></li><li><a href="https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Russia resumes strikes across Ukraine after ceasefire ends</a><div class="m">BBC World · Tier-1 · 2026-12-26 09:35</div></li><li><a href="https://www.scmp.com/news/world/russia-central-asia/article/3379465/russian-attacks-kill-12-ukraine-european-nations-report-drone-crashes-and-incursions" target="_blank" rel="noreferrer">Russian attacks kill 12 in Ukraine as European nations report drone crashes and incursions</a><div class="m">South China Morning Post · Tier-2 · 2026-12-27 16:50</div></li><li><a href="https://www.abc.net.au/news/2026-12-26/russia-airstrikes-deadly-end-christmas-ceasefire-ukraine-kyiv/107538256" target="_blank" rel="noreferrer">Russian airstrikes in Ukraine mark deadly end to Christmas ceasefire</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-26 10:56</div></li><li><a href="https://www.france24.com/en/ukraine-one-killed-13-wounded-in-kyiv-as-christmas-ceasefire-ends" target="_blank" rel="noreferrer">Ukraine: One killed, 13 wounded in Kyiv as Christmas ceasefire ends</a><div class="m">France 24 · World · Tier-2 · 2026-12-26 16:58</div></li><li><a href="https://www.rfi.fr/en/africa/20261226-france-condemns-boko-haram-s-deadly-attack-on-soldiers-in-chad" target="_blank" rel="noreferrer">France condemns Boko Haram&#x27;s deadly attack on soldiers in Chad</a><div class="m">RFI · English · Tier-2 · 2026-12-26 10:03</div></li><li><a href="https://www.japantimes.co.jp/news/2026/12/27/world/poland-russian-drone-crash/" target="_blank" rel="noreferrer">Poland says Russian drone crashed on its territory</a><div class="m">The Japan Times · Tier-2 · 2026-12-26 23:04</div></li><li><a href="https://www.scmp.com/news/world/russia-central-asia/article/3379423/poland-says-russian-drone-crashed-its-territory" target="_blank" rel="noreferrer">Poland says Russian drone crashed on its territory</a><div class="m">South China Morning Post · Tier-2 · 2026-12-26 22:15</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 93</span>
+    <span class="chip">全球</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">7 源 / 10 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>银企直连端口遭入侵，有企业出现百万元级损失</h3>
+  <div class="quote">“记者从多个渠道了解到，此前多家支付机构银企直连端口被入侵，涉及多家头部ERP厂商。近期多家银行向客户发出风险提示，提及有企业出现百万级资金损失。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:6px">⚠ 不同媒体在升级/缓和倾向上表述不一，已并列呈现各方标题</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 7 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 10 条（20）</li><li>不同媒体同时出现「升级」与「缓和」类表述（分歧 +10）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（10 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15492756.html" target="_blank" rel="noreferrer">银企直连端口遭入侵，有企业出现百万元级损失</a><div class="m">界面新闻 · Tier-2 · 2026-12-27 12:01</div></li><li><a href="https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Zelensky warns of potential &#x27;massive&#x27; Russian strikes ahead of next ceasefire</a><div class="m">BBC World · Tier-1 · 2026-12-26 13:05</div></li><li><a href="https://www.scmp.com/business/china-evs/article/3378434/foreign-marques-are-gaining-ground-chinas-ev-war-can-costly-comeback-last" target="_blank" rel="noreferrer">Foreign marques are gaining ground in China’s EV war. Can the costly comeback last?</a><div class="m">South China Morning Post · Tier-2 · 2026-12-26 08:00</div></li><li><a href="https://www.cbc.ca/news/world/police-protesters-israel-9.7475171?cmp=rss" target="_blank" rel="noreferrer">Israeli police report &#x27;severe violence&#x27; in clashes with pro-Netanyahu protesters</a><div class="m">CBC · World · Tier-2 · 2026-12-27 01:43</div></li><li><a href="https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3379383/can-hong-kongs-drone-shows-scale-new-heights-end-symphony-lights" target="_blank" rel="noreferrer">Can Hong Kong’s drone shows scale new heights with end of ‘Symphony of Lights’?</a><div class="m">South China Morning Post · Tier-2 · 2026-12-27 01:00</div></li><li><a href="https://www.abc.net.au/news/2026-12-27/nsw-shark-attack-water-safety-warning-amid-el-nino-weather/107518628" target="_blank" rel="noreferrer">Shark drone surveillance technology &#x27;refined&#x27; as swimmers urged to stay safe</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-26 19:48</div></li><li><a href="https://www.aljazeera.com/features/longform/2026/12/26/ukrainian-war-widow-joins-border-guards-after-husbands-death?traffic_source=rss" target="_blank" rel="noreferrer">Ukrainian war widow joins border guards after husband’s death</a><div class="m">Al Jazeera · Tier-2 · 2026-12-26 15:27</div></li><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/27/anti-drone-netting-installed-on-kharkivs-outdoor-ice-rink?traffic_source=rss" target="_blank" rel="noreferrer">Anti-drone netting installed on Kharkiv’s outdoor ice rink</a><div class="m">Al Jazeera · Tier-2 · 2026-12-27 16:36</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 91</span>
+    <span class="chip">中东</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">8 源 / 15 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>沙特拦截胡塞武装巡航导弹 造成2死24伤</h3>
+  <div class="quote">“中新社北京12月27日电 综合消息：沙特阿拉伯民防部门当地时间26日晚通报称，一枚也门胡塞武装向该国首都利雅得发射的巡航导弹被拦截，该事件造成2人死亡、24人受伤。也门胡塞武装27日称，沙特对该国首都萨那发动空袭。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 8 家（覆盖度 30）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（6）</li><li>报道量 15 条（20）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（15 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-27/10755502.shtml" target="_blank" rel="noreferrer">沙特拦截胡塞武装巡航导弹 造成2死24伤</a><div class="m">中新网·国际 · Tier-1 · 2026-12-27 03:35</div></li><li><a href="https://www.jiemian.com/article/15492853.html" target="_blank" rel="noreferrer">以军证实空袭黎巴嫩贝卡地区真主党武器设施</a><div class="m">界面新闻 · Tier-2 · 2026-12-27 13:46</div></li><li><a href="https://www.jiemian.com/article/15492850.html" target="_blank" rel="noreferrer">沙特主导联军称胡塞武装袭击吉达一变电站</a><div class="m">界面新闻 · Tier-2 · 2026-12-27 13:46</div></li><li><a href="https://www.jiemian.com/article/15491660.html" target="_blank" rel="noreferrer">胡塞武装称也门多地遭空袭，致多人死伤</a><div class="m">界面新闻 · Tier-2 · 2026-12-26 08:05</div></li><li><a href="https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Two women killed by intercepted Houthi missile debris in Riyadh, officials say</a><div class="m">BBC World · Tier-1 · 2026-12-27 12:01</div></li><li><a href="https://www.japantimes.co.jp/news/2026/12/27/world/politics/israel-government-rally-clashes/" target="_blank" rel="noreferrer">Thousands rally against Israel’s new government, sparking clashes with police</a><div class="m">The Japan Times · Tier-2 · 2026-12-27 01:12</div></li><li><a href="https://www.france24.com/en/middle-east/20261226-thousands-rally-against-israel-s-new-govt-sparking-clashes-with-police" target="_blank" rel="noreferrer">Thousands rally against Israel&#x27;s new government, sparking clashes with police</a><div class="m">France 24 · World · Tier-2 · 2026-12-26 21:11</div></li><li><a href="https://www.aljazeera.com/news/liveblog/2026/12/27/iran-war-live-israel-claims-killing-hezbollah-official-iraq-on-high-alert?traffic_source=rss" target="_blank" rel="noreferrer">Iran war live: Israel kills Hezbollah chief of staff in strike near Beirut</a><div class="m">Al Jazeera · Tier-2 · 2026-12-27 00:00</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 77</span>
+    <span class="chip">亚太</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">3 源 / 4 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>菲律宾西达沃省附近海域发生5.5级地震</h3>
+  <div class="quote">“中新网马尼拉12月27日电 据菲律宾火山地震研究所消息，12月27日10时30分，菲律宾南部棉兰老岛西达沃省东南97公里海域发生5.5级地震，震源深度10公里。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 3 家（覆盖度 30）</li><li>话题类型「自然灾害」（权重 25）</li><li>报道量 4 条（12）</li><li>权威源（Tier-1）2 家（+10）</li></ul></details>
+  <details><summary>全部报道（4 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-27/10755568.shtml" target="_blank" rel="noreferrer">菲律宾西达沃省附近海域发生5.5级地震</a><div class="m">中新网·国际 · Tier-1 · 2026-12-27 07:47</div></li><li><a href="https://www.jiemian.com/article/15492203.html" target="_blank" rel="noreferrer">菲律宾西达沃省附近海域发生5.5级地震</a><div class="m">界面新闻 · Tier-2 · 2026-12-27 02:53</div></li><li><a href="https://www.jiemian.com/article/15492288.html" target="_blank" rel="noreferrer">印尼马鲁古省附近海域发生5.3级地震</a><div class="m">界面新闻 · Tier-2 · 2026-12-27 04:21</div></li><li><a href="https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Watch: Landslide captured on CCTV in Indonesia</a><div class="m">BBC World · Tier-1 · 2026-12-26 20:33</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip hi">高 · 70</span>
+    <span class="chip">全球</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">3 源 / 5 条</span>
+    <span class="chip lo">三源以上印证</span>
+  </div>
+  <h3>新疆喀什地区伽师县发生3.1级地震，震源深度11千米</h3>
+  <div class="quote">“中国地震台网正式测定：12月26日20时00分在新疆喀什地区伽师县（北纬39.55度，东经77.09度）发生3.1级地震，震源深度11千米。”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 3 家（覆盖度 30）</li><li>话题类型「自然灾害」（权重 25）</li><li>报道量 5 条（15）</li></ul></details>
+  <details><summary>全部报道（5 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15491808.html" target="_blank" rel="noreferrer">新疆喀什地区伽师县发生3.1级地震，震源深度11千米</a><div class="m">界面新闻 · Tier-2 · 2026-12-26 12:07</div></li><li><a href="https://www.jiemian.com/article/15491715.html" target="_blank" rel="noreferrer">四川泸州市泸县发生4.5级地震，震源深度10千米</a><div class="m">界面新闻 · Tier-2 · 2026-12-26 09:11</div></li><li><a href="https://www.jiemian.com/article/15491707.html" target="_blank" rel="noreferrer">四川泸州市泸县附近发生4.6级左右地震</a><div class="m">界面新闻 · Tier-2 · 2026-12-26 09:03</div></li><li><a href="https://www.scmp.com/news/hong-kong/society/article/3377411/hong-kong-hit-internet-outage-after-2006-taiwan-earthquake-scmp-archive" target="_blank" rel="noreferrer">Hong Kong hit by internet outage after 2006 Taiwan earthquake - SCMP archive</a><div class="m">South China Morning Post · Tier-2 · 2026-12-27 04:15</div></li><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/26/moment-landslide-crashes-down-an-indonesian-hillside-on-christmas-day?traffic_source=rss" target="_blank" rel="noreferrer">Moment landslide crashes down an Indonesian hillside on Christmas Day</a><div class="m">Al Jazeera · Tier-2 · 2026-12-26 17:05</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip mid">中 · 63</span>
+    <span class="chip">非洲</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">2 源 / 5 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’</h3>
+  <div class="quote">“Ethiopia’s Minister Advisor for East African Affairs, denies RSF forces launched attacks from Ethiopian territory.”<br><em>— Al Jazeera 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「武装冲突」（权重 25）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 5 条（15）</li></ul></details>
+  <details><summary>全部报道（5 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/27/ethiopia-insists-rsf-didnt-launch-an-attack-from-ethiopias?traffic_source=rss" target="_blank" rel="noreferrer">Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’</a><div class="m">Al Jazeera · Tier-2 · 2026-12-27 18:04</div></li><li><a href="https://www.aljazeera.com/news/2026/12/27/could-sudans-eastern-front-trigger-a-wider-regional-conflict?traffic_source=rss" target="_blank" rel="noreferrer">Could Sudan’s eastern front trigger a wider regional conflict?</a><div class="m">Al Jazeera · Tier-2 · 2026-12-27 02:30</div></li><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/27/nurse-survives-dr-congo-clinic-attack-as-ebola-cases-soar?traffic_source=rss" target="_blank" rel="noreferrer">Nurse survives DR Congo clinic attack as Ebola cases soar</a><div class="m">Al Jazeera · Tier-2 · 2026-12-27 11:34</div></li><li><a href="https://www.npr.org/2026/12/26/g-s1-161168/boko-haram-attack-kills-dozens-of-chadian-soldiers" target="_blank" rel="noreferrer">Boko Haram attack kills dozens of Chadian soldiers</a><div class="m">NPR World · Tier-2 · 2026-12-26 11:32</div></li><li><a href="https://www.aljazeera.com/news/2026/12/26/chad-says-56-soldiers-killed-in-boko-haram-attack?traffic_source=rss" target="_blank" rel="noreferrer">Chad says 56 soldiers killed in Boko Haram attack</a><div class="m">Al Jazeera · Tier-2 · 2026-12-26 09:08</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 43</span>
+    <span class="chip">北美</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>US storm continues to disrupt holiday travel</h3>
+  <div class="quote">“The US northeast was hardest hit on Christmas, and flight delays and cancellations continue into Saturday morning.”<br><em>— BBC World 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「自然灾害」（权重 25）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">US storm continues to disrupt holiday travel</a><div class="m">BBC World · Tier-1 · 2026-12-26 15:12</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 41</span>
+    <span class="chip">南亚</span>
+    <span class="chip">事故灾难</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Helicopter crash in Nepal kills all four on board</h3>
+  <div class="quote">“The aircraft was carrying workers and construction supplies to a hydroelectric power project.”<br><em>— Al Jazeera 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「事故灾难」（权重 15）</li><li>报道量 2 条（6）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aljazeera.com/news/2026/12/27/helicopter-crash-in-nepal-kills-all-four-on-board?traffic_source=rss" target="_blank" rel="noreferrer">Helicopter crash in Nepal kills all four on board</a><div class="m">Al Jazeera · Tier-2 · 2026-12-27 17:59</div></li><li><a href="https://www.scmp.com/news/asia/south-asia/article/3379459/nepal-helicopter-crash-kills-4" target="_blank" rel="noreferrer">Nepal helicopter crash kills 4</a><div class="m">South China Morning Post · Tier-2 · 2026-12-27 12:07</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 39</span>
+    <span class="chip">非洲</span>
+    <span class="chip">公共卫生</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Ebola death toll tops 7,000 in record outbreak, government data shows</h3>
+  <div class="quote">“Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts. Congo&#x27;s 17th outbreak, the worst so far, was declared on May 15 and is caused by a species of Ebola for which there is as yet no approved vaccine or treatment.”<br><em>— France 24 · World 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「公共卫生」（权重 10）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 2 条（6）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows" target="_blank" rel="noreferrer">Ebola death toll tops 7,000 in record outbreak, government data shows</a><div class="m">France 24 · World · Tier-2 · 2026-12-26 10:12</div></li><li><a href="https://www.abc.net.au/news/2026-12-26/conflict-in-congo-disrupts-ebola-treament-as-death-toll-rises/107538296" target="_blank" rel="noreferrer">Congo&#x27;s deadliest Ebola outbreak surpasses 7,000 deaths</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-26 12:09</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 38</span>
+    <span class="chip">拉美</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>美前防长：对古巴动武或成全面战争</h3>
+  <div class="quote">“美国前国防部长、中央情报局前局长莱昂·帕内塔近日在接受采访时，就近期传闻“美国政府考虑对古巴采取军事行动”一事警告称，对古巴采取军事行动不会像此前美军在委内瑞拉采取的行动那样简单。（央视新闻）”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15492858.html" target="_blank" rel="noreferrer">美前防长：对古巴动武或成全面战争</a><div class="m">界面新闻 · Tier-2 · 2026-12-27 13:47</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 38</span>
+    <span class="chip">北美</span>
+    <span class="chip">武装冲突</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Russian strikes on Kyiv kill 1, wound 13 after Christmas ceasefire ends</h3>
+  <div class="quote">“Russian missile attacks on Kyiv killed one person and wounded 13 after a 48-hour US-backed Christmas ceasefire ended late Friday, Ukrainian authorities said. Two more holiday truces are planned, although President Volodymyr Zelensky claimed Saturday that Moscow is preparing a &quot;massive&quot; new strike.”<br><em>— France 24 · World 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「武装冲突」（权重 25）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.france24.com/en/europe/20261226-russian-strikes-on-kyiv-kill-1-wound-13-after-christmas-ceasefire-ends" target="_blank" rel="noreferrer">Russian strikes on Kyiv kill 1, wound 13 after Christmas ceasefire ends</a><div class="m">France 24 · World · Tier-2 · 2026-12-26 21:11</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 38</span>
+    <span class="chip">拉美</span>
+    <span class="chip">自然灾害</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>受厄尔尼诺影响，巴拉圭已有31人死于暴雨和洪水</h3>
+  <div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「自然灾害」（权重 25）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15491690.html" target="_blank" rel="noreferrer">受厄尔尼诺影响，巴拉圭已有31人死于暴雨和洪水</a><div class="m">界面新闻 · Tier-2 · 2026-12-26 08:30</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 36</span>
+    <span class="chip">拉美</span>
+    <span class="chip">事故灾难</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>巴西南部一养老院火灾致14人死亡</h3>
+  <div class="quote">“中新社圣保罗12月26日电 巴西圣卡塔琳娜州消防部门26日通报，该州贝卢港市一家养老院发生的火灾已造成14人死亡，另有7人被送医救治。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「事故灾难」（权重 15）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-27/10755429.shtml" target="_blank" rel="noreferrer">巴西南部一养老院火灾致14人死亡</a><div class="m">中新网·国际 · Tier-1 · 2026-12-26 22:03</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 34</span>
+    <span class="chip">全球</span>
+    <span class="chip">经济金融</span>
+    <span class="chip acc">2 源 / 2 条</span>
+    <span class="chip mid">双源报道</span>
+  </div>
+  <h3>Get your finances back on track in 5 days, starting with Christmas debt</h3>
+  <div class="quote">“Welcome to Day 1 of ABC money correspondent Jess Irvine&#x27;s special 5-day 2027 financial reset series. Today, we begin by creating a plan to clear your problematic debts.”<br><em>— ABC Australia · World 原文摘录（点击下方链接看全文）</em></div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 2 家（覆盖度 20）</li><li>话题类型「经济金融」（权重 8）</li><li>报道量 2 条（6）</li></ul></details>
+  <details><summary>全部报道（2 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.abc.net.au/news/2026-12-28/how-to-tackle-your-post-christmas-debt-hangover/107531006" target="_blank" rel="noreferrer">Get your finances back on track in 5 days, starting with Christmas debt</a><div class="m">ABC Australia · World · Tier-2 · 2026-12-27 18:30</div></li><li><a href="https://www.aljazeera.com/economy/2026/12/27/wartime-budget-leaves-iranian-workers-facing-runaway-inflation?traffic_source=rss" target="_blank" rel="noreferrer">Wartime budget leaves Iranian workers facing runaway inflation</a><div class="m">Al Jazeera · Tier-2 · 2026-12-27 17:54</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 26</span>
+    <span class="chip">拉美</span>
+    <span class="chip">人道状况</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>阿根廷超万人因河水水位暴涨被迫撤离</h3>
+  <div class="quote">“受超级厄尔尼诺事件影响，阿根廷东北部地区多条河流近期水位暴涨。12月25日，巴拉那河在阿根廷境内部分河段水位打破历史纪录。阿根廷东北部多省超万人被迫撤离家园。（央视新闻）”<br><em>— 界面新闻 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「人道状况」（权重 10）</li><li>标题含伤亡/规模类表述（3）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15491750.html" target="_blank" rel="noreferrer">阿根廷超万人因河水水位暴涨被迫撤离</a><div class="m">界面新闻 · Tier-2 · 2026-12-26 10:19</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 24</span>
+    <span class="chip">北美</span>
+    <span class="chip">科技产业</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>全球媒体聚焦 | 美国涉芯片出口管制法案威胁全球供应链稳定</h3>
+  <div class="quote">“12月25日，商务部新闻发言人就美拟签署《2026年出口管制现代化法案》答记者问时重申，美国国会推动的相关立法严重干涉他国主权，严重破坏国际经贸秩序，严重冲击全球产供链稳定，严重阻碍科技普惠发展与良性竞争，对此坚决反对。美相关立法如若实施，必将引发国际产供链的巨大震荡和混乱，美方对此应承担全部责任。”<br><em>— 中新网·国际 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「科技产业」（权重 6）</li><li>报道量 1 条（3）</li><li>权威源（Tier-1）1 家（+5）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.chinanews.com.cn/gj/2026/12-26/10755283.shtml" target="_blank" rel="noreferrer">全球媒体聚焦 | 美国涉芯片出口管制法案威胁全球供应链稳定</a><div class="m">中新网·国际 · Tier-1 · 2026-12-26 09:01</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">中东</span>
+    <span class="chip">气候能源</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>Iran says oil tanker ablaze after sea mine collision in Hormuz</h3>
+  <div class="quote">“An oil tanker caught fire after hitting a naval mine in the Strait of Hormuz, Iran’s navy said.”<br><em>— Al Jazeera 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「气候能源」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss" target="_blank" rel="noreferrer">Iran says oil tanker ablaze after sea mine collision in Hormuz</a><div class="m">Al Jazeera · Tier-2 · 2026-12-26 16:55</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">非洲</span>
+    <span class="chip">人道状况</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>South Sudanese refugee honoured as ‘Poet of the Year’ in Kenya</h3>
+  <div class="quote">“A South Sudanese poet living in one of the world’s largest refugee camps has been recognised as ‘Poet of the Year&#x27;.”<br><em>— Al Jazeera 原文摘录（点击下方链接看全文）</em></div><div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「人道状况」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/26/south-sudanese-refugee-honoured-as-poet-of-the-year-in-kenya?traffic_source=rss" target="_blank" rel="noreferrer">South Sudanese refugee honoured as ‘Poet of the Year’ in Kenya</a><div class="m">Al Jazeera · Tier-2 · 2026-12-26 15:04</div></li></ul>
+  </details>
+</article><article class="card">
+  <div class="chips" style="margin:0 0 8px">
+    <span class="chip lo">低 · 23</span>
+    <span class="chip">全球</span>
+    <span class="chip">外交关系</span>
+    <span class="chip acc">1 源 / 1 条</span>
+    <span class="chip hi">单源待核实</span>
+  </div>
+  <h3>山西省政府与沃尔玛中国举行工作会谈</h3>
+  <div class="meta" style="color:#ffa93c;margin-top:8px">⚠ 仅单一信源，未获多源印证，请点原文核实</div>
+  <details><summary>指标构成（规则计算，非结论）</summary><ul><li>独立媒体 1 家（覆盖度 10）</li><li>话题类型「外交关系」（权重 10）</li><li>报道量 1 条（3）</li></ul></details>
+  <details><summary>全部报道（1 条，点开直达原文）</summary>
+    <ul class="src"><li><a href="https://www.jiemian.com/article/15491916.html" target="_blank" rel="noreferrer">山西省政府与沃尔玛中国举行工作会谈</a><div class="m">界面新闻 · Tier-2 · 2026-12-26 14:50</div></li></ul>
+  </details>
+</article>
+
+<h2 id="compare">媒体对照</h2>
+<div class="note" style="margin-bottom:10px">同一事件下并列各家原文标题，不做翻译改写、不做倾向评判，由你自己判断差异。</div>
+<article class="card">
+  <div class="meta">欧洲 · 6 家媒体同题报道</div>
+  <h3 style="font-size:14px">Finland accuses Russia of new airspace violation, days after shooting down suspected missile…</h3>
+  <ul class="src"><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Finland accuses Russia of new airspace violation, days after shooting down suspected missile</a></li><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Russia resumes strikes across Ukraine after ceasefire ends</a></li><li><span class="m">South China Morning Post（en）</span><br><a href="https://www.scmp.com/news/world/russia-central-asia/article/3379465/russian-attacks-kill-12-ukraine-european-nations-report-drone-crashes-and-incursions" target="_blank" rel="noreferrer">Russian attacks kill 12 in Ukraine as European nations report drone crashes and incursions</a></li><li><span class="m">ABC Australia · World（en）</span><br><a href="https://www.abc.net.au/news/2026-12-26/russia-airstrikes-deadly-end-christmas-ceasefire-ukraine-kyiv/107538256" target="_blank" rel="noreferrer">Russian airstrikes in Ukraine mark deadly end to Christmas ceasefire</a></li><li><span class="m">France 24 · World（en）</span><br><a href="https://www.france24.com/en/ukraine-one-killed-13-wounded-in-kyiv-as-christmas-ceasefire-ends" target="_blank" rel="noreferrer">Ukraine: One killed, 13 wounded in Kyiv as Christmas ceasefire ends</a></li><li><span class="m">RFI · English（en）</span><br><a href="https://www.rfi.fr/en/africa/20261226-france-condemns-boko-haram-s-deadly-attack-on-soldiers-in-chad" target="_blank" rel="noreferrer">France condemns Boko Haram&#x27;s deadly attack on soldiers in Chad</a></li></ul>
+</article><article class="card">
+  <div class="meta">全球 · 7 家媒体同题报道</div>
+  <h3 style="font-size:14px">银企直连端口遭入侵，有企业出现百万元级损失…</h3>
+  <ul class="src"><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15492756.html" target="_blank" rel="noreferrer">银企直连端口遭入侵，有企业出现百万元级损失</a></li><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Zelensky warns of potential &#x27;massive&#x27; Russian strikes ahead of next ceasefire</a></li><li><span class="m">South China Morning Post（en）</span><br><a href="https://www.scmp.com/business/china-evs/article/3378434/foreign-marques-are-gaining-ground-chinas-ev-war-can-costly-comeback-last" target="_blank" rel="noreferrer">Foreign marques are gaining ground in China’s EV war. Can the costly comeback last?</a></li><li><span class="m">CBC · World（en）</span><br><a href="https://www.cbc.ca/news/world/police-protesters-israel-9.7475171?cmp=rss" target="_blank" rel="noreferrer">Israeli police report &#x27;severe violence&#x27; in clashes with pro-Netanyahu protesters</a></li><li><span class="m">South China Morning Post（en）</span><br><a href="https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3379383/can-hong-kongs-drone-shows-scale-new-heights-end-symphony-lights" target="_blank" rel="noreferrer">Can Hong Kong’s drone shows scale new heights with end of ‘Symphony of Lights’?</a></li><li><span class="m">ABC Australia · World（en）</span><br><a href="https://www.abc.net.au/news/2026-12-27/nsw-shark-attack-water-safety-warning-amid-el-nino-weather/107518628" target="_blank" rel="noreferrer">Shark drone surveillance technology &#x27;refined&#x27; as swimmers urged to stay safe</a></li></ul>
+</article><article class="card">
+  <div class="meta">中东 · 8 家媒体同题报道</div>
+  <h3 style="font-size:14px">沙特拦截胡塞武装巡航导弹 造成2死24伤…</h3>
+  <ul class="src"><li><span class="m">中新网·国际（zh）</span><br><a href="https://www.chinanews.com.cn/gj/2026/12-27/10755502.shtml" target="_blank" rel="noreferrer">沙特拦截胡塞武装巡航导弹 造成2死24伤</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15492853.html" target="_blank" rel="noreferrer">以军证实空袭黎巴嫩贝卡地区真主党武器设施</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15492850.html" target="_blank" rel="noreferrer">沙特主导联军称胡塞武装袭击吉达一变电站</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15491660.html" target="_blank" rel="noreferrer">胡塞武装称也门多地遭空袭，致多人死伤</a></li><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Two women killed by intercepted Houthi missile debris in Riyadh, officials say</a></li><li><span class="m">The Japan Times（en）</span><br><a href="https://www.japantimes.co.jp/news/2026/12/27/world/politics/israel-government-rally-clashes/" target="_blank" rel="noreferrer">Thousands rally against Israel’s new government, sparking clashes with police</a></li></ul>
+</article><article class="card">
+  <div class="meta">亚太 · 3 家媒体同题报道</div>
+  <h3 style="font-size:14px">菲律宾西达沃省附近海域发生5.5级地震…</h3>
+  <ul class="src"><li><span class="m">中新网·国际（zh）</span><br><a href="https://www.chinanews.com.cn/gj/2026/12-27/10755568.shtml" target="_blank" rel="noreferrer">菲律宾西达沃省附近海域发生5.5级地震</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15492203.html" target="_blank" rel="noreferrer">菲律宾西达沃省附近海域发生5.5级地震</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15492288.html" target="_blank" rel="noreferrer">印尼马鲁古省附近海域发生5.3级地震</a></li><li><span class="m">BBC World（en）</span><br><a href="https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noreferrer">Watch: Landslide captured on CCTV in Indonesia</a></li></ul>
+</article><article class="card">
+  <div class="meta">全球 · 3 家媒体同题报道</div>
+  <h3 style="font-size:14px">新疆喀什地区伽师县发生3.1级地震，震源深度11千米…</h3>
+  <ul class="src"><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15491808.html" target="_blank" rel="noreferrer">新疆喀什地区伽师县发生3.1级地震，震源深度11千米</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15491715.html" target="_blank" rel="noreferrer">四川泸州市泸县发生4.5级地震，震源深度10千米</a></li><li><span class="m">界面新闻（zh）</span><br><a href="https://www.jiemian.com/article/15491707.html" target="_blank" rel="noreferrer">四川泸州市泸县附近发生4.6级左右地震</a></li><li><span class="m">South China Morning Post（en）</span><br><a href="https://www.scmp.com/news/hong-kong/society/article/3377411/hong-kong-hit-internet-outage-after-2006-taiwan-earthquake-scmp-archive" target="_blank" rel="noreferrer">Hong Kong hit by internet outage after 2006 Taiwan earthquake - SCMP archive</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/video/newsfeed/2026/12/26/moment-landslide-crashes-down-an-indonesian-hillside-on-christmas-day?traffic_source=rss" target="_blank" rel="noreferrer">Moment landslide crashes down an Indonesian hillside on Christmas Day</a></li></ul>
+</article><article class="card">
+  <div class="meta">非洲 · 2 家媒体同题报道</div>
+  <h3 style="font-size:14px">Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’…</h3>
+  <ul class="src"><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/video/newsfeed/2026/12/27/ethiopia-insists-rsf-didnt-launch-an-attack-from-ethiopias?traffic_source=rss" target="_blank" rel="noreferrer">Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/news/2026/12/27/could-sudans-eastern-front-trigger-a-wider-regional-conflict?traffic_source=rss" target="_blank" rel="noreferrer">Could Sudan’s eastern front trigger a wider regional conflict?</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/video/newsfeed/2026/12/27/nurse-survives-dr-congo-clinic-attack-as-ebola-cases-soar?traffic_source=rss" target="_blank" rel="noreferrer">Nurse survives DR Congo clinic attack as Ebola cases soar</a></li><li><span class="m">NPR World（en）</span><br><a href="https://www.npr.org/2026/12/26/g-s1-161168/boko-haram-attack-kills-dozens-of-chadian-soldiers" target="_blank" rel="noreferrer">Boko Haram attack kills dozens of Chadian soldiers</a></li><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/news/2026/12/26/chad-says-56-soldiers-killed-in-boko-haram-attack?traffic_source=rss" target="_blank" rel="noreferrer">Chad says 56 soldiers killed in Boko Haram attack</a></li></ul>
+</article><article class="card">
+  <div class="meta">南亚 · 2 家媒体同题报道</div>
+  <h3 style="font-size:14px">Helicopter crash in Nepal kills all four on board…</h3>
+  <ul class="src"><li><span class="m">Al Jazeera（en）</span><br><a href="https://www.aljazeera.com/news/2026/12/27/helicopter-crash-in-nepal-kills-all-four-on-board?traffic_source=rss" target="_blank" rel="noreferrer">Helicopter crash in Nepal kills all four on board</a></li><li><span class="m">South China Morning Post（en）</span><br><a href="https://www.scmp.com/news/asia/south-asia/article/3379459/nepal-helicopter-crash-kills-4" target="_blank" rel="noreferrer">Nepal helicopter crash kills 4</a></li></ul>
+</article><article class="card">
+  <div class="meta">非洲 · 2 家媒体同题报道</div>
+  <h3 style="font-size:14px">Ebola death toll tops 7,000 in record outbreak, government data shows…</h3>
+  <ul class="src"><li><span class="m">France 24 · World（en）</span><br><a href="https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows" target="_blank" rel="noreferrer">Ebola death toll tops 7,000 in record outbreak, government data shows</a></li><li><span class="m">ABC Australia · World（en）</span><br><a href="https://www.abc.net.au/news/2026-12-26/conflict-in-congo-disrupts-ebola-treament-as-death-toll-rises/107538296" target="_blank" rel="noreferrer">Congo&#x27;s deadliest Ebola outbreak surpasses 7,000 deaths</a></li></ul>
+</article>
+
+<h2 id="audit">数据审计</h2>
+<table><thead><tr><th>信源</th><th>状态</th><th>条数</th><th>耗时</th></tr></thead>
+<tbody><tr><td>新华网·国际</td><td class='ok'>ok</td><td>60</td><td>1.2s</td></tr><tr><td>人民网·国际</td><td class='ok'>ok</td><td>60</td><td>1.2s</td></tr><tr><td>中新网·国际</td><td class='ok'>ok</td><td>30</td><td>1.0s</td></tr><tr><td>界面新闻</td><td class='ok'>ok</td><td>30</td><td>1.1s</td></tr><tr><td>BBC 中文</td><td class='ok'>ok</td><td>38</td><td>0.2s</td></tr><tr><td>纽约时报中文网</td><td class='ok'>ok</td><td>20</td><td>0.2s</td></tr><tr><td>BBC World</td><td class='ok'>ok</td><td>24</td><td>0.1s</td></tr><tr><td>Al Jazeera</td><td class='ok'>ok</td><td>25</td><td>0.1s</td></tr><tr><td>NPR World</td><td class='ok'>ok</td><td>10</td><td>0.1s</td></tr><tr><td>France 24 · World</td><td class='ok'>ok</td><td>24</td><td>0.0s</td></tr><tr><td>RFI · English</td><td class='ok'>ok</td><td>21</td><td>0.1s</td></tr><tr><td>CBC · World</td><td class='ok'>ok</td><td>20</td><td>0.1s</td></tr><tr><td>ABC Australia · World</td><td class='ok'>ok</td><td>25</td><td>0.2s</td></tr><tr><td>The Japan Times</td><td class='ok'>ok</td><td>30</td><td>0.3s</td></tr><tr><td>South China Morning Post</td><td class='ok'>ok</td><td>50</td><td>0.6s</td></tr><tr><td>UN News · 中文</td><td class='ok'>ok</td><td>30</td><td>0.1s</td></tr><tr><td>Global Voices</td><td class='ok'>ok</td><td>15</td><td>6.2s</td></tr></tbody></table>
+
+<h2 id="method">方法与免责</h2>
+<div class="note">
+<b>1. 内容怎么来的</b>：程序直接读取各媒体公开 RSS，只做「标题聚合 + 首段摘录」，不生成原文没有的说法，不做机器翻译，不做倾向改写。<br>
+<b>2. 风险指数是什么</b>：由「独立媒体数、话题严重度、标题伤亡/规模词、报道量、是否出现相反叙事、权威源数量」六项按固定公式相加得出，满分 100。它是<b>报道强度指标</b>，不是事实判断，也不是预测。<br>
+<b>3. 可信度怎么标</b>：只有一家媒体报道的事件标「未获多源印证」；Tier-1 指通讯社/公共广播等一级源，Tier-2 指主流市场化媒体。二者都可能是错的，请以原文为准。<br>
+<b>4. 覆盖边界</b>：本报告只覆盖国际公共事务（灾害、冲突、经济、气候、卫生、科技、事故、人道），不覆盖政治敏感议题；抓取失败的源会在上表列出，不隐藏缺口。<br>
+<b>5. 结论由谁下</b>：程序不下结论。任何判断请回到原始链接。<br>
+<b>6. 可信度分级</b>：三源以上（或含 Tier-1）为「三源以上印证」，双源为「双源报道」，单源为「单源待核实」。分级只数"有几家独立媒体说了"，不代表内容为真。
+</div>
+
+<div class="foot">
+世界脉搏 · 云端兜底 · GitHub Actions（本机离线时接管，不含 AI 研判） · 报告为机器聚合产物<br>
+2026-12-27 生成 · 共 17 个信源 · 63 条报道 · 19 起事件
+</div>
+</div>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body></html>
